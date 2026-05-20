@@ -1,7 +1,56 @@
 <?php
 
+use App\Http\Controllers\Public\CafeController as PublicCafeController;
+use App\Http\Controllers\Public\ReviewController as PublicReviewController;
+use App\Http\Controllers\Admin\CafeController as AdminCafeController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// Public Routes
+Route::get('/', [PublicCafeController::class, 'index'])->name('home');
+Route::get('/cafes', [PublicCafeController::class, 'index'])->name('cafes.index');
+Route::get('/cafes/{id}', [PublicCafeController::class, 'show'])->name('cafes.show');
+
+// Auth Routes
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Authenticated User Routes
+Route::middleware('auth')->group(function () {
+    Route::post('/cafes/{cafe}/reviews', [PublicReviewController::class, 'store'])->name('reviews.store');
+});
+
+// Admin Routes
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+    Route::resource('/cafes', AdminCafeController::class)->names([
+        'index' => 'admin.cafes.index',
+        'create' => 'admin.cafes.create',
+        'store' => 'admin.cafes.store',
+        'show' => 'admin.cafes.show',
+        'edit' => 'admin.cafes.edit',
+        'update' => 'admin.cafes.update',
+        'destroy' => 'admin.cafes.destroy',
+    ]);
+
+    Route::resource('/reviews', AdminReviewController::class)->names([
+        'index' => 'admin.reviews.index',
+        'show' => 'admin.reviews.show',
+        'update' => 'admin.reviews.update',
+        'destroy' => 'admin.reviews.destroy',
+    ]);
+
+    Route::resource('/users', AdminUserController::class)->names([
+        'index' => 'admin.users.index',
+        'show' => 'admin.users.show',
+        'update' => 'admin.users.update',
+        'destroy' => 'admin.users.destroy',
+    ]);
 });
