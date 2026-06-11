@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ReportController;
 
 // Public Routes
 Route::get('/', [PublicCafeController::class, 'index'])->name('home');
@@ -29,6 +30,7 @@ Route::middleware('auth')->group(function () {
 // Admin Routes
 Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/reports', [ReportController::class, 'index'])->name('admin.reports.index');
 
     Route::resource('/cafes', AdminCafeController::class)->names([
         'index' => 'admin.cafes.index',
