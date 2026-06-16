@@ -1,6 +1,14 @@
 @extends('layouts.app')
-
+{{--
+    File ini adalah contoh lengkap. Anda bisa mengadaptasinya ke dalam file
+    show.blade.php yang sudah ada di proyek Anda.
+--}}
 @section('title', $cafe->name . ' - CafeFinder')
+{{--
+    Asumsi: Anda memiliki file layout utama di resources/views/layouts/app.blade.php
+    yang memiliki @stack('styles') di <head> dan @stack('scripts') sebelum </body>.
+    Jika tidak, Anda bisa menempatkan tag <link> dan <script> langsung di file ini.
+--}}
 
 @push('styles')
 <style>
@@ -321,6 +329,17 @@
     margin-bottom: 1.5rem;
 }
 </style>
+    {{-- 1. CSS Leaflet.js untuk Peta --}}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+        /* 2. Style untuk Kontainer Peta */
+        #map {
+            height: 450px;
+            border-radius: 20px;
+            z-index: 0;
+        }
+    </style>
 @endpush
 
 @section('content')
@@ -379,6 +398,14 @@
                 </div>
             </div>
 
+            {{-- 3. Kontainer Peta --}}
+            @if ($cafe->latitude && $cafe->longitude)
+            <div class="cafe-section">
+                <h2 class="cafe-section-title"><i class="fas fa-map-marked-alt"></i>Lokasi di Peta</h2>
+                <div id="map"></div>
+            </div>
+            @endif
+            
             {{-- Reviews Section --}}
             <div class="cafe-section">
                 <h2 class="cafe-section-title">
@@ -516,43 +543,55 @@
         </div>
     </div>
 </div>
-
-<script>
-let currentRating = 0;
-
-function setRating(rating) {
-    currentRating = rating;
-    document.getElementById('ratingInput').value = rating;
-    updateStars();
-}
-
-function hoverStar(rating) {
-    const stars = document.querySelectorAll('#starRating i');
-    stars.forEach((star, index) => {
-        if (index < rating) {
-            star.classList.add('active');
-        }
-    });
-}
-
-function resetStars() {
-    const stars = document.querySelectorAll('#starRating i');
-    stars.forEach((star, index) => {
-        star.classList.remove('active');
-        star.classList.remove('hover');
-    });
-    updateStars();
-}
-
-function updateStars() {
-    const stars = document.querySelectorAll('#starRating i');
-    stars.forEach((star, index) => {
-        if (index < currentRating) {
-            star.classList.add('active');
-        } else {
-            star.classList.remove('active');
-        }
-    });
-}
-</script>
 @endsection
+
+@push('scripts')
+    {{-- 4. Pustaka JavaScript Leaflet.js --}}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    {{-- 5. Skrip Inisialisasi Peta --}}
+    @if ($cafe->latitude && $cafe->longitude)
+        <script>
+            // Inisialisasi peta dan atur tampilan ke koordinat kafe
+            const map = L.map('map').setView([{{ $cafe->latitude }}, {{ $cafe->longitude }}], 16);
+
+            // Tambahkan tile layer dari OpenStreetMap sebagai latar belakang peta
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            // Tambahkan marker (penanda) di lokasi kafe
+            L.marker([{{ $cafe->latitude }}, {{ $cafe->longitude }}]).addTo(map)
+                .bindPopup(`<b>{{ e($cafe->name) }}</b><br>{{ e($cafe->address) }}`)
+                .openPopup();
+        </script>
+    @endif
+
+    {{-- Script untuk Star Rating --}}
+    <script>
+        let currentRating = 0;
+
+        function setRating(rating) {
+            currentRating = rating;
+            document.getElementById('ratingInput').value = rating;
+            updateStars();
+        }
+
+        function hoverStar(rating) {
+            const stars = document.querySelectorAll('#starRating i');
+            stars.forEach((star, index) => {
+                if (index < rating) { star.classList.add('active'); } else { star.classList.remove('active'); }
+            });
+        }
+
+        function resetStars() { updateStars(); }
+
+        function updateStars() {
+            const stars = document.querySelectorAll('#starRating i');
+            stars.forEach((star, index) => {
+                if (index < currentRating) { star.classList.add('active'); } else { star.classList.remove('active'); }
+            });
+        }
+    </script>
+@endpush
