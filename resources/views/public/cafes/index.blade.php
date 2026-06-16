@@ -382,15 +382,15 @@
 
         <div class="hero-stats">
             <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalCafes }}</div>
+                <div class="hero-stat-value">{{ $totalCafes ?? 0 }}</div>
                 <div class="hero-stat-label">Kafe Terdaftar</div>
             </div>
             <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalReviews }}</div>
+                <div class="hero-stat-value">{{ $totalReviews ?? 0 }}</div>
                 <div class="hero-stat-label">Review</div>
             </div>
             <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalUsers }}</div>
+                <div class="hero-stat-value">{{ $totalUsers ?? 0 }}</div>
                 <div class="hero-stat-label">Pengguna</div>
             </div>
         </div>
@@ -450,7 +450,7 @@
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
-            @forelse($featuredCafes as $cafe)
+            @forelse($featuredCafes ?? [] as $cafe)
             <a href="{{ route('cafes.show', $cafe) }}" class="cafe-card">
                 <div class="cafe-card-image">
                     <img src="{{ $cafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $cafe->name }}">

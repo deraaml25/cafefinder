@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Cafe;
 use App\Models\Facility;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class CafeController extends Controller
@@ -62,8 +63,17 @@ class CafeController extends Controller
 
         $cafes = $query->with('facilities')->paginate(12);
         $facilities = Facility::all();
+        $totalCafes = $cafes->total();
+        $totalReviews = Cafe::where('status', 'active')->sum('review_count'); // sesuaikan dengan opsi di atas
+        $totalUsers = User::count();
+        $featuredCafes = Cafe::where('status', 'active')
+            ->with('facilities')
+            ->orderByDesc('average_rating')
+            ->orderByDesc('review_count')
+            ->take(6)
+            ->get();
 
-        return view('public.cafes.index', compact('cafes', 'facilities'));
+        return view('public.cafes.index', compact('cafes', 'facilities', 'totalCafes', 'totalReviews', 'totalUsers', 'featuredCafes'));
     }
 
     public function show($id)
