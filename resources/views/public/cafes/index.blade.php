@@ -381,11 +381,6 @@
         </form>
 
         <div class="hero-stats">
-            @php
-                $totalCafes = \App\Models\Cafe::count();
-                $totalReviews = \App\Models\Review::count();
-                $totalUsers = \App\Models\User::count();
-            @endphp
             <div class="hero-stat">
                 <div class="hero-stat-value">{{ $totalCafes }}</div>
                 <div class="hero-stat-label">Kafe Terdaftar</div>
@@ -455,14 +450,6 @@
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
-            @php
-                $featuredCafes = \App\Models\Cafe::where('status', 'active')
-                    ->orderByDesc('average_rating')
-                    ->take(3)
-                    ->with('facilities')
-                    ->get();
-            @endphp
-
             @forelse($featuredCafes as $cafe)
             <a href="{{ route('cafes.show', $cafe) }}" class="cafe-card">
                 <div class="cafe-card-image">
