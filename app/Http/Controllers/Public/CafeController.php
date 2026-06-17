@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Cafe;
 use App\Models\Facility;
 use Illuminate\Http\Request;
@@ -21,6 +22,15 @@ class CafeController extends Controller
                   ->orWhere('city', 'like', '%' . $search . '%')
                   ->orWhere('address', 'like', '%' . $search . '%');
             });
+
+            // Catat pencarian ke activity log untuk laporan
+            ActivityLog::record(
+                'search',
+                auth()->id(),
+                null,
+                null,
+                ['keyword' => $search]
+            );
         }
 
         // Filter by facilities
