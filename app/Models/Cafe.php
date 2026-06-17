@@ -19,6 +19,7 @@ class Cafe extends Model
         'average_rating',
         'review_count',
         'price_range',
+        'vibe',
         'opening_hours',
         'image',
         'status',
@@ -38,6 +39,27 @@ class Cafe extends Model
     public function facilities(): BelongsToMany
     {
         return $this->belongsToMany(Facility::class);
+    }
+
+    public function favoritedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
+
+    public function getVibeArrayAttribute(): array
+    {
+        return $this->vibe ? array_map('trim', explode(',', $this->vibe)) : [];
+    }
+
+    public function getFormattedPriceRangeAttribute(): string
+    {
+        return match ($this->price_range) {
+            '$' => '< Rp 25rb',
+            '$$' => 'Rp 25rb - 50rb',
+            '$$$' => 'Rp 50rb - 100rb',
+            '$$$$' => '> Rp 100rb',
+            default => 'Rp 25rb - 50rb',
+        };
     }
 
     public function calculateRating(): void

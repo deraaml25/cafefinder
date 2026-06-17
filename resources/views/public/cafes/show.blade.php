@@ -352,15 +352,27 @@
             {{ $cafe->city }}
         </div>
         <h1 class="cafe-hero-title">{{ $cafe->name }}</h1>
-        <div class="cafe-hero-meta">
-            <div class="cafe-hero-rating">
+        <div class="cafe-hero-meta" style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+            <div class="cafe-hero-rating" style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem;">
                 @for($i = 1; $i <= 5; $i++)
-                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star" style="color: #F59E0B;"></i>
                 @endfor
                 <strong>{{ number_format($cafe->average_rating, 1) }}</strong>
                 <span class="cafe-hero-reviews">({{ $cafe->review_count }} review)</span>
             </div>
-            <div class="cafe-hero-price">{{ $cafe->price_range }}</div>
+            <div class="cafe-hero-price" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; font-weight: 600;">{{ $cafe->formatted_price_range }}</div>
+            
+            @auth
+            <button class="btn btn-secondary btn-sm" id="detailFavBtn" onclick="toggleDetailFavorite({{ $cafe->id }})" style="border-radius:50px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); color: var(--white); font-weight:600; padding: 0.5rem 1.25rem; cursor:pointer; font-family:inherit; transition: all 0.2s;">
+                <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark" id="detailFavIcon" style="margin-right: 0.25rem;"></i>
+                <span id="detailFavText">{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'Tersimpan' : 'Simpan Kafe' }}</span>
+            </button>
+            @else
+            <button class="btn btn-secondary btn-sm" onclick="promptLogin()" style="border-radius:50px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); color: var(--white); font-weight:600; padding: 0.5rem 1.25rem; cursor:pointer; font-family:inherit; transition: all 0.2s;">
+                <i class="far fa-bookmark" style="margin-right: 0.25rem;"></i>
+                <span>Simpan Kafe</span>
+            </button>
+            @endauth
         </div>
     </div>
 </div>
@@ -535,7 +547,7 @@
                         </div>
                         <div class="info-content">
                             <div class="info-label">Range Harga</div>
-                            <div class="info-value">{{ $cafe->price_range }}</div>
+                            <div class="info-value">{{ $cafe->formatted_price_range }}</div>
                         </div>
                     </div>
                 </div>
@@ -592,6 +604,44 @@
             stars.forEach((star, index) => {
                 if (index < currentRating) { star.classList.add('active'); } else { star.classList.remove('active'); }
             });
+        }
+
+        function toggleDetailFavorite(cafeId) {
+            const btn = document.getElementById('detailFavBtn');
+            const icon = document.getElementById('detailFavIcon');
+            const text = document.getElementById('detailFavText');
+            
+            btn.disabled = true;
+            fetch(`/cafes/${cafeId}/favorite`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data) {
+                    if (data.active) {
+                        icon.className = 'fas fa-bookmark';
+                        text.innerText = 'Tersimpan';
+                    } else {
+                        icon.className = 'far fa-bookmark';
+                        text.innerText = 'Simpan Kafe';
+                    }
+                }
+            })
+            .catch(err => console.error(err))
+            .finally(() => {
+                btn.disabled = false;
+            });
+        }
+
+        function promptLogin() {
+            if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
+                window.location.href = "{{ route('login') }}";
+            }
         }
     </script>
 @endpush

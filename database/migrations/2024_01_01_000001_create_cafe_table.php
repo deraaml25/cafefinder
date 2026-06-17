@@ -20,6 +20,7 @@ return new class extends Migration
             $table->decimal('average_rating', 3, 2)->default(0);
             $table->integer('review_count')->default(0);
             $table->enum('price_range', ['$', '$$', '$$$', '$$$$'])->default('$$');
+            $table->string('vibe')->nullable();
             $table->string('opening_hours')->nullable();
             $table->string('image')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
