@@ -643,6 +643,10 @@
                 <i class="fas fa-users"></i>
                 Kelola User
             </a>
+            <a href="{{ route('admin.reports.index') }}" class="{{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
+                <i class="fas fa-chart-line"></i>
+                Laporan
+            </a>
 
             <div style="flex: 1;"></div>
 
