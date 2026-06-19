@@ -12,6 +12,10 @@
                 <a href="{{ route('cafes.index') }}" style="font-weight: 500; color: var(--gray-600); transition: color 0.2s;" onmouseover="this.style.color='#4A342A'" onmouseout="this.style.color='#57534E'">
                     Jelajahi
                 </a>
+                
+                <a href="{{ auth()->check() ? route('favorites.index') : route('login') }}" style="font-weight: 500; color: var(--gray-600); transition: color 0.2s;" onmouseover="this.style.color='#4A342A'" onmouseout="this.style.color='#57534E'">
+                    Favorit
+                </a>
 
                 @auth
                     @if(auth()->user()->isAdmin())
@@ -21,18 +25,24 @@
                     @endif
 
                     <div class="d-flex align-center gap-2" style="margin-left: 1rem; padding-left: 1.5rem; border-left: 1px solid var(--gray-200);">
-                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 600; font-size: 0.875rem;">
+                        <a href="{{ route('favorites.index') }}" style="color: var(--gray-600); transition: color 0.2s; padding: 0.5rem; margin-right: 0.5rem;" onmouseover="this.style.color='#4A342A'" onmouseout="this.style.color='#57534E'" title="Bookmarks">
+                            <i class="far fa-bookmark" style="font-size: 1.1rem;"></i>
+                        </a>
+                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 600; font-size: 0.875rem;" title="{{ auth()->user()->name }}">
                             {{ substr(auth()->user()->name, 0, 1) }}
                         </div>
                         <form action="{{ route('logout') }}" method="POST" style="display: inline;">
                             @csrf
-                            <button type="submit" class="btn btn-ghost btn-sm">
+                            <button type="submit" class="btn btn-ghost btn-sm" title="Log Out">
                                 <i class="fas fa-sign-out-alt"></i>
                             </button>
                         </form>
                     </div>
                 @else
-                    <div class="d-flex align-center gap-2" style="margin-left: 1rem;">
+                    <div class="d-flex align-center gap-2" style="margin-left: 1rem; padding-left: 1.5rem; border-left: 1px solid var(--gray-200);">
+                        <a href="{{ route('login') }}" style="color: var(--gray-600); transition: color 0.2s; padding: 0.5rem; margin-right: 0.5rem;" onmouseover="this.style.color='#4A342A'" onmouseout="this.style.color='#57534E'">
+                            <i class="far fa-bookmark" style="font-size: 1.1rem;"></i>
+                        </a>
                         <a href="{{ route('login') }}" class="btn btn-ghost btn-sm">
                             Masuk
                         </a>

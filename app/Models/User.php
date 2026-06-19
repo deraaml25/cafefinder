@@ -29,6 +29,11 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
+    public function favoriteCafes(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Cafe::class, 'favorites')->withTimestamps();
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

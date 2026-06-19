@@ -6,15 +6,31 @@ use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Cafe;
 use App\Models\Facility;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class CafeController extends Controller
 {
+    public function home(Request $request)
+    {
+        $totalCafes = Cafe::where('status', 'active')->count();
+        $totalReviews = Cafe::where('status', 'active')->sum('review_count');
+        $totalUsers = User::count();
+        $featuredCafes = Cafe::where('status', 'active')
+            ->with('facilities')
+            ->orderByDesc('average_rating')
+            ->orderByDesc('review_count')
+            ->take(6)
+            ->get();
+
+        return view('public.home', compact('totalCafes', 'totalReviews', 'totalUsers', 'featuredCafes'));
+    }
+
     public function index(Request $request)
     {
         $query = Cafe::where('status', 'active');
 
-        // Search
+        // Search Query
         if ($request->has('search') && $request->search) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
@@ -33,17 +49,32 @@ class CafeController extends Controller
             );
         }
 
+        // Filter by City
+        if ($request->has('cities') && is_array($request->cities)) {
+            $query->whereIn('city', $request->cities);
+        }
+
         // Filter by facilities
-        if ($request->has('facilities') && $request->facilities) {
+        if ($request->has('facilities') && is_array($request->facilities)) {
             $facilities = $request->facilities;
             $query->whereHas('facilities', function($q) use ($facilities) {
                 $q->whereIn('facilities.id', $facilities);
             });
         }
 
-        // Filter by price range
+        // Filter by price range (budget)
         if ($request->has('price_range') && $request->price_range) {
             $query->where('price_range', $request->price_range);
+        }
+
+        // Filter by vibe
+        if ($request->has('vibes') && is_array($request->vibes)) {
+            $vibes = $request->vibes;
+            $query->where(function($q) use ($vibes) {
+                foreach ($vibes as $v) {
+                    $q->orWhere('vibe', 'like', '%' . $v . '%');
+                }
+            });
         }
 
         // Filter by rating
@@ -70,10 +101,85 @@ class CafeController extends Controller
                 $query->latest();
         }
 
-        $cafes = $query->with('facilities')->paginate(12);
+        $cafes = $query->with('facilities')->paginate(12)->withQueryString();
         $facilities = Facility::all();
+        $totalCafes = $cafes->total();
 
-        return view('public.cafes.index', compact('cafes', 'facilities'));
+        // Personalized Auto Recommendation for the page
+        $user = auth()->user();
+        $recommendedCafes = collect();
+        if ($user) {
+            $favorites = $user->favoriteCafes()->with('facilities')->get();
+            if ($favorites->count() > 0) {
+                $favCafeIds = $favorites->pluck('id')->toArray();
+                
+                // Extract favorite vibes and facilities
+                $favVibes = [];
+                $favFacIds = [];
+                foreach ($favorites as $fav) {
+                    $favVibes = array_merge($favVibes, $fav->vibe_array);
+                    $favFacIds = array_merge($favFacIds, $fav->facilities->pluck('id')->toArray());
+                }
+                
+                $vibeCounts = array_count_values($favVibes);
+                arsort($vibeCounts);
+                $topVibes = array_slice(array_keys($vibeCounts), 0, 2);
+                
+                $facCounts = array_count_values($favFacIds);
+                arsort($facCounts);
+                $topFacIds = array_slice(array_keys($facCounts), 0, 3);
+
+                // Get other cafes and calculate match percentage
+                $allActiveCafes = Cafe::where('status', 'active')
+                    ->whereNotIn('id', $favCafeIds)
+                    ->with('facilities')
+                    ->get();
+
+                $scoredCafes = collect();
+                foreach ($allActiveCafes as $cafe) {
+                    $score = 40.0; // Base score
+                    
+                    // Vibe match
+                    foreach ($cafe->vibe_array as $v) {
+                        if (in_array($v, $topVibes)) {
+                            $score += 20.0;
+                        }
+                    }
+                    
+                    // Facility match
+                    foreach ($cafe->facilities as $f) {
+                        if (in_array($f->id, $topFacIds)) {
+                            $score += 10.0;
+                        }
+                    }
+                    
+                    // Rating match
+                    $score += ($cafe->average_rating * 2.0);
+                    $score = min(100.0, max(0.0, $score));
+                    
+                    $cafe->score_relevance = round($score, 1);
+                    $scoredCafes->push($cafe);
+                }
+
+                $recommendedCafes = $scoredCafes->sortByDesc('score_relevance')->take(3);
+            }
+        }
+
+        if ($recommendedCafes->isEmpty()) {
+            // Guest fallback - recommend top 3 popular cafes
+            $recommendedCafes = Cafe::where('status', 'active')
+                ->with('facilities')
+                ->orderByDesc('average_rating')
+                ->orderByDesc('review_count')
+                ->take(3)
+                ->get()
+                ->map(function($cafe) {
+                    $cafe->score_relevance = 85.0; // default score
+                    return $cafe;
+                });
+        }
+
+        return view('public.cafes.index', compact('cafes', 'facilities', 'totalCafes', 'recommendedCafes'));
     }
 
     public function show($id)

@@ -1,188 +1,259 @@
 @extends('layouts.app')
 
-@section('title', 'CafeFinder - Temukan Kafe Impian Anda')
+@section('title', 'Jelajahi Kafe - CafeFinder')
 
 @push('styles')
 <style>
-.hero-section {
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-900) 100%);
+/* Explore Page layout styling */
+.explore-container {
+    padding: 3rem 0;
 }
 
-.hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
+.explore-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
 }
 
-.hero-bg::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 80%, rgba(74, 52, 42, 0.4) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(107, 78, 61, 0.3) 0%, transparent 50%),
-        url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1600') center/cover no-repeat;
-    opacity: 0.6;
+@media (max-width: 992px) {
+    .explore-layout {
+        grid-template-columns: 1fr;
+    }
+    .filter-sidebar {
+        position: sticky;
+        top: 80px;
+        z-index: 50;
+    }
 }
 
-.hero-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    color: var(--white);
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
-}
-
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 50px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    margin-bottom: 1.5rem;
-}
-
-.hero-title {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, var(--white) 0%, var(--gray-300) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.hero-subtitle {
-    font-size: 1.25rem;
-    color: var(--gray-400);
-    margin-bottom: 2.5rem;
-    line-height: 1.7;
-}
-
-.hero-search {
-    display: flex;
-    gap: 1rem;
-    max-width: 600px;
-    margin: 0 auto;
+/* Sidebar filter styling */
+.filter-sidebar {
     background: var(--white);
-    padding: 0.5rem;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border-radius: 24px;
+    border: 1px solid var(--gray-200);
+    padding: 1.75rem;
+    height: fit-content;
 }
 
-.hero-search input {
-    flex: 1;
-    border: none;
-    padding: 1rem 1.5rem;
-    font-size: 1rem;
-    background: transparent;
-    border-radius: 16px;
-}
-
-.hero-search input:focus {
-    outline: none;
-    box-shadow: none;
-}
-
-.hero-search button {
-    padding: 1rem 2rem;
-    border-radius: 16px;
-}
-
-.hero-stats {
+.filter-header {
     display: flex;
-    justify-content: center;
-    gap: 3rem;
-    margin-top: 4rem;
-}
-
-.hero-stat {
-    text-align: center;
-}
-
-.hero-stat-value {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--white);
-}
-
-.hero-stat-label {
-    font-size: 0.875rem;
-    color: var(--gray-400);
-}
-
-/* Featured Section */
-.section-header {
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-.section-badge {
-    display: inline-flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    background: rgba(74, 52, 42, 0.1);
-    border-radius: 50px;
-    font-size: 0.875rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.filter-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--gray-800);
+}
+
+.filter-reset {
+    font-size: 0.8125rem;
     font-weight: 600;
+    color: var(--gray-500);
+    text-decoration: underline;
+}
+
+.filter-reset:hover {
     color: var(--primary);
+}
+
+.filter-section {
+    margin-bottom: 2rem;
+}
+
+.filter-section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     margin-bottom: 1rem;
 }
 
-.section-title {
-    font-size: 2.5rem;
+/* Budget Selector */
+.budget-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.budget-btn {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.budget-btn:hover {
+    border-color: var(--primary);
+    background: var(--gray-50);
+}
+
+.budget-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* Custom Checkbox */
+.facility-checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.facility-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    color: var(--gray-700);
+    font-weight: 500;
+}
+
+.facility-checkbox input {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* Vibes Pills */
+.vibes-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.vibe-pill {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.vibe-pill:hover {
+    border-color: var(--primary);
+    background: var(--gray-50);
+}
+
+.vibe-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* Rating Slider/Steps */
+.rating-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.rating-slider {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.rating-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    font-weight: 600;
+}
+
+/* Explore content styling */
+.explore-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.results-count {
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--gray-800);
-    margin-bottom: 0.75rem;
 }
 
-.section-subtitle {
-    font-size: 1.125rem;
-    color: var(--gray-500);
-    max-width: 600px;
-    margin: 0 auto;
+.sort-select {
+    padding: 0.625rem 1.25rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    cursor: pointer;
+    font-family: inherit;
+    outline: none;
 }
 
-/* Cafe Cards */
+.sort-select:focus {
+    border-color: var(--primary);
+}
+
+/* Cafe Grid & Cards */
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+    .explore-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 640px) {
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .cafe-card {
     background: var(--white);
     border-radius: 24px;
     overflow: hidden;
-    border: 1px solid var(--gray-100);
+    border: 1px solid var(--gray-200);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cafe-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
-    border-color: transparent;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+    border-color: var(--gray-300);
 }
 
 .cafe-card-image {
     position: relative;
-    height: 220px;
+    height: 200px;
     overflow: hidden;
+    background: var(--gray-100);
 }
 
 .cafe-card-image img {
@@ -200,47 +271,76 @@
     position: absolute;
     top: 1rem;
     right: 1rem;
-    padding: 0.5rem 1rem;
-    background: var(--white);
+    padding: 0.4rem 0.75rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-radius: 50px;
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     color: var(--gray-800);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.cafe-card-fav-btn {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 38px;
+    height: 38px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+}
+
+.cafe-card-fav-btn:hover {
+    transform: scale(1.1);
+}
+
+.cafe-card-fav-btn.active i {
+    color: var(--danger) !important;
 }
 
 .cafe-card-body {
-    padding: 1.5rem;
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .cafe-card-location {
     display: flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.35rem;
     font-size: 0.8125rem;
     color: var(--gray-500);
     margin-bottom: 0.5rem;
+    font-weight: 500;
 }
 
 .cafe-card-title {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--gray-800);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
 }
 
-.cafe-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 1rem;
-    border-top: 1px solid var(--gray-100);
+.cafe-card-title a:hover {
+    color: var(--primary);
 }
 
 .cafe-card-rating {
     display: flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
 }
 
 .cafe-card-rating i {
@@ -250,285 +350,447 @@
 .cafe-card-rating span {
     font-weight: 600;
     color: var(--gray-800);
+    font-size: 0.8125rem;
 }
 
 .cafe-card-reviews {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     color: var(--gray-400);
+}
+
+.cafe-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--gray-100);
+    margin-top: auto;
 }
 
 .cafe-card-facilities {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.25rem;
 }
 
 .cafe-card-facility {
-    padding: 0.375rem 0.75rem;
+    padding: 0.25rem 0.5rem;
     background: var(--gray-50);
-    border-radius: 8px;
-    font-size: 0.75rem;
+    border-radius: 6px;
+    font-size: 0.6875rem;
     color: var(--gray-600);
-}
-
-/* CTA Section */
-.cta-section {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-    border-radius: 32px;
-    padding: 4rem;
-    text-align: center;
-    color: var(--white);
-    position: relative;
-    overflow: hidden;
-}
-
-.cta-section::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -20%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    border-radius: 50%;
-}
-
-.cta-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 1rem;
-}
-
-.cta-subtitle {
-    font-size: 1.125rem;
-    opacity: 0.9;
-    margin-bottom: 2rem;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Features Grid */
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-}
-
-.feature-card {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 2rem;
-    text-align: center;
+    font-weight: 500;
     border: 1px solid var(--gray-100);
+}
+
+/* Refined filter dotted card helper */
+.refine-help-card {
+    border: 2px dashed var(--gray-300);
+    border-radius: 24px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 300px;
+    background: transparent;
     transition: all 0.3s;
 }
 
-.feature-card:hover {
+.refine-help-card:hover {
     border-color: var(--primary);
-    transform: translateY(-4px);
+    background: rgba(74, 52, 42, 0.01);
 }
 
-.feature-icon {
-    width: 64px;
-    height: 64px;
-    background: linear-gradient(135deg, rgba(74, 52, 42, 0.1) 0%, rgba(74, 52, 42, 0.05) 100%);
-    border-radius: 20px;
+.refine-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gray-100);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1.25rem;
+    color: var(--gray-500);
+    margin-bottom: 1.25rem;
+    position: relative;
 }
 
-.feature-icon i {
-    font-size: 1.5rem;
+.refine-icon i.fa-search {
+    font-size: 1.25rem;
+}
+
+.refine-icon i.fa-times {
+    font-size: 0.75rem;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.refine-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray-700);
+    margin-bottom: 0.5rem;
+}
+
+.refine-desc {
+    font-size: 0.8125rem;
+    color: var(--gray-400);
+    line-height: 1.5;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.breadcrumbs a:hover {
     color: var(--primary);
 }
 
-.feature-title {
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--gray-800);
-    margin-bottom: 0.75rem;
+/* Auto recommendation banner */
+.rec-banner {
+    background: linear-gradient(135deg, rgba(74, 52, 42, 0.03) 0%, rgba(107, 78, 61, 0.06) 100%);
+    border: 1.5px solid rgba(74, 52, 42, 0.1);
+    border-radius: 24px;
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
 }
 
-.feature-desc {
-    font-size: 0.9375rem;
-    color: var(--gray-500);
-    line-height: 1.6;
+.rec-banner-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.rec-banner-badge {
+    background: var(--primary);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
 }
 </style>
 @endpush
 
 @section('content')
-{{-- Hero Section --}}
-<section class="hero-section">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-        <div class="hero-badge">
-            <i class="fas fa-sparkles"></i>
-            Temukan kafe terbaik di sekitarmu
-        </div>
-        <h1 class="hero-title">Nongkrong Tanpa Ribet, Kopi Tanpa Batas</h1>
-        <p class="hero-subtitle">CafeFinder membantu kamu menemukan kafe impian dengan informasi lengkap, review terpercaya, dan rekomendasi personal</p>
-
-        <form action="{{ route('cafes.index') }}" method="GET" class="hero-search">
-            <input type="text" name="search" placeholder="Cari nama kafe atau lokasi...">
-            <button type="submit" class="btn btn-primary">
-                <i class="fas fa-search"></i>
-                Cari
-            </button>
-        </form>
-
-        <div class="hero-stats">
-            @php
-                $totalCafes = \App\Models\Cafe::count();
-                $totalReviews = \App\Models\Review::count();
-                $totalUsers = \App\Models\User::count();
-            @endphp
-            <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalCafes }}</div>
-                <div class="hero-stat-label">Kafe Terdaftar</div>
-            </div>
-            <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalReviews }}</div>
-                <div class="hero-stat-label">Review</div>
-            </div>
-            <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalUsers }}</div>
-                <div class="hero-stat-label">Pengguna</div>
-            </div>
-        </div>
+<div class="container explore-container">
+    {{-- Breadcrumbs --}}
+    <div class="breadcrumbs">
+        <a href="{{ route('home') }}">Beranda</a>
+        <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i>
+        <span>Hasil Pencarian</span>
     </div>
-</section>
 
-{{-- Features Section --}}
-<section class="section" style="background: var(--gray-50);">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-badge">
-                <i class="fas fa-star"></i>
-                Mengapa Kami
-            </div>
-            <h2 class="section-title">Fitur Unggulan</h2>
-            <p class="section-subtitle">Nikmati pengalaman menemukan kafe terbaik dengan fitur-fitur yang kami sediakan</p>
+    {{-- Auto Recommendations Row (FR-003) --}}
+    @if(isset($recommendedCafes) && $recommendedCafes->count() > 0)
+    <div class="rec-banner fade-in">
+        <div class="rec-banner-header">
+            <span class="rec-banner-badge">
+                <i class="fas fa-magic"></i>
+                Rekomendasi Cafe Otomatis
+            </span>
+            <span style="font-size: 0.875rem; font-weight: 600; color: var(--gray-600);">Kafe yang paling cocok dengan preferensi / favorit Anda:</span>
         </div>
-
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-star"></i>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+            @foreach($recommendedCafes as $recCafe)
+            <div style="background: var(--white); border-radius: 20px; padding: 1rem; border: 1.5px solid rgba(74, 52, 42, 0.1); display: flex; gap: 1rem; align-items: center;">
+                <div style="width: 80px; height: 65px; border-radius: 12px; overflow: hidden; background: var(--gray-100); flex-shrink: 0;">
+                    <img src="{{ $recCafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200' }}" style="width:100%; height:100%; object-fit:cover;">
                 </div>
-                <h3 class="feature-title">Review Terpercaya</h3>
-                <p class="feature-desc">Semua review berasal dari pengguna nyata yang telah mengunjungi kafe secara langsung</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-map-marked-alt"></i>
-                </div>
-                <h3 class="feature-title">Informasi Lengkap</h3>
-                <p class="feature-desc">Lokasi, jam buka, fasilitas, dan range harga - semua dalam satu platform</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-magic"></i>
-                </div>
-                <h3 class="feature-title">Rekomendasi Smart</h3>
-                <p class="feature-desc">Algoritma rekomendasi yang mempersonalisasi pilihan berdasarkan preferensimu</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- Featured Cafes --}}
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-badge">
-                <i class="fas fa-fire"></i>
-                Populer
-            </div>
-            <h2 class="section-title">Kafe Trending</h2>
-            <p class="section-subtitle">Kafe-kafe dengan rating dan review terbaik yang sedang populer</p>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
-            @php
-                $featuredCafes = \App\Models\Cafe::where('status', 'active')
-                    ->orderByDesc('average_rating')
-                    ->take(3)
-                    ->with('facilities')
-                    ->get();
-            @endphp
-
-            @forelse($featuredCafes as $cafe)
-            <a href="{{ route('cafes.show', $cafe) }}" class="cafe-card">
-                <div class="cafe-card-image">
-                    <img src="{{ $cafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $cafe->name }}">
-                    <div class="cafe-card-badge">{{ $cafe->price_range }}</div>
-                </div>
-                <div class="cafe-card-body">
-                    <div class="cafe-card-location">
-                        <i class="fas fa-map-marker-alt"></i>
-                        {{ $cafe->city }}
+                <div style="flex:1; min-width:0;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                        <h4 style="font-size: 0.95rem; font-weight:700; color:var(--gray-800); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-right: 0.25rem;">
+                            <a href="{{ route('cafes.show', $recCafe) }}" style="color:inherit;">{{ $recCafe->name }}</a>
+                        </h4>
+                        <span style="font-size: 0.6875rem; font-weight:700; background:#D1FAE5; color:#065F46; padding: 0.15rem 0.4rem; border-radius: 4px; flex-shrink:0;">
+                            {{ $recCafe->score_relevance ?? 85 }}% Cocok
+                        </span>
                     </div>
-                    <h3 class="cafe-card-title">{{ $cafe->name }}</h3>
-                    <div class="cafe-card-footer">
+                    <p style="font-size: 0.75rem; color:var(--gray-500); display:flex; align-items:center; gap:0.25rem; margin-top:0.15rem; margin-bottom: 0.25rem;">
+                        <i class="fas fa-map-marker-alt"></i> {{ $recCafe->city }}
+                    </p>
+                    <div style="display:flex; align-items:center; gap:0.35rem; font-size:0.75rem;">
+                        <i class="fas fa-star" style="color:#F59E0B;"></i>
+                        <strong style="color:var(--gray-800);">{{ number_format($recCafe->average_rating, 1) }}</strong>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
+    <div class="explore-layout">
+        {{-- Left: Sidebar Filter --}}
+        <aside class="filter-sidebar">
+            <form id="filterForm" action="{{ route('cafes.index') }}" method="GET">
+                {{-- Search query hidden if searched --}}
+                @if(request('search'))
+                    <input type="hidden" name="search" value="{{ request('search') }}">
+                @endif
+
+                <div class="filter-header">
+                    <span class="filter-title">Filter</span>
+                    <a href="{{ route('cafes.index') }}" class="filter-reset">Reset</a>
+                </div>
+
+                {{-- KOTA --}}
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Kota</h4>
+                    <div class="facility-checkbox-list">
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="cities[]" value="Purwokerto" 
+                                   {{ is_array(request('cities')) && in_array('Purwokerto', request('cities')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Purwokerto
+                        </label>
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="cities[]" value="Purbalingga"
+                                   {{ is_array(request('cities')) && in_array('Purbalingga', request('cities')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Purbalingga
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Anggaran</h4>
+                    <div class="budget-selector" style="grid-template-columns: repeat(2, 1fr); gap: 0.5rem;">
+                        <input type="hidden" name="price_range" id="priceRangeInput" value="{{ request('price_range') }}">
+                        <button type="button" class="budget-btn {{ request('price_range') === '$' ? 'active' : '' }}" onclick="selectBudget('$')" style="font-size: 0.75rem; padding: 0.5rem 0.25rem;">< 25rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$' ? 'active' : '' }}" onclick="selectBudget('$$')" style="font-size: 0.75rem; padding: 0.5rem 0.25rem;">25 - 50rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$$' ? 'active' : '' }}" onclick="selectBudget('$$$')" style="font-size: 0.75rem; padding: 0.5rem 0.25rem;">50 - 100rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$$$' ? 'active' : '' }}" onclick="selectBudget('$$$$')" style="font-size: 0.75rem; padding: 0.5rem 0.25rem;">> 100rb</button>
+                    </div>
+                </div>
+
+                {{-- FASILITAS --}}
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Fasilitas</h4>
+                    <div class="facility-checkbox-list">
+                        @foreach($facilities ?? [] as $facility)
+                            <label class="facility-checkbox">
+                                <input type="checkbox" name="facilities[]" value="{{ $facility->id }}"
+                                       {{ is_array(request('facilities')) && in_array($facility->id, request('facilities')) ? 'checked' : '' }}
+                                       onchange="submitFilterForm()">
+                                {{ $facility->name }}
+                            </label>
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- VIBE --}}
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Vibe</h4>
+                    <div class="vibes-pills">
+                        <input type="hidden" name="vibes[]" id="vibeInput" value="{{ is_array(request('vibes')) ? request('vibes')[0] ?? '' : '' }}">
+                        @php
+                            $selectedVibe = is_array(request('vibes')) ? request('vibes')[0] ?? '' : '';
+                        @endphp
+                        <button type="button" class="vibe-pill {{ $selectedVibe === 'Work-friendly' ? 'active' : '' }}" onclick="selectVibe('Work-friendly')">Work-friendly</button>
+                        <button type="button" class="vibe-pill {{ $selectedVibe === 'Aesthetic' ? 'active' : '' }}" onclick="selectVibe('Aesthetic')">Aesthetic</button>
+                        <button type="button" class="vibe-pill {{ $selectedVibe === 'Cozy' ? 'active' : '' }}" onclick="selectVibe('Cozy')">Cozy</button>
+                        <button type="button" class="vibe-pill {{ $selectedVibe === 'Minimalist' ? 'active' : '' }}" onclick="selectVibe('Minimalist')">Minimalist</button>
+                    </div>
+                </div>
+
+                {{-- RATING MINIMUM --}}
+                <div class="filter-section" style="margin-bottom: 0;">
+                    <h4 class="filter-section-title">Rating Minimum</h4>
+                    <div class="rating-steps">
+                        <input type="range" name="min_rating" min="1.0" max="5.0" step="1.0" 
+                               value="{{ request('min_rating', '1.0') }}" class="rating-slider" onchange="submitFilterForm()">
+                        <div class="rating-labels">
+                            <span>1.0</span>
+                            <span>3.0</span>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Hidden input for sort --}}
+                <input type="hidden" name="sort" id="sortInput" value="{{ request('sort', 'latest') }}">
+            </form>
+        </aside>
+
+        {{-- Right: Content --}}
+        <main>
+            <div class="explore-header">
+                <h2 class="results-count">
+                    @php
+                        $cityNames = is_array(request('cities')) ? implode(' & ', request('cities')) : 'Purwokerto & Purbalingga';
+                    @endphp
+                    Menampilkan {{ $totalCafes }} Kafe di {{ $cityNames }}
+                </h2>
+                
+                <select class="sort-select" onchange="applySort(this.value)">
+                    <option value="latest" {{ request('sort') === 'latest' ? 'selected' : '' }}>Urutan: Terbaru</option>
+                    <option value="rating" {{ request('sort') === 'rating' ? 'selected' : '' }}>Urutan: Terpopuler</option>
+                    <option value="reviews" {{ request('sort') === 'reviews' ? 'selected' : '' }}>Urutan: Ulasan Terbanyak</option>
+                    <option value="price_low" {{ request('sort') === 'price_low' ? 'selected' : '' }}>Urutan: Harga Termurah</option>
+                    <option value="price_high" {{ request('sort') === 'price_high' ? 'selected' : '' }}>Urutan: Harga Termahal</option>
+                </select>
+            </div>
+
+            <div class="explore-grid">
+                @forelse($cafes as $cafe)
+                <div class="cafe-card">
+                    <div class="cafe-card-image">
+                        <a href="{{ route('cafes.show', $cafe) }}">
+                            <img src="{{ $cafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $cafe->name }}">
+                        </a>
+                        <div class="cafe-card-badge">{{ $cafe->formatted_price_range }}</div>
+                        
+                        @auth
+                        <button class="cafe-card-fav-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" onclick="toggleFavorite(this, {{ $cafe->id }})">
+                            <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-heart"></i>
+                        </button>
+                        @else
+                        <button class="cafe-card-fav-btn" onclick="promptLogin()">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        @endauth
+                    </div>
+                    <div class="cafe-card-body">
+                        <div class="cafe-card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {{ $cafe->city }}
+                        </div>
+                        <h3 class="cafe-card-title">
+                            <a href="{{ route('cafes.show', $cafe) }}">{{ $cafe->name }}</a>
+                        </h3>
                         <div class="cafe-card-rating">
                             <i class="fas fa-star"></i>
                             <span>{{ number_format($cafe->average_rating, 1) }}</span>
-                            <span class="cafe-card-reviews">({{ $cafe->review_count }} review)</span>
+                            <span class="cafe-card-reviews">({{ $cafe->review_count }} ulasan)</span>
                         </div>
-                        <div class="cafe-card-facilities">
-                            @foreach($cafe->facilities->take(2) as $facility)
-                                <span class="cafe-card-facility">{{ $facility->name }}</span>
-                            @endforeach
+                        <div class="cafe-card-footer">
+                            <div class="cafe-card-facilities">
+                                @foreach($cafe->facilities->take(2) as $fac)
+                                    <span class="cafe-card-facility" title="{{ $fac->name }}">{{ $fac->name }}</span>
+                                @endforeach
+                            </div>
+                            <div style="font-size: 0.65rem; font-weight:700; color:var(--primary); background:rgba(74, 52, 42, 0.05); padding:0.25rem 0.5rem; border-radius:4px;">
+                                {{ $cafe->vibe_array[0] ?? 'Cafe' }}
+                            </div>
                         </div>
                     </div>
                 </div>
-            </a>
-            @empty
-            <div style="grid-column: span 3; text-align: center; padding: 4rem; color: var(--gray-400);">
-                <i class="fas fa-store" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
-                <p>Belum ada kafe yang tersedia</p>
-            </div>
-            @endforelse
-        </div>
+                @empty
+                <div style="grid-column: span 3; text-align: center; padding: 4rem 1.5rem; color: var(--gray-400);">
+                    <i class="fas fa-search-minus" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                    <p style="font-size: 1.125rem; font-weight: 600; color: var(--gray-700);">Tidak ada kafe yang sesuai filter</p>
+                    <p style="font-size: 0.875rem; margin-top: 0.25rem;">Coba atur ulang atau reset filter pencarian Anda.</p>
+                </div>
+                @endforelse
 
-        <div style="text-align: center; margin-top: 3rem;">
-            <a href="{{ route('cafes.index') }}" class="btn btn-secondary btn-lg">
-                Lihat Semua Kafe
-                <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-{{-- CTA Section --}}
-<section class="section" style="background: var(--gray-50);">
-    <div class="container">
-        <div class="cta-section">
-            <h2 class="cta-title">Siap Menemukan Kafe Impian?</h2>
-            <p class="cta-subtitle">Bergabung dengan ribuan pengguna CafeFinder dan mulai eksplorasi dunia kafe hari ini</p>
-            @guest
-            <div style="display: flex; gap: 1rem; justify-content: center;">
-                <a href="{{ route('register') }}" class="btn btn-lg" style="background: var(--white); color: var(--primary);">
-                    <i class="fas fa-user-plus"></i>
-                    Daftar Gratis
-                </a>
-                <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.3);">
-                    Jelajahi Dulu
-                </a>
+                {{-- Refine help card display at the end of results if we have matches --}}
+                @if($cafes->count() > 0)
+                <div class="refine-help-card">
+                    <div class="refine-icon">
+                        <i class="fas fa-search"></i>
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <h3 class="refine-title">Belum menemukan yang pas?</h3>
+                    <p class="refine-desc">Coba ganti filter pencarianmu untuk melihat kafe lain.</p>
+                </div>
+                @endif
             </div>
-            @else
-            <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: var(--white); color: var(--primary);">
-                Jelajahi Kafe
-                <i class="fas fa-arrow-right"></i>
-            </a>
-            @endguest
-        </div>
+
+            {{-- Pagination --}}
+            <div style="margin-top: 3rem;">
+                {{ $cafes->links() }}
+            </div>
+        </main>
     </div>
-</section>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+    function submitFilterForm() {
+        document.getElementById('filterForm').submit();
+    }
+
+    function selectBudget(priceRange) {
+        const input = document.getElementById('priceRangeInput');
+        
+        if (input.value === priceRange) {
+            input.value = ''; // toggle off
+        } else {
+            input.value = priceRange;
+        }
+        submitFilterForm();
+    }
+
+    function selectVibe(vibe) {
+        const input = document.getElementById('vibeInput');
+        
+        if (input.value === vibe) {
+            input.value = ''; // toggle off
+        } else {
+            input.value = vibe;
+        }
+        submitFilterForm();
+    }
+
+    function applySort(sortVal) {
+        document.getElementById('sortInput').value = sortVal;
+        submitFilterForm();
+    }
+
+    // AJAX Bookmark Favorites
+    function toggleFavorite(button, cafeId) {
+        button.disabled = true;
+        fetch(`/cafes/${cafeId}/favorite`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (response.status === 401) {
+                window.location.href = "{{ route('login') }}";
+                return;
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data) {
+                const icon = button.querySelector('i');
+                if (data.active) {
+                    button.classList.add('active');
+                    icon.className = 'fas fa-heart text-red-500';
+                } else {
+                    button.classList.remove('active');
+                    icon.className = 'far fa-heart';
+                }
+            }
+        })
+        .catch(err => console.error(err))
+        .finally(() => {
+            button.disabled = false;
+        });
+    }
+
+    function promptLogin() {
+        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
+            window.location.href = "{{ route('login') }}";
+        }
+    }
+</script>
+@endpush

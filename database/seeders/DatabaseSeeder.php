@@ -20,21 +20,29 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
         ]);
 
-        // Create sample member
-        $member = User::create([
+        // Create sample members
+        $member1 = User::create([
             'name' => 'John Doe',
             'email' => 'john@example.com',
             'password' => bcrypt('password'),
             'role' => 'member',
         ]);
 
-        // Create facilities
+        $member2 = User::create([
+            'name' => 'Dera Amelia',
+            'email' => 'dera@example.com',
+            'password' => bcrypt('password'),
+            'role' => 'member',
+        ]);
+
+        // Create facilities to match filters and tags
         $facilities = [
-            ['name' => 'WiFi', 'icon' => 'wifi'],
+            ['name' => 'WiFi Cepat', 'icon' => 'wifi'],
             ['name' => 'Power Outlet', 'icon' => 'plug'],
-            ['name' => 'AC', 'icon' => 'snowflake'],
             ['name' => 'Outdoor Seating', 'icon' => 'sun'],
-            ['name' => 'Parking', 'icon' => 'car'],
+            ['name' => 'Smoking Area', 'icon' => 'smoking'],
+            ['name' => 'Parkir Luas', 'icon' => 'car'],
+            ['name' => 'AC', 'icon' => 'snowflake'],
             ['name' => 'Live Music', 'icon' => 'music'],
             ['name' => 'Meeting Room', 'icon' => 'briefcase'],
             ['name' => 'Pet Friendly', 'icon' => 'paw'],
@@ -44,108 +52,108 @@ class DatabaseSeeder extends Seeder
             Facility::create($facility);
         }
 
-        // Create sample cafes
-        $cafes = [
-            [
-                'name' => 'Kedai Kopi Nusantara',
-                'address' => 'Jl. Sudirman No. 123',
-                'city' => 'Jakarta',
-                'latitude' => -6.2088,
-                'longitude' => 106.8456,
-                'phone' => '021-12345678',
-                'description' => 'Kedai kopi dengan suasana tradisional Indonesia yang nyaman. Menyajikan berbagai pilihan kopi dari seluruh nusantara dengan racikan modern.',
-                'price_range' => '$$',
-                'opening_hours' => '07:00 - 23:00',
-                'image' => 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800',
-                'facilities' => ['WiFi', 'Power Outlet', 'AC'],
-            ],
-            [
-                'name' => 'Brew House Coffee',
-                'address' => 'Jl. Kemang Raya No. 45',
-                'city' => 'Jakarta',
-                'latitude' => -6.2891,
-                'longitude' => 106.8106,
-                'phone' => '021-87654321',
-                'description' => 'Specialty coffee shop dengan single origin beans pilihan. Barista bersertifikasi internasional siap memanjakan lidah Anda.',
-                'price_range' => '$$$',
-                'opening_hours' => '08:00 - 22:00',
-                'image' => 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800',
-                'facilities' => ['WiFi', 'Power Outlet', 'AC', 'Meeting Room'],
-            ],
-            [
-                'name' => 'The Coffee Library',
-                'address' => 'Jl. Pangeran Antasari No. 88',
-                'city' => 'Jakarta',
-                'latitude' => -6.2456,
-                'longitude' => 106.7833,
-                'phone' => '021-11223344',
-                'description' => 'Kafe minimalis dengan nuansa library yang tenang. Sempurna untuk membaca buku atau bekerja dengan tenang.',
-                'price_range' => '$$',
-                'opening_hours' => '09:00 - 21:00',
-                'image' => 'https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=800',
-                'facilities' => ['WiFi', 'Power Outlet', 'AC', 'Parking'],
-            ],
-            [
-                'name' => 'Ruang Tenang Cafe',
-                'address' => 'Jl. Ampera Raya No. 15',
-                'city' => 'Jakarta',
-                'latitude' => -6.2715,
-                'longitude' => 106.7685,
-                'phone' => '021-55667788',
-                'description' => 'Coworking space sekaligus kafe dengan suasana asri. Dilengkapi berbagai fasilitas untuk produktivitas Anda.',
-                'price_range' => '$$$',
-                'opening_hours' => '07:00 - 22:00',
-                'image' => 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800',
-                'facilities' => ['WiFi', 'Power Outlet', 'AC', 'Meeting Room', 'Parking'],
-            ],
-            [
-                'name' => 'Garden Coffee Corner',
-                'address' => 'Jl. Tebet Raya No. 66',
-                'city' => 'Jakarta',
-                'latitude' => -6.2425,
-                'longitude' => 106.8527,
-                'phone' => '021-99887766',
-                'description' => 'Kafe dengan konsep garden yang menyegarkan. Dikelilingi tanaman hijau yang membuat suasana santai dan nyaman.',
-                'price_range' => '$$',
-                'opening_hours' => '08:00 - 20:00',
-                'image' => 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800',
-                'facilities' => ['WiFi', 'Outdoor Seating', 'Pet Friendly'],
-            ],
-            [
-                'name' => 'Jazz & Espresso',
-                'address' => 'Jl. Senopati No. 32',
-                'city' => 'Jakarta',
-                'latitude' => -6.2412,
-                'longitude' => 106.7812,
-                'phone' => '021-44556677',
-                'description' => 'Kafe dengan Live Music jazz setiap malam. Suasana romantis dengan pencahayaan yang hangat.',
-                'price_range' => '$$$$',
-                'opening_hours' => '18:00 - 01:00',
-                'image' => 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800',
-                'facilities' => ['Live Music', 'AC', 'Parking'],
-            ],
+        // List of 52 cafe names to generate rich unique dataset
+        $cafeNames = [
+            'Society Coffee House', 'Orak Arik Cafe & Space', 'Choco Klik Cafe', 'Hangout Cafe & Resto',
+            'Table Nine Kitchen & Co.', 'Loja Cafe Purwokerto', 'Kopi Sadis Purbalingga', 'Banyu Mili Cafe & Resto',
+            'Kopi Karang Purbalingga', 'Piknik Kopi Purbalingga', 'Kopi Senja Purwokerto', 'Sore Hari Coffee',
+            'Ruang Nugas Space', 'Garis Batas Kopi', 'Titik Temu Space Purwokerto', 'Kopi & Teman', 'Kancah Kopi',
+            'Seduhan Jiwa Coffee', 'Kopi Sila Purbalingga', 'Cangkir Hangat Cafe', 'Warung Kopi Rakyat', 'Kopi Halaman',
+            'Taman Kopi Resto', 'Kopi Sejuk Baturraden', 'Lentera Cafe', 'Coffee Corner', 'Brew & Bite',
+            'Kopi Kampus Unsoed', 'Kopi Pagi Purwokerto', 'Kopi Sepeda Purbalingga', 'Kedai Seduh Sore', 'Gula & Kopi',
+            'Kopi Tradisi Purwokerto', 'Gubuk Kopi', 'Kopi Puncak Purbalingga', 'Kopi & Cokelat', 'Coffee Lab Room',
+            'Kopi Kebun Purwokerto', 'Selasar Kopi', 'Kopi Kita', 'Kopi Rasa Purbalingga', 'Kopi Sahabat',
+            'Aroma Kopi Coffee', 'Dapur Kopi & Eatery', 'Kopi Damai Space', 'Kopi Rindu Purwokerto',
+            'Kopi Hangat Senja', 'Kopi Sore Hari', 'Kopi Malam Purbalingga', 'Kopi Subuh Purwokerto', 'Kopi Nusantara Purbalingga',
+            'Kopi Oey Purwokerto'
         ];
 
-        foreach ($cafes as $cafeData) {
-            $facilities = $cafeData['facilities'];
-            unset($cafeData['facilities']);
+        $prices = ['$', '$$', '$$$', '$$$$'];
+        $vibesList = ['Work-friendly', 'Aesthetic', 'Cozy', 'Minimalist'];
 
-            $cafe = Cafe::create($cafeData);
+        $descriptions = [
+            'Tempat nugas dan kerja yang sangat tenang dengan jaringan internet yang super kencang.',
+            'Kafe estetik dengan arsitektur semi-industrial modern, sangat cocok untuk berswafoto instagramable.',
+            'Suasana rumahan yang sangat cozy untuk bersantai menghabiskan sore hari bersama secangkir kopi pilihan.',
+            'Spesialis es kopi susu dengan racikan biji kopi arabika lokal terbaik dari lereng gunung Slamet.',
+            'Menawarkan area outdoor yang luas dikelilingi taman hijau yang menyejukkan hati dan pikiran.',
+            'Tempat asyik berkumpul keluarga dengan live music akustik hangat setiap akhir pekan.'
+        ];
 
-            foreach ($facilities as $facilityName) {
-                $facility = Facility::where('name', $facilityName)->first();
-                if ($facility) {
-                    $cafe->facilities()->attach($facility->id);
-                }
+        $unsplashIds = [
+            '1501339847302-ac426a4a7cbb',
+            '1493857671505-72967e2e2760',
+            '1554118811-1e0d58224f24',
+            '1511920170033-f8396924c348',
+            '1559925393-8be0ec4767c8',
+            '1461023058943-07fcbe16d735',
+            '1498804103079-a6351b050096',
+            '1544025162-d76694265947',
+            '1453614512568-c4024d13c247',
+            '1507133750040-4a8f57021571'
+        ];
+
+        // Loop to generate 52 unique cafes
+        for ($i = 0; $i < 52; $i++) {
+            $city = ($i % 3 === 0) ? 'Purbalingga' : 'Purwokerto';
+            $name = $cafeNames[$i] ?? ("Kafe " . ($i + 1));
+            
+            $price = $prices[array_rand($prices)];
+            
+            // Random vibes selection (1 or 2 vibes)
+            $vibeCount = rand(1, 2);
+            $randVibesKeys = (array)array_rand($vibesList, $vibeCount);
+            $selectedVibes = [];
+            foreach ($randVibesKeys as $key) {
+                $selectedVibes[] = $vibesList[$key];
+            }
+            $vibe = implode(', ', $selectedVibes);
+
+            // Latitude and longitude
+            if ($city === 'Purwokerto') {
+                $lat = -7.4150 - (rand(-150, 150) / 10000);
+                $lng = 109.2450 + (rand(-200, 200) / 10000);
+                $address = 'Jl. ' . ['HR. Boenyamin', 'Overste Isdiman', 'Prof. Dr. Suharso', 'Jend. Sudirman', 'Gatot Subroto', 'Raya Baturraden'][rand(0, 5)] . ' No. ' . rand(1, 150);
+            } else {
+                $lat = -7.3875 - (rand(-100, 100) / 10000);
+                $lng = 109.3625 + (rand(-150, 150) / 10000);
+                $address = 'Jl. ' . ['Ahmad Yani', 'Jend. Sudirman', 'Letkol Isdiman', 'Jend. Soedirman', 'MT. Haryono'][rand(0, 4)] . ' No. ' . rand(1, 120);
             }
 
-            $reviewCount = rand(3, 8);
-            for ($i = 0; $i < $reviewCount; $i++) {
+            $description = $descriptions[$i % count($descriptions)];
+            $unsplashId = $unsplashIds[$i % count($unsplashIds)];
+
+            $cafe = Cafe::create([
+                'name' => $name,
+                'address' => $address,
+                'city' => $city,
+                'latitude' => $lat,
+                'longitude' => $lng,
+                'phone' => '08' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(10, 99),
+                'description' => $description,
+                'price_range' => $price,
+                'vibe' => $vibe,
+                'opening_hours' => sprintf('%02d:00 - %02d:00', rand(7, 12), rand(21, 24)),
+                'image' => 'https://images.unsplash.com/photo-' . $unsplashId . '?w=800',
+                'status' => 'active'
+            ]);
+
+            // Attach 2 to 5 random facilities
+            $facilityCount = rand(2, 5);
+            $randomFacs = Facility::inRandomOrder()->take($facilityCount)->get();
+            foreach ($randomFacs as $fac) {
+                $cafe->facilities()->attach($fac->id);
+            }
+
+            // Create 3 to 7 reviews per cafe
+            $reviewCount = rand(3, 7);
+            for ($r = 0; $r < $reviewCount; $r++) {
+                $rating = rand(4, 5);
                 Review::create([
                     'cafe_id' => $cafe->id,
-                    'user_id' => rand(1, 2),
-                    'rating' => rand(3, 5),
-                    'comment' => $this->getRandomComment(rand(3, 5)),
+                    'user_id' => rand(1, 3),
+                    'rating' => $rating,
+                    'comment' => $this->getRandomComment($rating),
                     'status' => 'approved',
                 ]);
             }
@@ -158,25 +166,20 @@ class DatabaseSeeder extends Seeder
     {
         $comments = [
             5 => [
-                'Tempatnya非常好! Suasana nyaman dan kopi-nya enak banget.',
-                'Sudah seperti rumah sendiri. Highly recommended!',
-                'Pelayanannya ramah, kopinya premium. Worth it!',
-                'Spot favorit untuk nongkrong. Tidak pernah kecewa.',
+                'Tempatnya sangat bersih! Suasana nyaman sekali dan kopinya mantap.',
+                'Pelayanan ramah sekali, porsi makanannya pas, kopinya mantap.',
+                'Cocok sekali untuk nugas atau sekadar cari inspirasi. Top bgt!',
+                'Suasananya asri, baristanya sangat berpengalaman.',
             ],
             4 => [
-                'Tempatnya oke, kopi juga enak. Akan kembali lagi.',
-                'Suasana nyaman untuk bekerja. WiFi stabil.',
-                'Harga worth it untuk kualitas seperti ini.',
-                'Nice place untuk meetup. Parking agak sulit.',
-            ],
-            3 => [
-                'Cukup baik. Kopinya standard tapi suasana oke.',
-                'Tempatnya kecil tapi cozy. Cocok untuk dua orang.',
-                'Lumayan untuk nongkrong. AC-nya kurang dingin.',
+                'Tempatnya bagus, kopinya lumayan enak. Cocok buat nongkrong.',
+                'WiFi lumayan kencang untuk kirim tugas. Rekomendasi buat mahasiswa.',
+                'Harga cukup bersahabat untuk kantong mahasiswa di sini.',
+                'Tempat parkirnya luas, nongkrong jadi makin santai.',
             ],
         ];
 
-        $list = $comments[$rating] ?? $comments[3];
+        $list = $comments[$rating] ?? $comments[4];
         return $list[array_rand($list)];
     }
 }
