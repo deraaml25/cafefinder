@@ -711,7 +711,7 @@
 
             {{-- Pagination --}}
             <div style="margin-top: 3rem;">
-                {{ $cafes->links() }}
+                {{ $cafes->links('vendor.pagination.custom') }}
             </div>
         </main>
     </div>

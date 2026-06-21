@@ -65,7 +65,7 @@
         /* Sidebar */
         .sidebar {
             width: var(--sidebar-width);
-            background: linear-gradient(180deg, var(--gray-800) 0%, var(--gray-900) 100%);
+            background: var(--white);
             min-height: 100vh;
             position: fixed;
             left: 0;
@@ -73,6 +73,7 @@
             display: flex;
             flex-direction: column;
             z-index: 50;
+            border-right: 1px solid var(--gray-200);
         }
 
         .sidebar-brand {
@@ -80,7 +81,7 @@
             align-items: center;
             gap: 0.875rem;
             padding: 1.75rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid var(--gray-100);
         }
 
         .sidebar-brand-icon {
@@ -101,7 +102,7 @@
         .sidebar-brand span {
             font-size: 1.25rem;
             font-weight: 700;
-            color: var(--white);
+            color: var(--gray-800);
         }
 
         .sidebar-nav {
@@ -128,16 +129,16 @@
             align-items: center;
             gap: 0.875rem;
             padding: 0.875rem 1.25rem;
-            color: var(--gray-400);
+            color: var(--gray-600);
             border-radius: 12px;
             margin: 0.125rem 0.75rem;
             transition: all 0.2s;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .sidebar-nav a:hover {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--white);
+            background: var(--secondary);
+            color: var(--primary);
         }
 
         .sidebar-nav a.active {
@@ -154,7 +155,8 @@
 
         .sidebar-footer {
             padding: 1.25rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid var(--gray-100);
+            background: var(--gray-50);
         }
 
         .sidebar-user {
@@ -163,13 +165,14 @@
             gap: 0.875rem;
             padding: 0.75rem;
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--white);
+            border: 1px solid var(--gray-100);
         }
 
         .sidebar-user-avatar {
             width: 42px;
             height: 42px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            background: var(--primary);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -185,7 +188,7 @@
 
         .sidebar-user-name {
             font-weight: 600;
-            color: var(--white);
+            color: var(--gray-800);
             font-size: 0.9375rem;
         }
 
@@ -207,8 +210,8 @@
         }
 
         .sidebar-user-actions a:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--white);
+            background: var(--gray-100);
+            color: var(--danger);
         }
 
         /* Main Content */
@@ -513,47 +516,63 @@
         }
 
         /* Pagination */
+        /* Pagination Styles (Clean Version) */
+        .pagination-container {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .pagination-info {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
         .pagination {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.375rem;
-            margin-top: 2rem;
+            gap: 0.5rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
-        .pagination a,
-        .pagination span {
+        .page-link {
             display: flex;
             align-items: center;
             justify-content: center;
-            min-width: 40px;
-            height: 40px;
-            padding: 0 0.75rem;
-            border-radius: 10px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .pagination a {
-            background: var(--white);
+            min-width: 38px;
+            height: 38px;
+            padding: 0 0.875rem;
+            border-radius: 10px !important;
+            font-size: 0.8125rem;
+            font-weight: 600;
             color: var(--gray-600);
+            background: var(--white);
             border: 1px solid var(--gray-200);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .pagination a:hover {
+        .page-link:hover {
             background: var(--gray-50);
-            border-color: var(--gray-300);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
         }
 
-        .pagination .active {
-            background: var(--primary);
+        .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: var(--white);
             border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(74, 52, 42, 0.2);
         }
 
-        .pagination .disabled {
-            opacity: 0.4;
+        .page-item.disabled .page-link {
+            background: var(--gray-50);
+            color: var(--gray-300);
+            border-color: var(--gray-200);
             pointer-events: none;
         }
 
@@ -596,8 +615,8 @@
         .top-bar {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
+            align-items: flex-end; /* Paksa turun sejajar dasar judul */
+            margin-bottom: 2.5rem;
         }
 
         .top-bar-right {
@@ -683,6 +702,9 @@
             <div class="page-header">
                 <h1 class="page-title">@yield('page-title', 'Dashboard')</h1>
                 <p class="page-description">@yield('page-description', 'Selamat datang di panel admin CafeFinder')</p>
+            </div>
+            <div class="page-actions">
+                @yield('page-actions')
             </div>
         </div>
 

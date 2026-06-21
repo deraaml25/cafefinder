@@ -99,7 +99,7 @@
             </tbody>
         </table>
 
-        {{ $cafes->links() }}
+        {{ $cafes->links('vendor.pagination.custom') }}
     </div>
 </div>
 @endsection

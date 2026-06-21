@@ -98,7 +98,7 @@
             </tbody>
         </table>
 
-        {{ $reviews->links() }}
+        {{ $reviews->links('vendor.pagination.custom') }}
     </div>
 </div>
 @endsection
