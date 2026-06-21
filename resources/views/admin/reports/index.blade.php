@@ -154,35 +154,33 @@
 </style>
 @endpush
 
-@section('content')
+@section('page-actions')
+<form method="GET" action="{{ route('admin.reports.index') }}" class="report-filter">
+    <select name="period" onchange="this.form.submit()">
+        <option value="weekly"  {{ $period === 'weekly'  ? 'selected' : '' }}>Mingguan</option>
+        <option value="monthly" {{ $period === 'monthly' ? 'selected' : '' }}>Bulanan</option>
+        <option value="yearly"  {{ $period === 'yearly'  ? 'selected' : '' }}>Tahunan</option>
+    </select>
+    @if($period === 'monthly' || $period === 'yearly')
+    <select name="year" onchange="this.form.submit()">
+        @for($y = now()->year; $y >= now()->year - 4; $y--)
+            <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
+        @endfor
+    </select>
+    @endif
+    @if($period === 'monthly')
+    <select name="month" onchange="this.form.submit()">
+        @for($m = 1; $m <= 12; $m++)
+            <option value="{{ $m }}" {{ $month == $m ? 'selected' : '' }}>
+                {{ \Carbon\Carbon::create(null, $m)->translatedFormat('F') }}
+            </option>
+        @endfor
+    </select>
+    @endif
+</form>
+@endsection
 
-{{-- Filter Periode --}}
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-    <div></div>
-    <form method="GET" action="{{ route('admin.reports.index') }}" class="report-filter">
-        <select name="period" onchange="this.form.submit()">
-            <option value="weekly"  {{ $period === 'weekly'  ? 'selected' : '' }}>Mingguan</option>
-            <option value="monthly" {{ $period === 'monthly' ? 'selected' : '' }}>Bulanan</option>
-            <option value="yearly"  {{ $period === 'yearly'  ? 'selected' : '' }}>Tahunan</option>
-        </select>
-        @if($period === 'monthly' || $period === 'yearly')
-        <select name="year" onchange="this.form.submit()">
-            @for($y = now()->year; $y >= now()->year - 4; $y--)
-                <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
-            @endfor
-        </select>
-        @endif
-        @if($period === 'monthly')
-        <select name="month" onchange="this.form.submit()">
-            @for($m = 1; $m <= 12; $m++)
-                <option value="{{ $m }}" {{ $month == $m ? 'selected' : '' }}>
-                    {{ \Carbon\Carbon::create(null, $m)->translatedFormat('F') }}
-                </option>
-            @endfor
-        </select>
-        @endif
-    </form>
-</div>
+@section('content')
 
 {{-- Ringkasan Angka --}}
 <div class="stats-grid-6">
