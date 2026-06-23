@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Cafe extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'name',
         'address',
@@ -69,14 +72,20 @@ class Cafe extends Model
 
     public function calculateRating(): void
     {
-        $reviews = $this->reviews()->where('status', 'approved')->get();
-        if ($reviews->count() > 0) {
-            $this->average_rating = $reviews->avg('rating');
-            $this->review_count = $reviews->count();
-        } else {
-            $this->average_rating = 0;
-            $this->review_count = 0;
+        // Ambil semua review approved dalam 1 query untuk efisiensi
+        $reviews = $this->reviews()->where('status', 'approved')->get(['rating']);
+
+        $count = $reviews->count();
+        $avg = $count > 0 ? round((float) $reviews->avg('rating'), 2) : 0.00;
+
+        // Hanya update jika ada perubahan nilai (optimasi DB)
+        $currentAvg = (float) $this->average_rating;
+        $needsUpdate = abs($currentAvg - $avg) >= 0.01 || (int) $this->review_count !== $count;
+
+        if ($needsUpdate) {
+            $this->average_rating = $avg;
+            $this->review_count = $count;
+            $this->save();
         }
-        $this->save();
     }
 }

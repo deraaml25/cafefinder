@@ -58,8 +58,8 @@
                 <tbody>
                     @forelse($recent_reviews as $review)
                     <tr>
-                        <td style="font-weight: 500;">{{ $review->cafe->name }}</td>
-                        <td>{{ $review->user->name }}</td>
+                        <td style="font-weight: 500;">{{ $review->cafe->name ?? 'Kafe dihapus' }}</td>
+                        <td>{{ $review->user->name ?? 'User dihapus' }}</td>
                         <td>
                             <div style="display: flex; align-items: center; gap: 0.25rem;">
                                 @for($i = 1; $i <= 5; $i++)
