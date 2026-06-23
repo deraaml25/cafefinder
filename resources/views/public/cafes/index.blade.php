@@ -599,30 +599,7 @@
 
 @section('content')
 <div class="container explore-container">
-    {{-- Category Quick Filter Pills --}}
-    <div class="categories-wrapper" style="margin-bottom: 1.75rem;">
-        <div class="categories-scroll">
-            <a href="{{ route('cafes.index') }}" class="category-pill {{ !request('facilities') && !request('vibes') && !request('cities') ? 'active' : '' }}">
-                <i class="fas fa-th"></i> Semua
-            </a>
-            <a href="{{ route('cafes.index', ['vibes' => ['Work-friendly']]) }}" class="category-pill {{ is_array(request('vibes')) && in_array('Work-friendly', request('vibes')) ? 'active' : '' }}">
-                <i class="fas fa-laptop"></i> Work-Friendly
-            </a>
-            <a href="{{ route('cafes.index', ['facilities' => [8]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(8, request('facilities')) ? 'active' : '' }}">
-                <i class="fas fa-users"></i> Meeting Space
-            </a>
-            <a href="{{ route('cafes.index', ['vibes' => ['Aesthetic']]) }}" class="category-pill {{ is_array(request('vibes')) && in_array('Aesthetic', request('vibes')) ? 'active' : '' }}">
-                <i class="fas fa-camera"></i> Instagrammable
-            </a>
-            <a href="{{ route('cafes.index', ['facilities' => [3]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(3, request('facilities')) ? 'active' : '' }}">
-                <i class="fas fa-sun"></i> Outdoor
-            </a>
-            <a href="{{ route('cafes.index', ['facilities' => [9]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(9, request('facilities')) ? 'active' : '' }}">
-                <i class="fas fa-paw"></i> Pet Friendly
-            </a>
-        </div>
-    </div>
-
+    
     {{-- Breadcrumbs --}}
     <div class="breadcrumbs">
         <a href="{{ route('home') }}">Beranda</a>
