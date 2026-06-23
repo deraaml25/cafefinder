@@ -54,8 +54,8 @@ class DatabaseSeeder extends Seeder
 
         // List of 52 cafe names to generate rich unique dataset
         $cafeNames = [
-            'Society Coffee House',
-            'Orak Arik Cafe & Space',
+            'Sekala Cafe and Shisha',
+            'Warkop Sumringah',
             'Choco Klik Cafe',
             'Hangout Cafe & Resto',
             'Table Nine Kitchen & Co.',
