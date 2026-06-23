@@ -594,35 +594,61 @@
     background: var(--coffee-darker);
     border-color: var(--coffee-darker);
 }
+
+/* Custom Modern Pagination */
+.custom-pagination {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--white);
+    padding: 0.6rem;
+    border-radius: 50px;
+    border: 1px solid rgba(74, 52, 42, 0.08);
+    box-shadow: 0 4px 20px rgba(74, 52, 42, 0.03);
+}
+
+.custom-pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: var(--coffee-dark);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.custom-pagination .page-link:hover {
+    background: rgba(74, 52, 42, 0.05);
+    color: var(--coffee-dark);
+    transform: translateY(-2px);
+    border-color: rgba(74, 52, 42, 0.1);
+}
+
+.custom-pagination .page-link.active {
+    background: var(--coffee-dark);
+    color: var(--white);
+    border-color: var(--coffee-dark);
+    box-shadow: 0 4px 12px rgba(74, 52, 42, 0.25);
+}
+
+.custom-pagination .page-link.disabled {
+    color: var(--gray-300);
+    cursor: not-allowed;
+    pointer-events: none;
+}
 </style>
 @endpush
 
 @section('content')
 <div class="container explore-container">
-    {{-- Category Quick Filter Pills --}}
-    <div class="categories-wrapper" style="margin-bottom: 1.75rem;">
-        <div class="categories-scroll">
-            <a href="{{ route('cafes.index') }}" class="category-pill {{ !request('facilities') && !request('vibes') && !request('cities') ? 'active' : '' }}">
-                <i class="fas fa-th"></i> Semua
-            </a>
-            <a href="{{ route('cafes.index', ['vibes' => ['Work-friendly']]) }}" class="category-pill {{ is_array(request('vibes')) && in_array('Work-friendly', request('vibes')) ? 'active' : '' }}">
-                <i class="fas fa-laptop"></i> Work-Friendly
-            </a>
-            <a href="{{ route('cafes.index', ['facilities' => [8]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(8, request('facilities')) ? 'active' : '' }}">
-                <i class="fas fa-users"></i> Meeting Space
-            </a>
-            <a href="{{ route('cafes.index', ['vibes' => ['Aesthetic']]) }}" class="category-pill {{ is_array(request('vibes')) && in_array('Aesthetic', request('vibes')) ? 'active' : '' }}">
-                <i class="fas fa-camera"></i> Instagrammable
-            </a>
-            <a href="{{ route('cafes.index', ['facilities' => [3]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(3, request('facilities')) ? 'active' : '' }}">
-                <i class="fas fa-sun"></i> Outdoor
-            </a>
-            <a href="{{ route('cafes.index', ['facilities' => [9]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(9, request('facilities')) ? 'active' : '' }}">
-                <i class="fas fa-paw"></i> Pet Friendly
-            </a>
-        </div>
-    </div>
-
+    
     {{-- Breadcrumbs --}}
     <div class="breadcrumbs">
         <a href="{{ route('home') }}">Beranda</a>
@@ -711,6 +737,37 @@
                         <button type="button" class="budget-btn {{ request('price_range') === '$$' ? 'active' : '' }}" onclick="selectBudget('$$')">Rp. 25rb - 50rb</button>
                         <button type="button" class="budget-btn {{ request('price_range') === '$$$' ? 'active' : '' }}" onclick="selectBudget('$$$')">Rp. 50rb - 100rb</button>
                         <button type="button" class="budget-btn {{ request('price_range') === '$$$$' ? 'active' : '' }}" onclick="selectBudget('$$$$')">> Rp. 100rb</button>
+                    </div>
+                </div>
+
+                {{-- JAM OPERASIONAL --}}
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Jam Operasional</h4>
+                    <div class="facility-checkbox-list">
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="operational_hours[]" value="open_now" 
+                                   {{ is_array(request('operational_hours')) && in_array('open_now', request('operational_hours')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Buka Sekarang
+                        </label>
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="operational_hours[]" value="open_24" 
+                                   {{ is_array(request('operational_hours')) && in_array('open_24', request('operational_hours')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Buka 24 Jam
+                        </label>
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="operational_hours[]" value="open_early" 
+                                   {{ is_array(request('operational_hours')) && in_array('open_early', request('operational_hours')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Buka Pagi (s/d 09:00)
+                        </label>
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="operational_hours[]" value="close_late" 
+                                   {{ is_array(request('operational_hours')) && in_array('close_late', request('operational_hours')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Tutup Malam (di atas 22:00)
+                        </label>
                     </div>
                 </div>
 
@@ -846,8 +903,33 @@
             </div>
 
             {{-- Pagination --}}
-            <div style="margin-top: 4rem; display: flex; justify-content: center;">
-                {{ $cafes->links() }}
+            <div style="margin-top: 4.5rem; display: flex; justify-content: center;">
+                @if ($cafes->hasPages())
+                    <div class="custom-pagination">
+                        {{-- Previous Page Link --}}
+                        @if ($cafes->onFirstPage())
+                            <span class="page-link disabled"><i class="fas fa-chevron-left"></i></span>
+                        @else
+                            <a href="{{ $cafes->previousPageUrl() }}" class="page-link"><i class="fas fa-chevron-left"></i></a>
+                        @endif
+
+                        {{-- Pagination Elements --}}
+                        @for ($page = 1; $page <= $cafes->lastPage(); $page++)
+                            @if ($page == $cafes->currentPage())
+                                <span class="page-link active">{{ $page }}</span>
+                            @else
+                                <a href="{{ $cafes->url($page) }}" class="page-link">{{ $page }}</a>
+                            @endif
+                        @endfor
+
+                        {{-- Next Page Link --}}
+                        @if ($cafes->hasMorePages())
+                            <a href="{{ $cafes->nextPageUrl() }}" class="page-link"><i class="fas fa-chevron-right"></i></a>
+                        @else
+                            <span class="page-link disabled"><i class="fas fa-chevron-right"></i></span>
+                        @endif
+                    </div>
+                @endif
             </div>
         </main>
     </div>

@@ -38,10 +38,19 @@
                             onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Bookmarks">
                             <i class="far fa-bookmark" style="font-size: 1.05rem;"></i>
                         </a>
-                        <div style="width: 36px; height: 36px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 0.875rem; box-shadow: 0 4px 10px rgba(74, 52, 42, 0.15);"
-                            title="{{ auth()->user()->name }}">
-                            {{ substr(auth()->user()->name, 0, 1) }}
-                        </div>
+                        <a href="{{ route('profile.index') }}" style="text-decoration: none; display: flex; align-items: center; position: relative;" title="Profil Saya ({{ auth()->user()->name }})">
+                            @if(auth()->user()->avatar)
+                                <img src="{{ asset(auth()->user()->avatar) }}" 
+                                     alt="{{ auth()->user()->name }}" 
+                                     class="navbar-avatar-img" 
+                                     style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(74, 52, 42, 0.15); border: 2px solid rgba(74, 52, 42, 0.12);">
+                            @else
+                                <div class="navbar-avatar-initial" 
+                                     style="width: 36px; height: 36px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 0.875rem; box-shadow: 0 4px 10px rgba(74, 52, 42, 0.15);">
+                                    {{ substr(auth()->user()->name, 0, 1) }}
+                                </div>
+                            @endif
+                        </a>
                         <form action="{{ route('logout') }}" method="POST" style="display: inline;">
                             @csrf
                             <button type="submit" class="btn btn-ghost btn-sm"
