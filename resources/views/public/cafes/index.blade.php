@@ -594,6 +594,55 @@
     background: var(--coffee-darker);
     border-color: var(--coffee-darker);
 }
+
+/* Custom Modern Pagination */
+.custom-pagination {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--white);
+    padding: 0.6rem;
+    border-radius: 50px;
+    border: 1px solid rgba(74, 52, 42, 0.08);
+    box-shadow: 0 4px 20px rgba(74, 52, 42, 0.03);
+}
+
+.custom-pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: var(--coffee-dark);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.custom-pagination .page-link:hover {
+    background: rgba(74, 52, 42, 0.05);
+    color: var(--coffee-dark);
+    transform: translateY(-2px);
+    border-color: rgba(74, 52, 42, 0.1);
+}
+
+.custom-pagination .page-link.active {
+    background: var(--coffee-dark);
+    color: var(--white);
+    border-color: var(--coffee-dark);
+    box-shadow: 0 4px 12px rgba(74, 52, 42, 0.25);
+}
+
+.custom-pagination .page-link.disabled {
+    color: var(--gray-300);
+    cursor: not-allowed;
+    pointer-events: none;
+}
 </style>
 @endpush
 
@@ -854,8 +903,33 @@
             </div>
 
             {{-- Pagination --}}
-            <div style="margin-top: 4rem; display: flex; justify-content: center;">
-                {{ $cafes->links() }}
+            <div style="margin-top: 4.5rem; display: flex; justify-content: center;">
+                @if ($cafes->hasPages())
+                    <div class="custom-pagination">
+                        {{-- Previous Page Link --}}
+                        @if ($cafes->onFirstPage())
+                            <span class="page-link disabled"><i class="fas fa-chevron-left"></i></span>
+                        @else
+                            <a href="{{ $cafes->previousPageUrl() }}" class="page-link"><i class="fas fa-chevron-left"></i></a>
+                        @endif
+
+                        {{-- Pagination Elements --}}
+                        @for ($page = 1; $page <= $cafes->lastPage(); $page++)
+                            @if ($page == $cafes->currentPage())
+                                <span class="page-link active">{{ $page }}</span>
+                            @else
+                                <a href="{{ $cafes->url($page) }}" class="page-link">{{ $page }}</a>
+                            @endif
+                        @endfor
+
+                        {{-- Next Page Link --}}
+                        @if ($cafes->hasMorePages())
+                            <a href="{{ $cafes->nextPageUrl() }}" class="page-link"><i class="fas fa-chevron-right"></i></a>
+                        @else
+                            <span class="page-link disabled"><i class="fas fa-chevron-right"></i></span>
+                        @endif
+                    </div>
+                @endif
             </div>
         </main>
     </div>

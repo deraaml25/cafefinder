@@ -616,6 +616,11 @@
                                 <span>Ubah Foto</span>
                             </div>
                         </div>
+                        @error('avatar')
+                            <div class="invalid-feedback-custom" style="display: block; text-align: center; margin-top: 0.75rem;">
+                                <i class="fas fa-exclamation-circle"></i> {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     {{-- Metadata Pengguna --}}
@@ -625,12 +630,26 @@
                             {{ $user->role }}
                         </span>
                         <h2 class="profile-name-text">{{ $user->name }}</h2>
-                        <p class="profile-email-text">{{ $user->email }}</p>
+                        <p class="profile-email-text"><i class="far fa-envelope" style="margin-right: 0.25rem;"></i> {{ $user->email }}</p>
+                        @if($user->phone)
+                            <p class="profile-email-text" style="margin-top: 0.25rem;"><i class="fas fa-phone" style="margin-right: 0.25rem;"></i> {{ $user->phone }}</p>
+                        @else
+                            <p class="profile-email-text" style="margin-top: 0.25rem; opacity: 0.6;"><i class="fas fa-phone" style="margin-right: 0.25rem;"></i> Belum ada nomor HP</p>
+                        @endif
                         
                         @if($user->bio)
                             <p style="font-size: 0.85rem; color: var(--gray-500); margin-top: 0.85rem; line-height: 1.45; padding: 0 0.5rem; word-break: break-word; font-style: italic; border-left: 2px solid var(--latte-medium);">
                                 "{{ $user->bio }}"
                             </p>
+                        @endif
+
+                        @if($user->preferences)
+                            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(74, 52, 42, 0.06); text-align: left;">
+                                <span style="font-size: 0.75rem; font-weight: 700; color: var(--coffee-dark); text-transform: uppercase; display: block; margin-bottom: 0.35rem; letter-spacing: 0.05em;">Preferensi Kopi</span>
+                                <div style="display: inline-block; background: var(--latte-cream); color: var(--coffee-dark); font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: 20px; font-weight: 600; border: 1px solid rgba(74, 52, 42, 0.05);">
+                                    <i class="fas fa-heart" style="color: var(--primary); margin-right: 0.25rem; font-size: 0.75rem;"></i> {{ $user->preferences }}
+                                </div>
+                            </div>
                         @endif
                     </div>
 
@@ -740,7 +759,7 @@
                             <p class="content-subtitle">Ubah informasi akun dan biodata singkat Anda di bawah ini.</p>
                         </div>
 
-                        <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data">
+                        <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" id="profileForm">
                             @csrf
                             @method('PUT')
 
@@ -761,12 +780,20 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label" for="email">Alamat Email</label>
-                                <div class="input-icon-wrapper">
-                                    <i class="fas fa-envelope"></i>
-                                    <input type="email" name="email" id="email" class="form-control-premium @error('email') is-invalid @enderror" value="{{ old('email', $user->email) }}" required>
+                                <label class="form-label" for="email" style="opacity: 0.85;">Alamat Email <span style="font-size: 0.75rem; font-weight: 400; color: var(--gray-400); text-transform: none;">(Tidak dapat diubah)</span></label>
+                                <div class="input-icon-wrapper" style="background-color: #f3f4f6; cursor: not-allowed; border-radius: 14px; border: 1.5px solid #e5e7eb; box-shadow: none;">
+                                    <i class="fas fa-envelope" style="color: #9ca3af;"></i>
+                                    <input type="email" id="email" class="form-control-premium" value="{{ $user->email }}" disabled style="cursor: not-allowed; background-color: #f3f4f6 !important; color: #9ca3af !important; border: none !important; box-shadow: none !important; -webkit-user-select: none; user-select: none;">
                                 </div>
-                                @error('email')
+                            </div>
+ 
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Nomor HP</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="text" name="phone" id="phone" class="form-control-premium @error('phone') is-invalid @enderror" value="{{ old('phone', $user->phone) }}" placeholder="Contoh: 08123456789">
+                                </div>
+                                @error('phone')
                                     <div class="invalid-feedback-custom">
                                         <i class="fas fa-exclamation-circle"></i> {{ $message }}
                                     </div>
@@ -777,6 +804,19 @@
                                 <label class="form-label" for="bio">Bio Singkat</label>
                                 <textarea name="bio" id="bio" class="form-control-premium textarea-premium @error('bio') is-invalid @enderror" placeholder="Ceritakan sedikit tentang Anda (contoh: kegemaran kopi Anda, tempat nongkrong favorit)..." style="resize: vertical;">{{ old('bio', $user->bio) }}</textarea>
                                 @error('bio')
+                                    <div class="invalid-feedback-custom">
+                                        <i class="fas fa-exclamation-circle"></i> {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="preferences">Preferensi Kopi</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-heart"></i>
+                                    <input type="text" name="preferences" id="preferences" class="form-control-premium @error('preferences') is-invalid @enderror" value="{{ old('preferences', $user->preferences) }}" placeholder="Contoh: Kopi Hitam, Es Kopi Susu, Matcha">
+                                </div>
+                                @error('preferences')
                                     <div class="invalid-feedback-custom">
                                         <i class="fas fa-exclamation-circle"></i> {{ $message }}
                                     </div>
@@ -863,7 +903,11 @@
         
         @if ($errors->has('current_password') || $errors->has('password'))
             activeTabId = 'security-tab';
+        @elseif (session('success') && str_contains(session('success'), 'Password'))
+            activeTabId = 'security-tab';
         @elseif ($errors->has('name') || $errors->has('email') || $errors->has('bio') || $errors->has('avatar'))
+            activeTabId = 'settings-tab';
+        @elseif (session('success'))
             activeTabId = 'settings-tab';
         @endif
 
@@ -906,9 +950,9 @@
                 return;
             }
             
-            // Validasi ukuran file client-side (2MB)
-            if (file.size > 2 * 1024 * 1024) {
-                alert('Ukuran file maksimal adalah 2MB.');
+            // Validasi ukuran file client-side (10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('Ukuran file maksimal adalah 10MB.');
                 input.value = '';
                 return;
             }
@@ -940,6 +984,12 @@
                     if (navbarInitial) {
                         navbarInitial.style.display = 'none';
                     }
+                }
+
+                // Kirim form secara otomatis ke server agar langsung tersimpan di database
+                const form = document.getElementById('profileForm');
+                if (form) {
+                    form.submit();
                 }
             };
             reader.readAsDataURL(file);
