@@ -43,10 +43,10 @@
                 <div class="form-group">
                     <label class="form-label">Range Harga *</label>
                     <select name="price_range" class="form-control" required>
-                        <option value="$" {{ old('price_range') === '$' ? 'selected' : '' }}>$ - Murah</option>
-                        <option value="$$" {{ old('price_range') === '$$' ? 'selected' : '' }}>$$ - Menengah</option>
-                        <option value="$$$" {{ old('price_range') === '$$$' ? 'selected' : '' }}>$$$ - Mahal</option>
-                        <option value="$$$$" {{ old('price_range') === '$$$$' ? 'selected' : '' }}>$$$$ - Premium</option>
+                        <option value="<Rp25.000" {{ old('price_range') === '<Rp25.000' ? 'selected' : '' }}>&lt;Rp25.000</option>
+                        <option value="Rp25.000-Rp50.000" {{ old('price_range') === 'Rp25.000-Rp50.000' ? 'selected' : '' }}>Rp25.000-Rp50.000</option>
+                        <option value="Rp50.000-Rp100.000" {{ old('price_range') === 'Rp50.000-Rp100.000' ? 'selected' : '' }}>Rp50.000-Rp100.000</option>
+                        <option value=">Rp100.000" {{ old('price_range') === '>Rp100.000' ? 'selected' : '' }}>&gt;Rp100.000</option>
                     </select>
                 </div>
 
