@@ -4,47 +4,54 @@
 
 @push('styles')
 <style>
-.hero-section {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
+/* Base overrides for Home Page */
+body {
+    background-color: var(--bg-cream);
+}
+
+/* Hero Section Redesign */
+.hero-wrapper {
+    background: var(--latte-medium);
+    padding: 6.5rem 0 5.5rem;
+    border-radius: 0 0 48px 48px;
+    margin-bottom: 4.5rem;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-900) 100%);
 }
 
-.hero-bg {
+.hero-wrapper::before {
+    content: '';
     position: absolute;
-    inset: 0;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%);
+    border-radius: 50%;
     z-index: 0;
+    pointer-events: none;
 }
 
-.hero-bg::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 80%, rgba(74, 52, 42, 0.45) 0%, transparent 55%),
-        radial-gradient(circle at 80% 20%, rgba(107, 78, 61, 0.35) 0%, transparent 55%),
-        url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1600') center/cover no-repeat;
-    opacity: 0.6;
-}
-
-.hero-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
-}
-
-.hero-content {
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4.5rem;
+    align-items: center;
     position: relative;
     z-index: 1;
-    text-align: center;
-    color: var(--white);
-    max-width: 850px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .hero-badge {
@@ -52,57 +59,59 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1.25rem;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(74, 52, 42, 0.07);
+    border: 1.5px solid rgba(74, 52, 42, 0.12);
     border-radius: 50px;
     font-size: 0.875rem;
-    font-weight: 500;
-    margin-bottom: 2rem;
+    font-weight: 700;
+    color: var(--coffee-dark);
+    margin-bottom: 1.75rem;
+    box-shadow: 0 2px 8px rgba(74, 52, 42, 0.02);
 }
 
 .hero-title {
-    font-size: clamp(2.25rem, 5.5vw, 4rem);
-    font-weight: 700;
-    line-height: 1.15;
+    font-size: clamp(2.5rem, 5.25vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.12;
+    color: var(--coffee-dark);
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, var(--white) 0%, var(--gray-200) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    letter-spacing: -0.03em;
 }
 
 .hero-subtitle {
-    font-size: 1.18rem;
-    color: var(--gray-300);
-    margin-bottom: 3rem;
-    line-height: 1.75;
+    font-size: 1.125rem;
+    color: rgba(60, 38, 26, 0.82);
+    margin-bottom: 2.75rem;
+    line-height: 1.65;
+    max-width: 550px;
 }
 
 .hero-search-container {
     background: var(--white);
-    padding: 0.625rem;
-    border-radius: 24px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
-    max-width: 650px;
-    margin: 0 auto;
+    padding: 0.45rem 0.45rem 0.45rem 1.25rem;
+    border-radius: 9999px;
+    box-shadow: 0 16px 40px rgba(74, 52, 42, 0.08);
+    width: 100%;
+    max-width: 540px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(74, 52, 42, 0.04);
 }
 
 .hero-search {
     display: flex;
-    gap: 0.75rem;
     align-items: center;
+    gap: 0.5rem;
+    width: 100%;
 }
 
 .hero-search input {
     flex: 1;
     border: none;
-    padding: 0.875rem 1.5rem;
-    font-size: 1rem;
+    font-size: 0.95rem;
     background: transparent;
-    border-radius: 16px;
     font-family: inherit;
+    color: var(--coffee-dark);
+    font-weight: 500;
 }
 
 .hero-search input:focus {
@@ -110,165 +119,565 @@
 }
 
 .hero-search button {
-    padding: 0.875rem 1.75rem;
-    border-radius: 16px;
-}
-
-.wizard-trigger-btn {
-    margin-top: 1.5rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--secondary);
+    background: var(--coffee-dark);
+    color: var(--white);
+    border-radius: 9999px;
+    padding: 0.8rem 1.85rem;
+    font-weight: 700;
     font-size: 0.9375rem;
-    font-weight: 600;
+    border: none;
     cursor: pointer;
-    background: rgba(255,255,255,0.08);
-    padding: 0.625rem 1.25rem;
-    border-radius: 50px;
-    border: 1px solid rgba(255,255,255,0.15);
-    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(37, 23, 16, 0.22);
+    transition: all 0.3s;
 }
 
-.wizard-trigger-btn:hover {
-    background: rgba(255,255,255,0.15);
+.hero-search button:hover {
+    background: var(--coffee-darker);
     transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 23, 16, 0.3);
 }
 
-.hero-stats {
+.hero-right {
+    position: relative;
     display: flex;
     justify-content: center;
-    gap: 3.5rem;
-    margin-top: 4.5rem;
-    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
 }
 
-.hero-stat {
-    text-align: center;
+.hero-image-wrapper {
+    width: 100%;
+    height: 460px;
+    border-radius: 36px;
+    overflow: hidden;
+    box-shadow: 0 24px 56px rgba(74, 52, 42, 0.16);
+    border: 6px solid var(--white);
 }
 
-.hero-stat-value {
-    font-size: 2.75rem;
-    font-weight: 700;
+.hero-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.floating-recommend-card {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 22px;
+    padding: 1.15rem 1.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 12px 35px rgba(37, 23, 16, 0.12);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.floating-recommend-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 16px 40px rgba(37, 23, 16, 0.18);
+}
+
+.rec-badge {
+    font-size: 0.725rem;
+    font-weight: 800;
+    color: var(--primary-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+}
+
+.rec-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--coffee-dark);
+    letter-spacing: -0.01em;
+}
+
+.rec-arrow-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--coffee-dark);
     color: var(--white);
-    line-height: 1;
-    margin-bottom: 0.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(37, 23, 16, 0.15);
 }
 
-.hero-stat-label {
-    font-size: 0.875rem;
-    color: var(--gray-400);
+.floating-recommend-card:hover .rec-arrow-btn {
+    background: var(--coffee-darker);
+    transform: scale(1.08);
 }
 
-/* Featured Section */
-.section-header {
-    text-align: center;
-    margin-bottom: 3.5rem;
+/* Category Pills Styles */
+.categories-wrapper {
+    margin-bottom: 5.5rem;
 }
 
-.section-badge {
+.categories-scroll {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.5rem 0.25rem;
+    scrollbar-width: none;
+}
+
+.categories-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.category-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1.25rem;
-    background: rgba(74, 52, 42, 0.08);
-    border-radius: 50px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--primary);
-    margin-bottom: 1.25rem;
-}
-
-.section-title {
-    font-size: 2.5rem;
+    gap: 0.65rem;
+    padding: 0.8rem 1.6rem;
+    background: var(--white);
+    border: 1.5px solid rgba(74, 52, 42, 0.08);
+    border-radius: 9999px;
     font-weight: 700;
-    color: var(--gray-800);
-    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--coffee-dark);
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(74, 52, 42, 0.02);
 }
 
-.section-subtitle {
-    font-size: 1.125rem;
+.category-pill:hover {
+    background: var(--coffee-dark);
+    border-color: var(--coffee-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(74, 52, 42, 0.16);
+}
+
+.category-pill i {
+    font-size: 0.95rem;
+}
+
+/* Section Header Redesign */
+.section-header-redesign {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.75rem;
+}
+
+.section-header-redesign h2 {
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: var(--coffee-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.section-header-redesign p {
     color: var(--gray-500);
-    max-width: 600px;
-    margin: 0 auto;
+    font-size: 1.05rem;
 }
 
-/* Cafe Cards */
-.cafe-card-grid {
+.view-all-link {
+    font-weight: 800;
+    color: var(--coffee-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+    border-bottom: 1.5px solid var(--coffee-dark);
+    padding-bottom: 2px;
+}
+
+.view-all-link:hover {
+    opacity: 0.8;
+    transform: translateX(3px);
+}
+
+/* Asymmetric Cards Grid */
+.asymmetric-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 2.5rem;
+    margin-bottom: 6rem;
 }
 
 @media (max-width: 992px) {
-    .cafe-card-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-@media (max-width: 640px) {
-    .cafe-card-grid {
+    .asymmetric-grid {
         grid-template-columns: 1fr;
-    }
-    .hero-stats {
-        gap: 1.5rem 2.5rem;
+        gap: 2.5rem;
     }
 }
 
-.cafe-card {
-    background: var(--white);
-    border-radius: 24px;
-    overflow: hidden;
-    border: 1px solid var(--gray-100);
+.grid-left {
+    display: flex;
+}
+
+.grid-right {
     display: flex;
     flex-direction: column;
-    height: 100%;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 2.5rem;
 }
 
-.cafe-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
-    border-color: var(--gray-200);
-}
-
-.cafe-card-image {
+/* Large Card Design */
+.card-large {
+    background: var(--white);
+    border-radius: 32px;
+    overflow: hidden;
     position: relative;
-    height: 220px;
+    width: 100%;
+    min-height: 540px;
+    box-shadow: 0 12px 35px rgba(74, 52, 42, 0.05);
+    border: 1px solid rgba(74, 52, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.card-large-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.card-large-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-large:hover .card-large-image img {
+    transform: scale(1.06);
+}
+
+.card-large::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(37, 23, 16, 0.92) 0%, rgba(37, 23, 16, 0.45) 50%, transparent 100%);
+    z-index: 1;
+}
+
+.card-large-content {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem;
+    color: var(--white);
+}
+
+.card-large-badges {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    right: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+.badge-pill {
+    padding: 0.5rem 1.15rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.badge-populer {
+    background: var(--white);
+    color: var(--coffee-dark);
+}
+
+.badge-distance {
+    background: rgba(37, 23, 16, 0.6);
+    color: var(--white);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.card-large-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+    letter-spacing: -0.01em;
+}
+
+.card-large-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.card-large-rating i {
+    color: var(--warning);
+}
+
+.card-large-meta {
+    font-size: 0.875rem;
+    opacity: 0.9;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.card-large:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px rgba(74, 52, 42, 0.12);
+}
+
+/* Horizontal Card Design */
+.card-horizontal {
+    background: var(--white);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(74, 52, 42, 0.04);
+    border: 1px solid rgba(74, 52, 42, 0.06);
+    display: flex;
+    height: 230px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .card-horizontal {
+        flex-direction: column;
+        height: auto;
+    }
+    .card-horizontal-image {
+        width: 100% !important;
+        height: 180px;
+    }
+}
+
+.card-horizontal:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 45px rgba(74, 52, 42, 0.1);
+}
+
+.card-horizontal-image {
+    width: 40%;
+    position: relative;
     overflow: hidden;
     background-color: var(--gray-100);
 }
 
-.cafe-card-image img {
+.card-horizontal-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s;
+    transition: transform 0.5s;
 }
 
-.cafe-card:hover .cafe-card-image img {
-    transform: scale(1.08);
+.card-horizontal:hover .card-horizontal-image img {
+    transform: scale(1.06);
 }
 
-.cafe-card-badge {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    padding: 0.4rem 0.875rem;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 0.8125rem;
-    color: var(--gray-800);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    z-index: 10;
+.card-horizontal-body {
+    flex: 1;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.cafe-card-fav-btn {
-    position: absolute;
-    bottom: 1rem;
-    right: 1rem;
+.badge-baru {
+    background: rgba(74, 52, 42, 0.06);
+    color: var(--primary);
+    align-self: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.card-horizontal-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--coffee-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.card-horizontal-desc {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    margin-bottom: 1.15rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-horizontal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(74, 52, 42, 0.05);
+    padding-top: 0.85rem;
+}
+
+.card-facility-icons {
+    display: flex;
+    gap: 0.85rem;
+    color: var(--gray-500);
+    font-size: 0.95rem;
+}
+
+/* Small Card Design */
+.card-small-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+@media (max-width: 640px) {
+    .card-small-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+.card-small {
+    background: var(--white);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(74, 52, 42, 0.04);
+    border: 1px solid rgba(74, 52, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.card-small:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 45px rgba(74, 52, 42, 0.1);
+}
+
+.card-small-image {
+    height: 170px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-small-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.card-small:hover .card-small-image img {
+    transform: scale(1.06);
+}
+
+.card-small-body {
+    padding: 1.35rem 1.6rem;
+}
+
+.card-small-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--coffee-dark);
+    margin-bottom: 0.35rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+}
+
+.card-small-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--gray-500);
+}
+
+.card-small-rating i {
+    color: var(--warning);
+}
+
+/* Trending Section Redesign */
+.trending-banner {
+    background: var(--latte-deep);
+    border-radius: 40px;
+    padding: 5rem;
+    margin-bottom: 6rem;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(74, 52, 42, 0.08);
+}
+
+@media (max-width: 992px) {
+    .trending-banner {
+        grid-template-columns: 1fr;
+        padding: 3.5rem;
+        gap: 3.5rem;
+    }
+}
+
+.trending-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.badge-trending {
+    background: var(--primary);
+    color: var(--white);
+    margin-bottom: 1.5rem;
+}
+
+.trending-title {
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: var(--coffee-dark);
+    margin-bottom: 2.75rem;
+    letter-spacing: -0.02em;
+}
+
+.trending-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    width: 100%;
+}
+
+.trending-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.trending-item:hover {
+    transform: translateX(6px);
+}
+
+.trending-number {
     width: 40px;
     height: 40px;
     background: var(--white);
@@ -276,204 +685,122 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
-    transition: all 0.3s;
-    z-index: 10;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--coffee-dark);
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(74, 52, 42, 0.06);
 }
 
-.cafe-card-fav-btn:hover {
-    transform: scale(1.1);
-}
-
-.cafe-card-fav-btn i {
-    font-size: 1.1rem;
-    color: var(--gray-400);
-    transition: color 0.2s;
-}
-
-.cafe-card-fav-btn.active i {
-    color: var(--danger) !important;
-}
-
-.cafe-card-body {
-    padding: 1.5rem;
-    flex: 1;
+.trending-details {
     display: flex;
     flex-direction: column;
 }
 
-.cafe-card-location {
+.trending-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--coffee-dark);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+}
+
+.trending-desc {
+    font-size: 0.9rem;
+    color: rgba(60, 38, 26, 0.85);
+    line-height: 1.55;
+}
+
+.trending-right {
     display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-size: 0.8125rem;
-    color: var(--gray-500);
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-}
-
-.cafe-card-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--gray-800);
-    margin-bottom: 0.75rem;
-    line-height: 1.3;
-}
-
-.cafe-card-title a:hover {
-    color: var(--primary);
-}
-
-.cafe-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 1rem;
-    border-top: 1px solid var(--gray-100);
-    margin-top: auto;
-}
-
-.cafe-card-rating {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-}
-
-.cafe-card-rating i {
-    color: #F59E0B;
-}
-
-.cafe-card-rating span {
-    font-weight: 600;
-    color: var(--gray-800);
-    font-size: 0.875rem;
-}
-
-.cafe-card-reviews {
-    font-size: 0.8125rem;
-    color: var(--gray-400);
-}
-
-.cafe-card-facilities {
-    display: flex;
-    gap: 0.375rem;
-}
-
-.cafe-card-facility {
-    padding: 0.375rem 0.625rem;
-    background: var(--gray-50);
-    border-radius: 8px;
-    font-size: 0.715rem;
-    color: var(--gray-600);
-    font-weight: 500;
-    border: 1px solid var(--gray-100);
-}
-
-/* Features Grid */
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-}
-@media (max-width: 768px) {
-    .features-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.feature-card {
-    background: var(--white);
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
-    text-align: center;
-    border: 1px solid var(--gray-100);
-    transition: all 0.3s;
-}
-
-.feature-card:hover {
-    border-color: var(--primary);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(74, 52, 42, 0.05);
-}
-
-.feature-icon {
-    width: 64px;
-    height: 64px;
-    background: linear-gradient(135deg, rgba(74, 52, 42, 0.1) 0%, rgba(74, 52, 42, 0.05) 100%);
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    margin: 0 auto 1.5rem;
+    align-items: center;
+    position: relative;
+    width: 100%;
 }
 
-.feature-icon i {
-    font-size: 1.5rem;
-    color: var(--primary);
+.slanted-card {
+    background: var(--white);
+    border: 12px solid var(--white);
+    border-radius: 32px;
+    width: 85%;
+    max-width: 350px;
+    height: 310px;
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(74, 52, 42, 0.25);
+    transform: rotate(4deg);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.feature-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--gray-800);
-    margin-bottom: 0.875rem;
+.slanted-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: transform 0.5s;
 }
 
-.feature-desc {
-    font-size: 0.9375rem;
-    color: var(--gray-500);
-    line-height: 1.6;
+.trending-right:hover .slanted-card {
+    transform: rotate(2deg) translateY(-8px);
+    box-shadow: 0 35px 75px rgba(74, 52, 42, 0.3);
 }
 
-/* CTA Section */
-.cta-section {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-    border-radius: 36px;
-    padding: 5rem 3rem;
+.trending-right:hover .slanted-card img {
+    transform: scale(1.05);
+}
+
+/* CTA Section modern styling */
+.cta-section-modern {
+    background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-darker) 100%);
+    border-radius: 40px;
+    padding: 5.5rem 3.5rem;
     text-align: center;
     color: var(--white);
     position: relative;
     overflow: hidden;
-    box-shadow: 0 20px 48px rgba(74, 52, 42, 0.25);
+    box-shadow: 0 24px 60px rgba(37, 23, 16, 0.22);
 }
 
-.cta-section::before {
+.cta-section-modern::before {
     content: '';
     position: absolute;
     top: -50%;
     right: -20%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
     border-radius: 50%;
 }
 
-.cta-title {
-    font-size: 2.25rem;
-    font-weight: 700;
+.cta-title-redesign {
+    font-size: 2.35rem;
+    font-weight: 800;
     color: var(--white);
     margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 1;
 }
 
-.cta-subtitle {
+.cta-subtitle-redesign {
     font-size: 1.125rem;
-    opacity: 0.9;
-    margin-bottom: 2.5rem;
-    max-width: 500px;
+    opacity: 0.88;
+    margin-bottom: 2.75rem;
+    max-width: 520px;
     margin-left: auto;
     margin-right: auto;
     line-height: 1.7;
+    position: relative;
+    z-index: 1;
 }
 
-/* Modal Wizard styling */
+/* Modal Wizard styling overrides */
 .recommend-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(37, 23, 16, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -489,15 +816,16 @@
 }
 
 .modal-content {
-    background: var(--white);
-    border-radius: 32px;
+    background: var(--bg-cream);
+    border-radius: 36px;
     width: 100%;
     max-width: 580px;
     overflow: hidden;
-    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 32px 80px rgba(37, 23, 16, 0.35);
     position: relative;
-    transform: translateY(20px);
-    transition: transform 0.3s ease;
+    transform: translateY(30px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(74, 52, 42, 0.08);
 }
 
 .recommend-modal.show .modal-content {
@@ -505,20 +833,20 @@
 }
 
 .modal-header {
-    padding: 1.75rem 2rem 1rem;
+    padding: 2rem 2.25rem 1.25rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: 1px solid rgba(74, 52, 42, 0.06);
 }
 
 .modal-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--gray-800);
-    display: flex;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--coffee-dark);
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.625rem;
 }
 
 .modal-title i {
@@ -526,88 +854,85 @@
 }
 
 .modal-close {
-    background: var(--gray-100);
+    background: rgba(74, 52, 42, 0.06);
     border: none;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    color: var(--gray-500);
+    color: var(--coffee-dark);
+    font-size: 1.25rem;
     transition: all 0.2s;
 }
 
 .modal-close:hover {
-    background: var(--gray-200);
-    color: var(--gray-800);
+    background: rgba(74, 52, 42, 0.12);
+    transform: rotate(90deg);
 }
 
 .modal-body {
-    padding: 2.25rem 2.25rem;
-}
-
-.wizard-step {
-    display: none;
-}
-
-.wizard-step.active {
-    display: block;
-    animation: slideIn 0.3s ease-out;
-}
-
-@keyframes slideIn {
-    from { opacity: 0; transform: translateX(10px); }
-    to { opacity: 1; transform: translateX(0); }
+    padding: 2.5rem 2.5rem;
 }
 
 .step-title {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--gray-800);
-    margin-bottom: 1.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--coffee-dark);
+    margin-bottom: 1.75rem;
 }
 
 .options-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: 2rem;
+    gap: 1.15rem;
+    margin-bottom: 2.25rem;
+}
+
+@media (max-width: 480px) {
+    .options-list {
+        grid-template-columns: 1fr;
+    }
 }
 
 .option-btn {
     background: var(--white);
-    border: 2px solid var(--gray-200);
-    border-radius: 16px;
-    padding: 1.25rem;
+    border: 1.5px solid rgba(74, 52, 42, 0.1);
+    border-radius: 20px;
+    padding: 1.35rem 1.15rem;
     font-family: inherit;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--gray-700);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--coffee-dark);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.65rem;
 }
 
 .option-btn:hover {
     border-color: var(--primary);
-    background: var(--gray-50);
+    background: rgba(74, 52, 42, 0.02);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(74, 52, 42, 0.05);
 }
 
 .option-btn.selected {
     border-color: var(--primary);
-    background: rgba(74, 52, 42, 0.05);
+    background: rgba(74, 52, 42, 0.07);
     color: var(--primary);
+    box-shadow: 0 4px 12px rgba(74, 52, 42, 0.08);
 }
 
 .option-btn i {
-    font-size: 1.25rem;
-    color: var(--gray-400);
+    font-size: 1.35rem;
+    color: rgba(74, 52, 42, 0.4);
+    transition: color 0.2s;
 }
 
 .option-btn.selected i {
@@ -619,273 +944,335 @@
     justify-content: space-between;
     align-items: center;
     margin-top: 1.5rem;
-    border-top: 1px solid var(--gray-100);
-    padding-top: 1.5rem;
+    border-top: 1px solid rgba(74, 52, 42, 0.06);
+    padding-top: 1.75rem;
 }
 
 .progress-dots {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.6rem;
 }
 
 .progress-dot {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background: var(--gray-200);
+    background: rgba(74, 52, 42, 0.12);
 }
 
 .progress-dot.active {
     background: var(--primary);
-    width: 20px;
-    border-radius: 4px;
-}
-
-/* Spinner Loader */
-.wizard-loader {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 0;
-    text-align: center;
+    width: 24px;
+    border-radius: 5px;
 }
 
 .spinner {
-    border: 4px solid rgba(74, 52, 42, 0.1);
-    width: 60px;
-    height: 60px;
+    border: 4px solid rgba(74, 52, 42, 0.08);
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     border-left-color: var(--primary);
     animation: spin 1s linear infinite;
     margin-bottom: 1.5rem;
 }
 
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* Result Card */
 .result-container {
-    background: var(--gray-50);
+    background: var(--white);
     border-radius: 24px;
-    border: 1px solid var(--gray-200);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.result-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 1rem;
+    border: 1px solid rgba(74, 52, 42, 0.08);
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 8px 25px rgba(74, 52, 42, 0.03);
 }
 
 .match-score-badge {
-    background: #D1FAE5;
-    color: #065F46;
-    font-weight: 700;
-    padding: 0.375rem 0.875rem;
+    background: #E6FDF4;
+    color: #047857;
+    font-weight: 800;
+    padding: 0.45rem 1rem;
     border-radius: 50px;
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.35rem;
 }
 </style>
 @endpush
 
 @section('content')
-{{-- Hero Section --}}
-<section class="hero-section">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-        <div class="hero-badge">
-            <i class="fas fa-sparkles"></i>
-            Asisten Kopi Pintar Anda
-        </div>
-        <h1 class="hero-title">Temukan Kafe Terbaik di Purwokerto & Purbalingga</h1>
-        <p class="hero-subtitle">Mulai dari sudut tenang untuk nugas, kafe aesthetic untuk konten, hingga tempat asyik untuk kumpul keluarga. Dapatkan rekomendasi personal dalam 10 detik.</p>
-
-        <div class="hero-search-container">
-            <form action="{{ route('cafes.index') }}" method="GET" class="hero-search">
-                <input type="text" name="search" placeholder="Cari nama kafe, jalan, atau vibes...">
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-search"></i>
-                    Cari
-                </button>
-            </form>
-        </div>
-
-        <div class="wizard-trigger-btn" onclick="openWizard()">
-            <i class="fas fa-magic"></i>
-            Cari Rekomendasi Otomatis (Asisten Pintar)
-        </div>
-
-        <div class="hero-stats">
-            <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalCafes ?? 0 }}</div>
-                <div class="hero-stat-label">Kafe Terdaftar</div>
-            </div>
-            <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalReviews ?? 0 }}</div>
-                <div class="hero-stat-label">Ulasan Pengguna</div>
-            </div>
-            <div class="hero-stat">
-                <div class="hero-stat-value">{{ $totalUsers ?? 0 }}</div>
-                <div class="hero-stat-label">Anggota Aktif</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- Features Section --}}
-<section class="section" style="background: var(--white);">
+{{-- Hero Section Redesign --}}
+<div class="hero-wrapper">
     <div class="container">
-        <div class="section-header">
-            <div class="section-badge">
-                <i class="fas fa-heart"></i>
-                Layanan Kami
-            </div>
-            <h2 class="section-title">Nikmati Fitur Unggulan</h2>
-            <p class="section-subtitle">Kami mempermudah Anda menemukan kafe dengan suasana ideal, fasilitas lengkap, dan penilaian tepercaya.</p>
-        </div>
-
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-magic"></i>
-                </div>
-                <h3 class="feature-title">Rekomendasi Otomatis</h3>
-                <p class="feature-desc">Menganalisis kecocokan secara otomatis berdasarkan preferensi budget, suasana, dan fasilitas yang Anda inginkan.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-search"></i>
-                </div>
-                <h3 class="feature-title">Filter Pencarian Detail</h3>
-                <p class="feature-desc">Saring kafe dengan detail: colokan listrik, wifi cepat, smoking area, parkir luas, hingga vibe minimalis/aesthetic.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-bookmark"></i>
-                </div>
-                <h3 class="feature-title">Bookmark & Favorit</h3>
-                <p class="feature-desc">Simpan kafe impian ke dalam daftar favorit Anda dalam sekali klik (AJAX) dan kases kapan saja di halaman favorit.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- Trending Cafes Section --}}
-<section class="section" style="background: var(--gray-50);">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-badge">
-                <i class="fas fa-fire"></i>
-                Populer
-            </div>
-            <h2 class="section-title">Kafe Paling Banyak Dikunjungi</h2>
-            <p class="section-subtitle">Jelajahi deretan kafe dengan rating dan ulasan terbaik di Purwokerto & Purbalingga.</p>
-        </div>
-
-        <div class="cafe-card-grid">
-            @forelse($featuredCafes ?? [] as $cafe)
-            <div class="cafe-card">
-                <div class="cafe-card-image">
-                    <a href="{{ route('cafes.show', $cafe) }}">
-                        <img src="{{ $cafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $cafe->name }}">
-                    </a>
-                    <div class="cafe-card-badge">{{ $cafe->formatted_price_range }}</div>
-                    
+        <div class="hero-grid">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <i class="fas fa-sparkles" style="color: var(--primary-light);"></i>
                     @auth
-                    <button class="cafe-card-fav-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" onclick="toggleFavorite(this, {{ $cafe->id }})">
-                        <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-heart"></i>
-                    </button>
+                        Halo, {{ explode(' ', Auth::user()->name)[0] }}!
                     @else
-                    <button class="cafe-card-fav-btn" onclick="promptLogin()">
-                        <i class="far fa-heart"></i>
-                    </button>
+                        Halo, Penjelajah Kopi!
                     @endauth
                 </div>
-                <div class="cafe-card-body">
-                    <div class="cafe-card-location">
-                        <i class="fas fa-map-marker-alt"></i>
-                        {{ $cafe->city }}
-                    </div>
-                    <h3 class="cafe-card-title">
-                        <a href="{{ route('cafes.show', $cafe) }}">{{ $cafe->name }}</a>
-                    </h3>
-                    
-                    <p style="font-size: 0.875rem; color: var(--gray-500); margin-bottom: 1rem; line-height: 1.5;">
-                        {{ Str::limit($cafe->description, 100) }}
-                    </p>
+                <h1 class="hero-title">Temukan Ruang Terbaik Untuk Ide Kamu Hari Ini.</h1>
+                <p class="hero-subtitle">Ada {{ $totalCafes ?? 0 }} kafe terdaftar dengan Wi-Fi kencang di sekitar Purwokerto & Purbalingga yang mungkin kamu suka. Mau ngerjain tugas atau sekedar santai?</p>
+                
+                <div class="hero-search-container">
+                    <form action="{{ route('cafes.index') }}" method="GET" class="hero-search">
+                        <i class="fas fa-search" style="color: var(--gray-400); margin-left: 0.25rem;"></i>
+                        <input type="text" name="search" placeholder="Cari nama kafe, area, atau vibes...">
+                        <button type="submit">Cari</button>
+                    </form>
+                </div>
 
-                    <div style="display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
-                        @foreach($cafe->vibe_array as $vibe)
-                            <span style="font-size: 0.7rem; font-weight:600; padding: 0.25rem 0.5rem; background: rgba(74, 52, 42, 0.05); color: var(--primary); border-radius: 4px;">{{ $vibe }}</span>
-                        @endforeach
-                    </div>
-
-                    <div class="cafe-card-footer">
-                        <div class="cafe-card-rating">
-                            <i class="fas fa-star"></i>
-                            <span>{{ number_format($cafe->average_rating, 1) }}</span>
-                            <span class="cafe-card-reviews">({{ $cafe->review_count }})</span>
-                        </div>
-                        <div class="cafe-card-facilities">
-                            @foreach($cafe->facilities->take(2) as $facility)
-                                <span class="cafe-card-facility" title="{{ $facility->name }}">{{ $facility->name }}</span>
-                            @endforeach
-                        </div>
-                    </div>
+                <div style="margin-top: 1.15rem; font-size: 0.9rem; font-weight: 700; color: var(--coffee-dark);">
+                    <span style="opacity: 0.7;">Bingung pilih yang mana?</span>
+                    <span onclick="openWizard()" style="color: var(--primary); cursor: pointer; text-decoration: underline; display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.25rem; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        <i class="fas fa-magic"></i> Coba Asisten Kopi Pintar
+                    </span>
                 </div>
             </div>
-            @empty
-            <div style="grid-column: span 3; text-align: center; padding: 4rem; color: var(--gray-400);">
-                <i class="fas fa-store" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
-                <p>Belum ada kafe yang tersedia</p>
+            
+            <div class="hero-right">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=800" alt="Beautiful Cafe Design">
+                </div>
+                
+                @if($featuredCafes && $featuredCafes->count() > 0)
+                    @php $heroRec = $featuredCafes->first(); @endphp
+                    <a href="{{ route('cafes.show', $heroRec) }}" class="floating-recommend-card">
+                        <div>
+                            <div class="rec-badge">Rekomendasi Hari Ini</div>
+                            <div class="rec-title">{{ $heroRec->name }}</div>
+                        </div>
+                        <div class="rec-arrow-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                @endif
             </div>
-            @endforelse
         </div>
+    </div>
+</div>
 
-        <div style="text-align: center; margin-top: 4.5rem;">
-            <a href="{{ route('cafes.index') }}" class="btn btn-secondary btn-lg">
-                Lihat Semua Kafe
-                <i class="fas fa-arrow-right"></i>
+<div class="container">
+    {{-- Categories / Interactive Pills --}}
+    <div class="categories-wrapper">
+        <div class="categories-scroll">
+            <a href="{{ route('cafes.index') }}" class="category-pill active">
+                <i class="fas fa-mug-hot"></i> Semua
+            </a>
+            <a href="{{ route('cafes.index', ['vibes' => ['Work-friendly']]) }}" class="category-pill">
+                <i class="fas fa-laptop"></i> Work-Friendly
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [8]]) }}" class="category-pill">
+                <i class="fas fa-users"></i> Meeting Space
+            </a>
+            <a href="{{ route('cafes.index', ['vibes' => ['Aesthetic']]) }}" class="category-pill">
+                <i class="fas fa-camera"></i> Instagrammable
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [3]]) }}" class="category-pill">
+                <i class="fas fa-sun"></i> Outdoor
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [9]]) }}" class="category-pill">
+                <i class="fas fa-paw"></i> Pet Friendly
             </a>
         </div>
     </div>
-</section>
 
-{{-- CTA Section --}}
-<section class="section" style="background: var(--white);">
-    <div class="container">
-        <div class="cta-section">
-            <h2 class="cta-title">Siap Menemukan Tempat Nongkrong Baru?</h2>
-            <p class="cta-subtitle">Daftarkan akun gratis untuk membookmark kafe favorit Anda dan menulis review.</p>
+    {{-- Spesial Untuk Kamu Section --}}
+    <section style="margin-bottom: 5.5rem;">
+        <div class="section-header-redesign">
+            <div>
+                <h2>Spesial Untuk Kamu</h2>
+                <p>Berdasarkan kafe dengan rating dan tingkat kenyamanan nugas terbaik.</p>
+            </div>
+            <a href="{{ route('cafes.index') }}" class="view-all-link">
+                Lihat Semua <i class="fas fa-chevron-right" style="font-size: 0.8rem;"></i>
+            </a>
+        </div>
+
+        @if($featuredCafes && $featuredCafes->count() >= 4)
+            @php $spesialCafes = $featuredCafes->slice(0, 4); @endphp
+            <div class="asymmetric-grid">
+                <!-- Left Column (Large Card) -->
+                <div class="grid-left">
+                    @php $largeCafe = $spesialCafes[0]; @endphp
+                    <div class="card-large" onclick="window.location.href='{{ route('cafes.show', $largeCafe) }}'">
+                        <div class="card-large-image">
+                            <img src="{{ $largeCafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800' }}" alt="{{ $largeCafe->name }}">
+                        </div>
+                        <div class="card-large-badges">
+                            <span class="badge-pill badge-populer">Terpopuler</span>
+                            <span class="badge-pill badge-distance">
+                                <i class="fas fa-location-arrow" style="font-size: 0.7rem; margin-right: 0.25rem;"></i>
+                                {{ round(0.5 + (sin($largeCafe->id) + 1.0) * 1.5, 1) }} km
+                            </span>
+                        </div>
+                        <div class="card-large-content">
+                            <h3 class="card-large-title">{{ $largeCafe->name }}</h3>
+                            <div class="card-large-rating">
+                                <i class="fas fa-star"></i>
+                                <strong>{{ number_format($largeCafe->average_rating, 1) }}</strong>
+                                <span style="opacity: 0.85; margin-left: 0.25rem;">({{ $largeCafe->review_count }} Ulasan)</span>
+                            </div>
+                            <div class="card-large-meta">
+                                <span>{{ $largeCafe->vibe_array[0] ?? 'Cozy' }}</span>
+                                <span>•</span>
+                                <span>{{ $largeCafe->city }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Wide Card + 2 Small Cards Grid) -->
+                <div class="grid-right">
+                    <!-- Wide Horizontal Card -->
+                    @php $wideCafe = $spesialCafes[1]; @endphp
+                    <div class="card-horizontal" onclick="window.location.href='{{ route('cafes.show', $wideCafe) }}'">
+                        <div class="card-horizontal-image">
+                            <img src="{{ $wideCafe->image ?? 'https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=800' }}" alt="{{ $wideCafe->name }}">
+                        </div>
+                        <div class="card-horizontal-body">
+                            <span class="badge badge-baru">Baru</span>
+                            <h3 class="card-horizontal-title">{{ $wideCafe->name }}</h3>
+                            <p class="card-horizontal-desc">{{ Str::limit($wideCafe->description, 110) }}</p>
+                            <div class="card-horizontal-footer">
+                                <div style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 800; color: var(--coffee-dark);">
+                                    <i class="fas fa-star" style="color: var(--warning);"></i>
+                                    <span>{{ number_format($wideCafe->average_rating, 1) }}</span>
+                                </div>
+                                <div class="card-facility-icons">
+                                    @foreach($wideCafe->facilities->take(3) as $fac)
+                                        <i class="fas fa-{{ $fac->icon }}" title="{{ $fac->name }}"></i>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 Small Cards Grid -->
+                    <div class="card-small-grid">
+                        <!-- Small Card 1 -->
+                        @php $smallCafe1 = $spesialCafes[2]; @endphp
+                        <div class="card-small" onclick="window.location.href='{{ route('cafes.show', $smallCafe1) }}'">
+                            <div class="card-small-image">
+                                <img src="{{ $smallCafe1->image ?? 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500' }}" alt="{{ $smallCafe1->name }}">
+                            </div>
+                            <div class="card-small-body">
+                                <h3 class="card-small-title">{{ $smallCafe1->name }}</h3>
+                                <div class="card-small-rating">
+                                    <i class="fas fa-star"></i>
+                                    <strong>{{ number_format($smallCafe1->average_rating, 1) }}</strong>
+                                    <span style="margin-left: 0.25rem; color: var(--gray-400);">({{ $smallCafe1->review_count }})</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Small Card 2 -->
+                        @php $smallCafe2 = $spesialCafes[3]; @endphp
+                        <div class="card-small" onclick="window.location.href='{{ route('cafes.show', $smallCafe2) }}'">
+                            <div class="card-small-image">
+                                <img src="{{ $smallCafe2->image ?? 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=500' }}" alt="{{ $smallCafe2->name }}">
+                            </div>
+                            <div class="card-small-body">
+                                <h3 class="card-small-title">{{ $smallCafe2->name }}</h3>
+                                <div class="card-small-rating">
+                                    <i class="fas fa-star"></i>
+                                    <strong>{{ number_format($smallCafe2->average_rating, 1) }}</strong>
+                                    <span style="margin-left: 0.25rem; color: var(--gray-400);">({{ $smallCafe2->review_count }})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @else
+            {{-- Fallback Card Grid --}}
+            <div class="cafe-card-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 5rem;">
+                @forelse($featuredCafes ?? [] as $cafe)
+                <div class="card-small" onclick="window.location.href='{{ route('cafes.show', $cafe) }}'">
+                    <div class="card-small-image" style="height: 180px;">
+                        <img src="{{ $cafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $cafe->name }}">
+                    </div>
+                    <div class="card-small-body">
+                        <h3 class="card-small-title">{{ $cafe->name }}</h3>
+                        <div class="card-small-rating">
+                            <i class="fas fa-star"></i>
+                            <strong>{{ number_format($cafe->average_rating, 1) }}</strong>
+                            <span>({{ $cafe->review_count }} Ulasan)</span>
+                        </div>
+                    </div>
+                </div>
+                @empty
+                <div style="grid-column: span 3; text-align: center; padding: 4rem; color: var(--gray-400);">
+                    <i class="fas fa-store" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                    <p>Belum ada kafe yang tersedia</p>
+                </div>
+                @endforelse
+            </div>
+        @endif
+    </section>
+
+    {{-- Trending Section --}}
+    @php
+        $trendingCafes = collect();
+        if ($featuredCafes && $featuredCafes->count() > 0) {
+            $trendingCafes = $featuredCafes->slice(3, 3);
+            if ($trendingCafes->count() < 3) {
+                $trendingCafes = $featuredCafes->slice(0, min(3, $featuredCafes->count()));
+            }
+        }
+    @endphp
+
+    @if($trendingCafes->count() > 0)
+        <div class="trending-banner">
+            <div class="trending-left">
+                <span class="badge badge-pill badge-trending">Lagi Rame!</span>
+                <h2 class="trending-title">Trending Minggu Ini di Purwokerto</h2>
+                <div class="trending-list">
+                    @foreach($trendingCafes as $cafe)
+                    <a href="{{ route('cafes.show', $cafe) }}" class="trending-item">
+                        <div class="trending-number">{{ $loop->iteration }}</div>
+                        <div class="trending-details">
+                            <span class="trending-name">{{ $cafe->name }}</span>
+                            <span class="trending-desc">{{ Str::limit($cafe->description, 90) }}</span>
+                        </div>
+                    </a>
+                    @endforeach
+                </div>
+            </div>
+            <div class="trending-right">
+                <a href="{{ route('cafes.show', $trendingCafes->first()) }}" class="slanted-card">
+                    <img src="{{ $trendingCafes->first()->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $trendingCafes->first()->name }}">
+                </a>
+            </div>
+        </div>
+    @endif
+
+    {{-- CTA Section Redesign --}}
+    <section style="margin-bottom: 2rem;">
+        <div class="cta-section-modern">
+            <h2 class="cta-title-redesign">Siap Menemukan Tempat Nongkrong Baru?</h2>
+            <p class="cta-subtitle-redesign">Daftarkan akun gratis untuk membookmark kafe favorit Anda dan menulis review.</p>
             @guest
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="{{ route('register') }}" class="btn btn-lg" style="background: var(--white); color: var(--primary);">
+                <a href="{{ route('register') }}" class="btn btn-lg" style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
                     <i class="fas fa-user-plus"></i>
                     Daftar Gratis
                 </a>
-                <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.3);">
+                <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.35); font-weight: 700; border-radius: 50px;">
                     Jelajahi Dulu
                 </a>
             </div>
             @else
-            <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: var(--white); color: var(--primary);">
+            <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
                 Jelajahi Kafe Sekarang
                 <i class="fas fa-arrow-right"></i>
             </a>
             @endguest
         </div>
-    </div>
-</section>
+    </section>
+</div>
 
 {{-- Recommendation Wizard Modal --}}
 <div class="recommend-modal" id="recommendWizard">
@@ -982,7 +1369,7 @@
                 </div>
                 
                 <div style="text-align: right; margin-top: 1.5rem;">
-                    <button class="btn btn-primary" onclick="submitWizard()">
+                    <button class="btn btn-primary" onclick="submitWizard()" style="background: var(--coffee-dark); border-radius: 50px; padding: 0.75rem 1.75rem; font-weight: 700;">
                         Cari Rekomendasi
                         <i class="fas fa-arrow-right"></i>
                     </button>
@@ -993,7 +1380,7 @@
             <div class="wizard-step" id="step-loading">
                 <div class="wizard-loader">
                     <div class="spinner"></div>
-                    <h4 style="font-size: 1.125rem; font-weight: 600;" id="loading-text">Mencocokkan preferensi Anda...</h4>
+                    <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--coffee-dark);" id="loading-text">Mencocokkan preferensi Anda...</h4>
                     <p class="text-muted" style="font-size: 0.875rem; margin-top: 0.5rem;">Membandingkan dengan data kafe terdaftar</p>
                 </div>
             </div>
@@ -1007,8 +1394,8 @@
                 </div>
 
                 <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-                    <button class="btn btn-secondary" onclick="restartWizard()">Cari Lagi</button>
-                    <a href="#" class="btn btn-primary" id="wizard-result-link">Buka Detail Kafe</a>
+                    <button class="btn btn-secondary" onclick="restartWizard()" style="border-radius: 50px;">Cari Lagi</button>
+                    <a href="#" class="btn btn-primary" id="wizard-result-link" style="background: var(--coffee-dark); border-radius: 50px; font-weight: 700;">Buka Detail Kafe</a>
                 </div>
             </div>
 
@@ -1020,7 +1407,7 @@
                     <div class="progress-dot" id="dot-4"></div>
                 </div>
                 <div style="display: flex; gap: 0.5rem;">
-                    <button class="btn btn-ghost btn-sm" id="prevBtn" onclick="prevStep()" style="display: none;">
+                    <button class="btn btn-ghost btn-sm" id="prevBtn" onclick="prevStep()" style="display: none; font-weight: 600; color: var(--coffee-dark);">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </button>
                 </div>
@@ -1204,7 +1591,7 @@
                 showWizardResult(bestCafe);
             } else {
                 document.getElementById('wizard-result-card').innerHTML = `
-                    <div style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                    <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
                         <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
                         <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
                     </div>
@@ -1240,10 +1627,10 @@
                     <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 <div style="flex: 1; min-width: 200px;">
-                    <div class="result-header">
+                    <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
                         <div>
-                            <span style="font-size: 0.8125rem; font-weight: 600; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
-                            <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--gray-800); margin-top: 0.15rem;">${cafe.name}</h3>
+                            <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
+                            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
                         </div>
                         <span class="match-score-badge">
                             <i class="fas fa-check-circle"></i>
@@ -1257,7 +1644,7 @@
 
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
                         <span style="display: flex;">${stars}</span>
-                        <strong style="font-size: 0.875rem; color: var(--gray-800);">${cafe.rating}</strong>
+                        <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
                         <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
                     </div>
                 </div>

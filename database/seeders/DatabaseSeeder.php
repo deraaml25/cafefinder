@@ -80,17 +80,17 @@ class DatabaseSeeder extends Seeder
             'Tempat asyik berkumpul keluarga dengan live music akustik hangat setiap akhir pekan.'
         ];
 
-        $unsplashIds = [
-            '1501339847302-ac426a4a7cbb',
-            '1493857671505-72967e2e2760',
-            '1554118811-1e0d58224f24',
-            '1511920170033-f8396924c348',
-            '1559925393-8be0ec4767c8',
-            '1461023058943-07fcbe16d735',
-            '1498804103079-a6351b050096',
-            '1544025162-d76694265947',
-            '1453614512568-c4024d13c247',
-            '1507133750040-4a8f57021571'
+        $googlePhotoUrls = [
+            'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb', // Society Coffee House
+            'https://images.unsplash.com/photo-1493857671505-72967e2e2760', // Orak Arik Cafe
+            'https://images.unsplash.com/photo-1554118811-1e0d58224f24', // Choco Klik
+            'https://images.unsplash.com/photo-1511920170033-f8396924c348', // Hangout Cafe
+            'https://images.unsplash.com/photo-1559925393-8be0ec4767c8', // Table Nine
+            'https://images.unsplash.com/photo-1461023058943-07fcbe16d735', // Loja Cafe
+            'https://images.unsplash.com/photo-1498804103079-a6351b050096', // Kopi Sadis
+            'https://images.unsplash.com/photo-1544025162-d76694265947', // Banyu Mili
+            'https://images.unsplash.com/photo-1453614512568-c4024d13c247', // Kopi Karang
+            'https://images.unsplash.com/photo-1507133750040-4a8f57021571'  // Piknik Kopi
         ];
 
         // Loop to generate 52 unique cafes
@@ -121,7 +121,7 @@ class DatabaseSeeder extends Seeder
             }
 
             $description = $descriptions[$i % count($descriptions)];
-            $unsplashId = $unsplashIds[$i % count($unsplashIds)];
+            $photoUrl = $googlePhotoUrls[$i % count($googlePhotoUrls)];
 
             $cafe = Cafe::create([
                 'name' => $name,
@@ -134,7 +134,7 @@ class DatabaseSeeder extends Seeder
                 'price_range' => $price,
                 'vibe' => $vibe,
                 'opening_hours' => sprintf('%02d:00 - %02d:00', rand(7, 12), rand(21, 24)),
-                'image' => 'https://images.unsplash.com/photo-' . $unsplashId . '?w=800',
+                'image' => $photoUrl . '?w=800',
                 'status' => 'active'
             ]);
 

@@ -11,11 +11,13 @@ use App\Http\Controllers\CafeController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Public\FavoriteController;
+use App\Http\Controllers\Public\ChatbotController;
 
 // Public Routes
 Route::get('/', [PublicCafeController::class, 'home'])->name('home');
 Route::get('/cafes', [PublicCafeController::class, 'index'])->name('cafes.index');
 Route::get('/cafes/{id}', [PublicCafeController::class, 'show'])->name('cafes.show');
+Route::post('/api/chatbot', [ChatbotController::class, 'message'])->name('chatbot.message');
 
 // Auth Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
