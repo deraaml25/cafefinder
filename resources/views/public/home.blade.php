@@ -1090,11 +1090,19 @@
 
                     <div style="margin-top: 1.15rem; font-size: 0.9rem; font-weight: 700; color: var(--coffee-dark);">
                         <span style="opacity: 0.7;">Bingung pilih yang mana?</span>
-                        <span onclick="openWizard()"
-                            style="color: var(--primary); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.25rem; transition: opacity 0.2s;"
-                            onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
-                            <i class="fas fa-magic"></i> Coba Asisten Kopi Pintar
-                        </span>
+                        @auth
+                            <span onclick="openWizard()"
+                                style="color: var(--primary); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.25rem; transition: opacity 0.2s;"
+                                onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                                <i class="fas fa-magic"></i> Coba Asisten Kopi Pintar
+                            </span>
+                        @else
+                            <a href="{{ route('login') }}"
+                                style="color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.25rem; transition: opacity 0.2s;"
+                                onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                                <i class="fas fa-magic"></i> Coba Asisten Kopi Pintar
+                            </a>
+                        @endauth
                     </div>
                 </div>
 
@@ -1359,6 +1367,7 @@
     </div>
 
     {{-- Recommendation Wizard Modal --}}
+    @auth
     <div class="recommend-modal" id="recommendWizard">
         <div class="modal-content">
             <div class="modal-header">
@@ -1503,6 +1512,7 @@
             </div>
         </div>
     </div>
+    @endauth
 @endsection
 
             @push('scripts')
@@ -1671,8 +1681,18 @@
                         });
 
                         fetch(`/api/cafes/recommendations?${queryParams.toString()}`)
-                            .then(res => res.json())
+                            .then(async res => {
+                                // Jika unauthorized, arahkan ke login
+                                if (res.status === 401) {
+                                    clearInterval(interval);
+                                    closeWizard();
+                                    window.location.href = '{{ route('login') }}';
+                                    return null;
+                                }
+                                return res.json();
+                            })
                             .then(res => {
+                                if (!res) return; // sudah di-redirect
                                 clearInterval(interval);
                                 if (res.data && res.data.length > 0) {
                                     const bestCafe = res.data[0]; // The top match is the first item

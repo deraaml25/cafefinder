@@ -15,8 +15,18 @@ class CafeApiController extends Controller
      */
     public function recommendations(Request $request)
     {
-        $limit = $request->get('limit', 10);
         $user = $this->getUserFromJwt($request);
+
+        // Wizard rekomendasi hanya untuk user yang sudah login
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda harus login untuk menggunakan fitur rekomendasi kafe.',
+                'redirect' => route('login'),
+            ], 401);
+        }
+
+        $limit = $request->get('limit', 10);
 
         $cafes = Cafe::where('status', 'active')->with('facilities')->get();
 
