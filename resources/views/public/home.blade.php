@@ -1461,10 +1461,48 @@
                             style="background: var(--coffee-dark); border-radius: 50px; padding: 0.75rem 1.75rem; font-weight: 700;">
                             Cari Rekomendasi
                             <i class="fas fa-arrow-right"></i>
-                            </a>
+                        </button>
                     </div>
-                    </section>
                 </div>
+
+                <!-- STEP LOADING -->
+                <div class="wizard-step" id="step-loading" style="text-align: center; padding: 3rem 0;">
+                    <i class="fas fa-circle-notch fa-spin" style="font-size: 3rem; color: var(--primary);"></i>
+                    <h3 style="margin-top: 1.5rem; font-weight: 700; color: var(--coffee-dark);">Mencari Kafe Terbaik...</h3>
+                    <p id="loading-text" style="color: var(--gray-500); font-size: 0.9rem; margin-top: 0.5rem;"></p>
+                </div>
+
+                <!-- STEP RESULTS -->
+                <div class="wizard-step" id="step-results">
+                    <h3 style="font-weight: 800; font-size: 1.4rem; color: var(--coffee-dark); margin-bottom: 0.5rem; letter-spacing: -0.01em;">Pilihan Sempurna Untukmu!</h3>
+                    <p style="color: var(--gray-500); font-size: 0.925rem; margin-bottom: 2rem;">Berdasarkan kriteria yang kamu pilih, ini kafe yang paling cocok:</p>
+
+                    <div id="wizard-result-card" style="background: var(--white); border-radius: 20px; border: 1px solid rgba(74, 52, 42, 0.08); padding: 1.5rem; box-shadow: 0 12px 35px rgba(74, 52, 42, 0.05); margin-bottom: 1.5rem;">
+                        <!-- JS akan mengisinya -->
+                    </div>
+
+                    <div style="text-align: right;">
+                        <a href="#" id="wizard-result-link" class="btn btn-primary" style="background: var(--primary); border-radius: 50px; padding: 0.75rem 2rem; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; box-shadow: 0 8px 25px rgba(220, 115, 84, 0.25);">
+                            Lihat Detail Kafe
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer" id="wizardFooter" style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.05); margin-top: 1rem;">
+                <button class="btn btn-sm" id="prevBtn" onclick="prevStep()" style="display: none; background: rgba(0,0,0,0.05); color: var(--gray-600); border-radius: 50px;">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+                <div class="wizard-progress" style="display: flex; gap: 0.4rem; justify-content: center; flex: 1;">
+                    <span class="progress-dot active" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gray-300);"></span>
+                    <span class="progress-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gray-300);"></span>
+                    <span class="progress-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gray-300);"></span>
+                    <span class="progress-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gray-300);"></span>
+                </div>
+                <div style="width: 70px;"></div> <!-- Spacer for alignment -->
+            </div>
+        </div>
+    </div>
 @endsection
 
             @push('scripts')
