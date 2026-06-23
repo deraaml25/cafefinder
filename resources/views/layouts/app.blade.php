@@ -753,13 +753,7 @@
                         nugas, kumpul, dan berkreasi.
                     </p>
                     <div style="display: flex; gap: 0.75rem;">
-                        <a href="https://www.instagram.com/pancarws?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                            style="width: 40px; height: 40px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray-300); transition: all 0.3s ease; text-decoration: none;"
-                            onmouseover="this.style.background='rgba(255,255,255,0.12)'; this.style.color='var(--white)'; this.style.borderColor='rgba(255,255,255,0.2)';"
-                            onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='var(--gray-300)'; this.style.borderColor='rgba(255,255,255,0.1)';">
-                            <i class="fas fa-globe"></i>
-                        </a>
-                        <a href="https://www.instagram.com/pancarws?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                        <a href=""
                             style="width: 40px; height: 40px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray-300); transition: all 0.3s ease; text-decoration: none;"
                             onmouseover="this.style.background='rgba(255,255,255,0.12)'; this.style.color='var(--white)'; this.style.borderColor='rgba(255,255,255,0.2)';"
                             onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='var(--gray-300)'; this.style.borderColor='rgba(255,255,255,0.1)';">
@@ -812,13 +806,14 @@
                         <span
                             style="color: var(--gray-300); font-size: 0.9rem; display: inline-flex; align-items: flex-start; gap: 0.6rem;">
                             <i class="fas fa-envelope" style="font-size: 0.8rem; margin-top: 0.2rem; opacity: 0.5;"></i>
-                            hello@cafe finder.co.id
+                            <a href="mailto:admin@cafefinder.com"
+                                style="color: var(--gray-300)">admin@cafefinder.com</a>
                         </span>
                         <span
                             style="color: var(--gray-300); font-size: 0.9rem; display: inline-flex; align-items: flex-start; gap: 0.6rem;">
                             <i class="fas fa-map-marker-alt"
                                 style="font-size: 0.8rem; margin-top: 0.2rem; opacity: 0.5;"></i>
-                            Jakarta, Indonesia
+                            Jawa Tengah, Indonesia
                         </span>
                     </div>
                 </div>
