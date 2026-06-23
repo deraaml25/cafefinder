@@ -112,7 +112,7 @@ class CafeController extends Controller
             $facilityIds = $request->facilities;
             foreach ($facilityIds as $facilityId) {
                 $query->whereHas('facilities', function($q) use ($facilityId) {
-                    $q->where('id', $facilityId);
+                    $q->where('facilities.id', $facilityId);
                 });
             }
         }

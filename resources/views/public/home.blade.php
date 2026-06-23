@@ -17,9 +17,9 @@
             margin-bottom: clamp(2rem, 4vh, 5rem);
             position: relative;
             overflow: hidden;
-            min-height: 80vh;
             display: flex;
             align-items: center;
+            margin-left: calc(50% - 50vw);
         }
 
         .hero-wrapper::before {
@@ -278,6 +278,18 @@
 
         .category-pill i {
             font-size: 0.95rem;
+        }
+
+        .category-pill.active {
+            background: var(--coffee-dark);
+            color: var(--white);
+            border-color: var(--coffee-dark);
+            box-shadow: 0 6px 14px rgba(74, 52, 42, 0.18);
+        }
+
+        .category-pill.active:hover {
+            background: var(--coffee-darker);
+            border-color: var(--coffee-darker);
         }
 
         /* Section Header Redesign */
@@ -1079,7 +1091,7 @@
                     <div style="margin-top: 1.15rem; font-size: 0.9rem; font-weight: 700; color: var(--coffee-dark);">
                         <span style="opacity: 0.7;">Bingung pilih yang mana?</span>
                         <span onclick="openWizard()"
-                            style="color: var(--primary); cursor: pointer; text-decoration: underline; display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.25rem; transition: opacity 0.2s;"
+                            style="color: var(--primary); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.25rem; transition: opacity 0.2s;"
                             onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
                             <i class="fas fa-magic"></i> Coba Asisten Kopi Pintar
                         </span>
@@ -1113,23 +1125,28 @@
         {{-- Categories / Interactive Pills --}}
         <div class="categories-wrapper">
             <div class="categories-scroll">
-                <a href="{{ route('cafes.index') }}" class="category-pill active">
-                    <img src="{{ asset('icon.png') }}" alt="CafeFinder"
-                        style="width: 18px; height: 18px; object-fit: contain;"> Semua
+                <a href="{{ route('cafes.index') }}"
+                    class="category-pill {{ !request('facilities') && !request('vibes') ? 'active' : '' }}">
+                    <i class="fas fa-th"></i> Semua
                 </a>
-                <a href="{{ route('cafes.index', ['vibes' => ['Work-friendly']]) }}" class="category-pill">
+                <a href="{{ route('cafes.index', ['vibes' => ['Work-friendly']]) }}"
+                    class="category-pill {{ is_array(request('vibes')) && in_array('Work-friendly', request('vibes')) ? 'active' : '' }}">
                     <i class="fas fa-laptop"></i> Work-Friendly
                 </a>
-                <a href="{{ route('cafes.index', ['facilities' => [8]]) }}" class="category-pill">
+                <a href="{{ route('cafes.index', ['facilities' => [8]]) }}"
+                    class="category-pill {{ is_array(request('facilities')) && in_array(8, request('facilities')) ? 'active' : '' }}">
                     <i class="fas fa-users"></i> Meeting Space
                 </a>
-                <a href="{{ route('cafes.index', ['vibes' => ['Aesthetic']]) }}" class="category-pill">
+                <a href="{{ route('cafes.index', ['vibes' => ['Aesthetic']]) }}"
+                    class="category-pill {{ is_array(request('vibes')) && in_array('Aesthetic', request('vibes')) ? 'active' : '' }}">
                     <i class="fas fa-camera"></i> Instagrammable
                 </a>
-                <a href="{{ route('cafes.index', ['facilities' => [3]]) }}" class="category-pill">
+                <a href="{{ route('cafes.index', ['facilities' => [3]]) }}"
+                    class="category-pill {{ is_array(request('facilities')) && in_array(3, request('facilities')) ? 'active' : '' }}">
                     <i class="fas fa-sun"></i> Outdoor
                 </a>
-                <a href="{{ route('cafes.index', ['facilities' => [9]]) }}" class="category-pill">
+                <a href="{{ route('cafes.index', ['facilities' => [9]]) }}"
+                    class="category-pill {{ is_array(request('facilities')) && in_array(9, request('facilities')) ? 'active' : '' }}">
                     <i class="fas fa-paw"></i> Pet Friendly
                 </a>
             </div>
@@ -1448,54 +1465,10 @@
                             style="background: var(--coffee-dark); border-radius: 50px; padding: 0.75rem 1.75rem; font-weight: 700;">
                             Cari Rekomendasi
                             <i class="fas fa-arrow-right"></i>
-                        </button>
+                            </a>
                     </div>
+                    </section>
                 </div>
-
-                <!-- STEP 5: Loading State -->
-                <div class="wizard-step" id="step-loading">
-                    <div class="wizard-loader">
-                        <div class="spinner"></div>
-                        <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--coffee-dark);" id="loading-text">
-                            Mencocokkan preferensi Anda...</h4>
-                        <p class="text-muted" style="font-size: 0.875rem; margin-top: 0.5rem;">Membandingkan dengan data
-                            kafe terdaftar</p>
-                    </div>
-                </div>
-
-                <!-- STEP 6: Results State -->
-                <div class="wizard-step" id="step-results">
-                    <h4 class="step-title" style="margin-bottom: 1rem;">Rekomendasi Kafe Terbaik Untukmu:</h4>
-
-                    <div class="result-container" id="wizard-result-card">
-                    </div>
-
-                    <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-                        <button class="btn btn-secondary" onclick="restartWizard()" style="border-radius: 50px;">Cari
-                            Lagi</button>
-                        <a href="#" class="btn btn-primary" id="wizard-result-link"
-                            style="background: var(--coffee-dark); border-radius: 50px; font-weight: 700;">Buka Detail
-                            Kafe</a>
-                    </div>
-                </div>
-
-                <div class="wizard-footer" id="wizardFooter">
-                    <div class="progress-dots" id="progressDots">
-                        <div class="progress-dot active" id="dot-1"></div>
-                        <div class="progress-dot" id="dot-2"></div>
-                        <div class="progress-dot" id="dot-3"></div>
-                        <div class="progress-dot" id="dot-4"></div>
-                    </div>
-                    <div style="display: flex; gap: 0.5rem;">
-                        <button class="btn btn-ghost btn-sm" id="prevBtn" onclick="prevStep()"
-                            style="display: none; font-weight: 600; color: var(--coffee-dark);">
-                            <i class="fas fa-arrow-left"></i> Kembali
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
             @push('scripts')
@@ -1542,7 +1515,7 @@
                         }
                     }
 
-                    // Recommendation Wizard Logic
+                        // Recommendation Wizard Logic
                         let wizardData = {
                             city: '',
                             budget: '',
@@ -1672,11 +1645,11 @@
                                         showWizardResult(bestCafe);
                                     } else {
                                         document.getElementById('wizard-result-card').innerHTML = `
-                                                            <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
-                                                                <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-                                                                <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
-                                                            </div>
-                                                        `;
+                                                                                                                <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
+                                                                                                                    <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                                                                                                    <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
+                                                                                                                </div>
+                                                                                                            `;
                                         document.getElementById('wizard-result-link').style.display = 'none';
                                         goToStep('results');
                                     }
@@ -1703,34 +1676,34 @@
                             }
 
                             resultCard.innerHTML = `
-                                                    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
-                                                        <div style="width: 150px; height: 110px; border-radius: 16px; overflow: hidden; background: var(--gray-200); flex-shrink: 0;">
-                                                            <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
-                                                        </div>
-                                                        <div style="flex: 1; min-width: 200px;">
-                                                            <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-                                                                <div>
-                                                                    <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
-                                                                    <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
-                                                                </div>
-                                                                <span class="match-score-badge">
-                                                                    <i class="fas fa-check-circle"></i>
-                                                                    ${relevance}% Cocok
-                                                                </span>
-                                                            </div>
+                                                                                                        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                                                                                                            <div style="width: 150px; height: 110px; border-radius: 16px; overflow: hidden; background: var(--gray-200); flex-shrink: 0;">
+                                                                                                                <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
+                                                                                                            </div>
+                                                                                                            <div style="flex: 1; min-width: 200px;">
+                                                                                                                <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                                                                                                                    <div>
+                                                                                                                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
+                                                                                                                        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
+                                                                                                                    </div>
+                                                                                                                    <span class="match-score-badge">
+                                                                                                                        <i class="fas fa-check-circle"></i>
+                                                                                                                        ${relevance}% Cocok
+                                                                                                                    </span>
+                                                                                                                </div>
 
-                                                            <p style="font-size: 0.8125rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem;">
-                                                                <i class="fas fa-map-marker-alt"></i> ${cafe.address}, ${cafe.city}
-                                                            </p>
+                                                                                                                <p style="font-size: 0.8125rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem;">
+                                                                                                                    <i class="fas fa-map-marker-alt"></i> ${cafe.address}, ${cafe.city}
+                                                                                                                </p>
 
-                                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                                                <span style="display: flex;">${stars}</span>
-                                                                <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
-                                                                <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                `;
+                                                                                                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                                                                                                    <span style="display: flex;">${stars}</span>
+                                                                                                                    <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
+                                                                                                                    <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    `;
 
                             // Set details link
                             const detailLink = document.getElementById('wizard-result-link');

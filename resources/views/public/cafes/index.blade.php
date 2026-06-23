@@ -530,11 +530,99 @@
     box-shadow: 0 10px 25px rgba(74, 52, 42, 0.08);
     border-color: rgba(74, 52, 42, 0.15);
 }
+
+/* Category Quick Filter Pills */
+.categories-wrapper {
+    margin-bottom: 1.75rem;
+}
+
+.categories-scroll {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding: 0.25rem 0.25rem 0.75rem;
+    scrollbar-width: thin;
+}
+
+.categories-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.categories-scroll::-webkit-scrollbar-thumb {
+    background: rgba(74, 52, 42, 0.2);
+    border-radius: 9999px;
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1.35rem;
+    background: var(--white);
+    border: 1.5px solid rgba(74, 52, 42, 0.08);
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--coffee-dark);
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(74, 52, 42, 0.02);
+    text-decoration: none;
+}
+
+.category-pill:hover {
+    background: var(--coffee-dark);
+    border-color: var(--coffee-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(74, 52, 42, 0.16);
+}
+
+.category-pill i {
+    font-size: 0.9rem;
+}
+
+.category-pill.active {
+    background: var(--coffee-dark);
+    color: var(--white);
+    border-color: var(--coffee-dark);
+    box-shadow: 0 6px 14px rgba(74, 52, 42, 0.18);
+}
+
+.category-pill.active:hover {
+    background: var(--coffee-darker);
+    border-color: var(--coffee-darker);
+}
 </style>
 @endpush
 
 @section('content')
 <div class="container explore-container">
+    {{-- Category Quick Filter Pills --}}
+    <div class="categories-wrapper" style="margin-bottom: 1.75rem;">
+        <div class="categories-scroll">
+            <a href="{{ route('cafes.index') }}" class="category-pill {{ !request('facilities') && !request('vibes') && !request('cities') ? 'active' : '' }}">
+                <i class="fas fa-th"></i> Semua
+            </a>
+            <a href="{{ route('cafes.index', ['vibes' => ['Work-friendly']]) }}" class="category-pill {{ is_array(request('vibes')) && in_array('Work-friendly', request('vibes')) ? 'active' : '' }}">
+                <i class="fas fa-laptop"></i> Work-Friendly
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [8]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(8, request('facilities')) ? 'active' : '' }}">
+                <i class="fas fa-users"></i> Meeting Space
+            </a>
+            <a href="{{ route('cafes.index', ['vibes' => ['Aesthetic']]) }}" class="category-pill {{ is_array(request('vibes')) && in_array('Aesthetic', request('vibes')) ? 'active' : '' }}">
+                <i class="fas fa-camera"></i> Instagrammable
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [3]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(3, request('facilities')) ? 'active' : '' }}">
+                <i class="fas fa-sun"></i> Outdoor
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [9]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(9, request('facilities')) ? 'active' : '' }}">
+                <i class="fas fa-paw"></i> Pet Friendly
+            </a>
+        </div>
+    </div>
+
     {{-- Breadcrumbs --}}
     <div class="breadcrumbs">
         <a href="{{ route('home') }}">Beranda</a>

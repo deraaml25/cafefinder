@@ -255,8 +255,8 @@ class CafeApiController extends Controller
             // Filter cafes that have ALL specified facilities
             foreach ($reqFacilities as $facilityName) {
                 $query->whereHas('facilities', function ($q) use ($facilityName) {
-                    $q->where('name', 'like', '%' . trim($facilityName) . '%')
-                      ->orWhere('id', trim($facilityName));
+                    $q->where('facilities.name', 'like', '%' . trim($facilityName) . '%')
+                      ->orWhere('facilities.id', trim($facilityName));
                 });
             }
         }
