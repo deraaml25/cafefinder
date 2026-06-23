@@ -151,33 +151,73 @@
     @media(max-width: 992px) {
         .chart-grid { grid-template-columns: 1fr; }
     }
+
+    /* Khusus untuk proses Export PDF (Print Dialog) */
+    @media print {
+        body { background: #fff !important; }
+        .sidebar { display: none !important; }
+        .main-content {
+            margin-left: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+        }
+        .report-filter, .btn, .page-actions { display: none !important; }
+        .chart-container.line-chart,
+        .chart-container.bar-chart,
+        .chart-container.donut-chart {
+            height: auto !important;
+            max-height: 250px !important;
+        }
+        .summary-card {
+            border: 1px solid #ddd !important;
+            box-shadow: none !important;
+        }
+        .chart-card {
+            border: 1px solid #ddd !important;
+            box-shadow: none !important;
+            break-inside: avoid;
+            margin-bottom: 2rem !important;
+        }
+        table { break-inside: avoid; }
+    }
 </style>
 @endpush
 
 @section('page-actions')
-<form method="GET" action="{{ route('admin.reports.index') }}" class="report-filter">
-    <select name="period" onchange="this.form.submit()">
-        <option value="weekly"  {{ $period === 'weekly'  ? 'selected' : '' }}>Mingguan</option>
-        <option value="monthly" {{ $period === 'monthly' ? 'selected' : '' }}>Bulanan</option>
-        <option value="yearly"  {{ $period === 'yearly'  ? 'selected' : '' }}>Tahunan</option>
-    </select>
-    @if($period === 'monthly' || $period === 'yearly')
-    <select name="year" onchange="this.form.submit()">
-        @for($y = now()->year; $y >= now()->year - 4; $y--)
-            <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
-        @endfor
-    </select>
-    @endif
-    @if($period === 'monthly')
-    <select name="month" onchange="this.form.submit()">
-        @for($m = 1; $m <= 12; $m++)
-            <option value="{{ $m }}" {{ $month == $m ? 'selected' : '' }}>
-                {{ \Carbon\Carbon::create(null, $m)->translatedFormat('F') }}
-            </option>
-        @endfor
-    </select>
-    @endif
-</form>
+<div class="report-filter" style="display: flex; gap: 1rem; align-items: center;">
+    <form method="GET" action="{{ route('admin.reports.index') }}" class="report-filter" style="margin: 0;">
+        <select name="period" onchange="this.form.submit()">
+            <option value="weekly"  {{ $period === 'weekly'  ? 'selected' : '' }}>Mingguan</option>
+            <option value="monthly" {{ $period === 'monthly' ? 'selected' : '' }}>Bulanan</option>
+            <option value="yearly"  {{ $period === 'yearly'  ? 'selected' : '' }}>Tahunan</option>
+        </select>
+        @if($period === 'monthly' || $period === 'yearly')
+        <select name="year" onchange="this.form.submit()">
+            @for($y = now()->year; $y >= now()->year - 4; $y--)
+                <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
+            @endfor
+        </select>
+        @endif
+        @if($period === 'monthly')
+        <select name="month" onchange="this.form.submit()">
+            @for($m = 1; $m <= 12; $m++)
+                <option value="{{ $m }}" {{ $month == $m ? 'selected' : '' }}>
+                    {{ \Carbon\Carbon::create(null, $m)->translatedFormat('F') }}
+                </option>
+            @endfor
+        </select>
+        @endif
+    </form>
+
+    <div style="display: flex; gap: 0.5rem;">
+        <button onclick="window.print()" class="btn btn-primary" style="background: var(--danger); border-color: var(--danger); font-size: 0.875rem;">
+            <i class="fas fa-file-pdf"></i> Ekspor PDF
+        </button>
+        <button onclick="exportExcel()" class="btn btn-primary" style="background: var(--success); border-color: var(--success); font-size: 0.875rem;">
+            <i class="fas fa-file-excel"></i> Ekspor Excel
+        </button>
+    </div>
+</div>
 @endsection
 
 @section('content')
@@ -480,6 +520,43 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
+
+    // ── Cek Data Kosong (TC-063) ─────────────────────────────────────────
+    const topCafesCount = {{ $topCafes->count() }};
+    const newReviewsCount = {{ $summary['new_reviews'] }};
+    const totalLoginCounts = {{ collect($loginCounts)->sum() }};
+    
+    if(topCafesCount === 0 && newReviewsCount === 0 && totalLoginCounts === 0) {
+        setTimeout(() => {
+            alert("Data tidak tersedia untuk periode yang dipilih");
+        }, 500);
+    }
 });
+
+// ── Fungsi Export Excel (CSV Format untuk raw data) (TC-062) ───────────
+function exportExcel() {
+    let csvContent = "data:text/csv;charset=utf-8,";
+    csvContent += "Laporan CafeFinder\n";
+    csvContent += "Total User,{{ $summary['total_users'] }}\n";
+    csvContent += "User Baru,{{ $summary['new_users'] }}\n";
+    csvContent += "Total Review,{{ $summary['total_reviews'] }}\n";
+    csvContent += "Review Baru,{{ $summary['new_reviews'] }}\n";
+    csvContent += "Total Kafe,{{ $summary['total_cafes'] }}\n";
+    csvContent += "Rata-rata Rating,{{ $summary['avg_rating'] }}\n\n";
+
+    csvContent += "Top 10 Kafe Terpopuler\n";
+    csvContent += "Nama Kafe,Jumlah Review,Rating\n";
+    @foreach($topCafes as $cafe)
+        csvContent += "\"{{ $cafe->name }}\",{{ $cafe->reviews_in_period }},{{ number_format($cafe->average_rating, 1) }}\n";
+    @endforeach
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "Laporan_CafeFinder_{{ $period }}.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
 </script>
 @endpush
