@@ -76,9 +76,9 @@ class ChatbotController extends Controller
 
         // Check budget/price
         if (str_contains($message, 'murah') || str_contains($message, 'terjangkau') || str_contains($message, 'hemat') || str_contains($message, 'kantong mahasiswa') || str_contains($message, 'pelajar')) {
-            $priceRange = ['$', '$$'];
+            $priceRange = ['<Rp25.000', 'Rp25.000-Rp50.000'];
         } elseif (str_contains($message, 'mahal') || str_contains($message, 'premium') || str_contains($message, 'mewah') || str_contains($message, 'eksklusif')) {
-            $priceRange = ['$$$', '$$$$'];
+            $priceRange = ['Rp50.000-Rp100.000', '>Rp100.000'];
         }
 
         // Build query

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'CafeFinder')</title>
+    <link rel="icon" type="image/png" href="{{ asset('icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -316,47 +317,63 @@
             border-bottom: none;
         }
 
+        /* Pagination Styles (Clean Version) */
+        .pagination-container {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .pagination-info {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            margin-bottom: 1.25rem;
+            font-weight: 500;
+        }
+
         .pagination {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.375rem;
-            margin-top: 2rem;
+            gap: 0.5rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
-        .pagination a,
-        .pagination span {
+        .page-link {
             display: flex;
             align-items: center;
             justify-content: center;
             min-width: 40px;
             height: 40px;
-            padding: 0 0.75rem;
-            border-radius: 10px;
+            padding: 0 0.875rem;
+            border-radius: 12px !important;
             font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .pagination a {
-            background: var(--white);
+            font-weight: 600;
             color: var(--gray-600);
+            background: var(--white);
             border: 1px solid var(--gray-200);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .pagination a:hover {
+        .page-link:hover {
             background: var(--gray-50);
-            border-color: var(--gray-300);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
         }
 
-        .pagination .active {
-            background: var(--primary);
+        .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: var(--white);
             border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(74, 52, 42, 0.2);
         }
 
-        .pagination .disabled {
-            opacity: 0.4;
+        .page-item.disabled .page-link {
+            background: var(--gray-50);
+            color: var(--gray-300);
+            border-color: var(--gray-200);
             pointer-events: none;
         }
 
@@ -676,8 +693,8 @@
             <div style="display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 4rem; margin-bottom: 3.5rem; flex-wrap: wrap;">
                 <div>
                     <div class="d-flex align-center gap-2" style="margin-bottom: 1.25rem;">
-                        <div style="width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-mug-hot" style="font-size: 1.1rem; color: var(--white);"></i>
+                        <div style="width: 38px; height: 38px; background-color: #FFFFFF; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                            <img src="{{ asset('icon.png') }}" alt="CafeFinder" style="width: 100%; height: 100%; object-fit: contain; padding: 4px;">
                         </div>
                         <span style="font-weight: 800; font-size: 1.35rem; color: var(--white); letter-spacing: -0.02em;">CafeFinder</span>
                     </div>
@@ -733,7 +750,7 @@
     <div class="chatbot-window" id="chatbotWindow">
         <div class="chatbot-header">
             <div class="chatbot-header-title">
-                <i class="fas fa-mug-hot"></i>
+                <img src="{{ asset('icon.png') }}" alt="CafeFinder" style="width: 24px; height: 24px; object-fit: contain;">
                 <span>Asisten CafeFinder</span>
             </div>
             <button class="chatbot-close" id="chatbotClose">

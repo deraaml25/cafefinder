@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Cafe;
 use App\Models\Facility;
 use Illuminate\Http\Request;
@@ -42,7 +43,7 @@ class CafeController extends Controller
             'longitude' => 'nullable|numeric',
             'phone' => 'nullable|string|max:20',
             'description' => 'nullable|string',
-            'price_range' => 'required|in:$,$$,$$$,$$$$',
+            'price_range' => 'required|in:<Rp25.000,Rp25.000-Rp50.000,Rp50.000-Rp100.000,>Rp100.000',
             'opening_hours' => 'nullable|string|max:100',
             'image' => 'nullable|url',
             'facilities' => 'array',
@@ -80,7 +81,7 @@ class CafeController extends Controller
             'longitude' => 'nullable|numeric',
             'phone' => 'nullable|string|max:20',
             'description' => 'nullable|string',
-            'price_range' => 'required|in:$,$$,$$$,$$$$',
+            'price_range' => 'required|in:<Rp25.000,Rp25.000-Rp50.000,Rp50.000-Rp100.000,>Rp100.000',
             'opening_hours' => 'nullable|string|max:100',
             'image' => 'nullable|url',
             'facilities' => 'array',
@@ -94,11 +95,27 @@ class CafeController extends Controller
             $cafe->facilities()->detach();
         }
 
+        ActivityLog::record(
+            'edit_cafe',
+            auth()->id(),
+            Cafe::class,
+            $cafe->id,
+            ['name' => $cafe->name]
+        );
+
         return redirect()->route('admin.cafes.index')->with('success', 'Kafe berhasil diperbarui!');
     }
 
     public function destroy(Cafe $cafe)
     {
+        ActivityLog::record(
+            'delete_cafe',
+            auth()->id(),
+            Cafe::class,
+            $cafe->id,
+            ['name' => $cafe->name]
+        );
+
         $cafe->delete();
         return redirect()->route('admin.cafes.index')->with('success', 'Kafe berhasil dihapus!');
     }

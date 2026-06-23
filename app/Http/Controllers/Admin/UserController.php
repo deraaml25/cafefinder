@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -48,6 +49,14 @@ class UserController extends Controller
         if ($user->id === auth()->id()) {
             return redirect()->route('admin.users.index')->with('error', 'Anda tidak dapat menghapus akun Anda sendiri!');
         }
+
+        ActivityLog::record(
+            'delete_user',
+            auth()->id(),
+            User::class,
+            $user->id,
+            ['name' => $user->name, 'email' => $user->email]
+        );
 
         $user->delete();
 
