@@ -56,10 +56,12 @@ class CafeController extends Controller
 
         // Filter by facilities
         if ($request->has('facilities') && is_array($request->facilities)) {
-            $facilities = $request->facilities;
-            $query->whereHas('facilities', function($q) use ($facilities) {
-                $q->whereIn('facilities.id', $facilities);
-            });
+            $facilityIds = $request->facilities;
+            foreach ($facilityIds as $facilityId) {
+                $query->whereHas('facilities', function($q) use ($facilityId) {
+                    $q->where('id', $facilityId);
+                });
+            }
         }
 
         // Filter by price range (budget)
@@ -68,8 +70,8 @@ class CafeController extends Controller
         }
 
         // Filter by vibe
-        if ($request->has('vibes') && is_array($request->vibes)) {
-            $vibes = $request->vibes;
+        if ($request->has('vibes') && is_array($request->vibes) && count(array_filter($request->vibes)) > 0) {
+            $vibes = array_filter($request->vibes);
             $query->where(function($q) use ($vibes) {
                 foreach ($vibes as $v) {
                     $q->orWhere('vibe', 'like', '%' . $v . '%');
@@ -84,6 +86,13 @@ class CafeController extends Controller
 
         // Sort
         $sort = $request->get('sort', 'latest');
+        $priceOrderMap = [
+            '<Rp25.000' => 1,
+            'Rp25.000-Rp50.000' => 2,
+            'Rp50.000-Rp100.000' => 3,
+            '>Rp100.000' => 4,
+        ];
+        
         switch ($sort) {
             case 'rating':
                 $query->orderByDesc('average_rating');
@@ -92,10 +101,10 @@ class CafeController extends Controller
                 $query->orderByDesc('review_count');
                 break;
             case 'price_low':
-                $query->orderBy('price_range');
+                $query->orderByRaw("FIELD(price_range, '<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000')");
                 break;
             case 'price_high':
-                $query->orderByDesc('price_range');
+                $query->orderByRaw("FIELD(price_range, '>Rp100.000', 'Rp50.000-Rp100.000', 'Rp25.000-Rp50.000', '<Rp25.000')");
                 break;
             default:
                 $query->latest();

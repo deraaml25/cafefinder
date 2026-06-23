@@ -54,21 +54,61 @@ class DatabaseSeeder extends Seeder
 
         // List of 52 cafe names to generate rich unique dataset
         $cafeNames = [
-            'Society Coffee House', 'Orak Arik Cafe & Space', 'Choco Klik Cafe', 'Hangout Cafe & Resto',
-            'Table Nine Kitchen & Co.', 'Loja Cafe Purwokerto', 'Kopi Sadis Purbalingga', 'Banyu Mili Cafe & Resto',
-            'Kopi Karang Purbalingga', 'Piknik Kopi Purbalingga', 'Kopi Senja Purwokerto', 'Sore Hari Coffee',
-            'Ruang Nugas Space', 'Garis Batas Kopi', 'Titik Temu Space Purwokerto', 'Kopi & Teman', 'Kancah Kopi',
-            'Seduhan Jiwa Coffee', 'Kopi Sila Purbalingga', 'Cangkir Hangat Cafe', 'Warung Kopi Rakyat', 'Kopi Halaman',
-            'Taman Kopi Resto', 'Kopi Sejuk Baturraden', 'Lentera Cafe', 'Coffee Corner', 'Brew & Bite',
-            'Kopi Kampus Unsoed', 'Kopi Pagi Purwokerto', 'Kopi Sepeda Purbalingga', 'Kedai Seduh Sore', 'Gula & Kopi',
-            'Kopi Tradisi Purwokerto', 'Gubuk Kopi', 'Kopi Puncak Purbalingga', 'Kopi & Cokelat', 'Coffee Lab Room',
-            'Kopi Kebun Purwokerto', 'Selasar Kopi', 'Kopi Kita', 'Kopi Rasa Purbalingga', 'Kopi Sahabat',
-            'Aroma Kopi Coffee', 'Dapur Kopi & Eatery', 'Kopi Damai Space', 'Kopi Rindu Purwokerto',
-            'Kopi Hangat Senja', 'Kopi Sore Hari', 'Kopi Malam Purbalingga', 'Kopi Subuh Purwokerto', 'Kopi Nusantara Purbalingga',
+            'Society Coffee House',
+            'Orak Arik Cafe & Space',
+            'Choco Klik Cafe',
+            'Hangout Cafe & Resto',
+            'Table Nine Kitchen & Co.',
+            'Loja Cafe Purwokerto',
+            'Kopi Sadis Purbalingga',
+            'Banyu Mili Cafe & Resto',
+            'Kopi Karang Purbalingga',
+            'Piknik Kopi Purbalingga',
+            'Kopi Senja Purwokerto',
+            'Sore Hari Coffee',
+            'Ruang Nugas Space',
+            'Garis Batas Kopi',
+            'Titik Temu Space Purwokerto',
+            'Kopi & Teman',
+            'Kancah Kopi',
+            'Seduhan Jiwa Coffee',
+            'Kopi Sila Purbalingga',
+            'Cangkir Hangat Cafe',
+            'Warung Kopi Rakyat',
+            'Kopi Halaman',
+            'Taman Kopi Resto',
+            'Kopi Sejuk Baturraden',
+            'Lentera Cafe',
+            'Coffee Corner',
+            'Brew & Bite',
+            'Kopi Kampus Unsoed',
+            'Kopi Pagi Purwokerto',
+            'Kopi Sepeda Purbalingga',
+            'Kedai Seduh Sore',
+            'Gula & Kopi',
+            'Kopi Tradisi Purwokerto',
+            'Gubuk Kopi',
+            'Kopi Puncak Purbalingga',
+            'Kopi & Cokelat',
+            'Coffee Lab Room',
+            'Kopi Kebun Purwokerto',
+            'Selasar Kopi',
+            'Kopi Kita',
+            'Kopi Rasa Purbalingga',
+            'Kopi Sahabat',
+            'Aroma Kopi Coffee',
+            'Dapur Kopi & Eatery',
+            'Kopi Damai Space',
+            'Kopi Rindu Purwokerto',
+            'Kopi Hangat Senja',
+            'Kopi Sore Hari',
+            'Kopi Malam Purbalingga',
+            'Kopi Subuh Purwokerto',
+            'Kopi Nusantara Purbalingga',
             'Kopi Oey Purwokerto'
         ];
 
-        $prices = ['$', '$$', '$$$', '$$$$'];
+        $priceRanges = ['<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000'];
         $vibesList = ['Work-friendly', 'Aesthetic', 'Cozy', 'Minimalist'];
 
         $descriptions = [
@@ -80,29 +120,29 @@ class DatabaseSeeder extends Seeder
             'Tempat asyik berkumpul keluarga dengan live music akustik hangat setiap akhir pekan.'
         ];
 
-        $unsplashIds = [
-            '1501339847302-ac426a4a7cbb',
-            '1493857671505-72967e2e2760',
-            '1554118811-1e0d58224f24',
-            '1511920170033-f8396924c348',
-            '1559925393-8be0ec4767c8',
-            '1461023058943-07fcbe16d735',
-            '1498804103079-a6351b050096',
-            '1544025162-d76694265947',
-            '1453614512568-c4024d13c247',
-            '1507133750040-4a8f57021571'
+        $googlePhotoUrls = [
+            'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb', // Society Coffee House
+            'https://images.unsplash.com/photo-1493857671505-72967e2e2760', // Orak Arik Cafe
+            'https://images.unsplash.com/photo-1554118811-1e0d58224f24', // Choco Klik
+            'https://images.unsplash.com/photo-1511920170033-f8396924c348', // Hangout Cafe
+            'https://images.unsplash.com/photo-1559925393-8be0ec4767c8', // Table Nine
+            'https://images.unsplash.com/photo-1461023058943-07fcbe16d735', // Loja Cafe
+            'https://images.unsplash.com/photo-1498804103079-a6351b050096', // Kopi Sadis
+            'https://images.unsplash.com/photo-1544025162-d76694265947', // Banyu Mili
+            'https://images.unsplash.com/photo-1453614512568-c4024d13c247', // Kopi Karang
+            'https://images.unsplash.com/photo-1507133750040-4a8f57021571'  // Piknik Kopi
         ];
 
         // Loop to generate 52 unique cafes
         for ($i = 0; $i < 52; $i++) {
             $city = ($i % 3 === 0) ? 'Purbalingga' : 'Purwokerto';
             $name = $cafeNames[$i] ?? ("Kafe " . ($i + 1));
-            
-            $price = $prices[array_rand($prices)];
-            
+
+            $price = $priceRanges[array_rand($priceRanges)];
+
             // Random vibes selection (1 or 2 vibes)
             $vibeCount = rand(1, 2);
-            $randVibesKeys = (array)array_rand($vibesList, $vibeCount);
+            $randVibesKeys = (array) array_rand($vibesList, $vibeCount);
             $selectedVibes = [];
             foreach ($randVibesKeys as $key) {
                 $selectedVibes[] = $vibesList[$key];
@@ -121,7 +161,7 @@ class DatabaseSeeder extends Seeder
             }
 
             $description = $descriptions[$i % count($descriptions)];
-            $unsplashId = $unsplashIds[$i % count($unsplashIds)];
+            $photoUrl = $googlePhotoUrls[$i % count($googlePhotoUrls)];
 
             $cafe = Cafe::create([
                 'name' => $name,
@@ -134,7 +174,7 @@ class DatabaseSeeder extends Seeder
                 'price_range' => $price,
                 'vibe' => $vibe,
                 'opening_hours' => sprintf('%02d:00 - %02d:00', rand(7, 12), rand(21, 24)),
-                'image' => 'https://images.unsplash.com/photo-' . $unsplashId . '?w=800',
+                'image' => $photoUrl . '?w=800',
                 'status' => 'active'
             ]);
 

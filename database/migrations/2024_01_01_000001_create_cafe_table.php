@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->decimal('average_rating', 3, 2)->default(0);
             $table->integer('review_count')->default(0);
-            $table->enum('price_range', ['$', '$$', '$$$', '$$$$'])->default('$$');
+            $table->enum('price_range', ['<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000'])->default('Rp25.000-Rp50.000');
             $table->string('vibe')->nullable();
             $table->string('opening_hours')->nullable();
             $table->string('image')->nullable();
