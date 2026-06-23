@@ -21,12 +21,6 @@
                     Jelajahi
                 </a>
 
-                <a href="{{ auth()->check() ? route('favorites.index') : route('login') }}"
-                    style="font-weight: 600; font-size: 0.9375rem; color: var(--coffee-dark); transition: all 0.2s;"
-                    onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
-                    Favorit
-                </a>
-
                 @auth
                     @if(auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}"

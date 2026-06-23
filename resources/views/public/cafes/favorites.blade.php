@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kafe Favorit Saya - CafeFinder')
+@section('title', 'Cafe Wishlist Saya - CafeFinder')
 
 @push('styles')
 <style>
@@ -174,6 +174,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     padding-top: 0.875rem;
     border-top: 1px solid var(--gray-100);
     margin-top: auto;
@@ -181,17 +183,19 @@
 
 .cafe-card-facilities {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.35rem;
+    flex-wrap: wrap;
 }
 
 .cafe-card-facility {
-    padding: 0.25rem 0.5rem;
-    background: var(--gray-50);
-    border-radius: 6px;
-    font-size: 0.6875rem;
-    color: var(--gray-600);
-    font-weight: 500;
-    border: 1px solid var(--gray-100);
+    padding: 0.35rem 0.65rem;
+    background: rgba(74, 52, 42, 0.04);
+    border-radius: 8px;
+    font-size: 0.7rem;
+    color: var(--coffee-dark);
+    font-weight: 700;
+    border: 1px solid rgba(74, 52, 42, 0.02);
+    white-space: nowrap;
 }
 
 .empty-state {
@@ -221,8 +225,8 @@
 @section('content')
 <div class="container fav-container">
     <div class="fav-header">
-        <h1 class="fav-title">Kafe Favorit Saya</h1>
-        <p class="fav-subtitle">Daftar kafe yang telah Anda tandai sebagai favorit.</p>
+        <h1 class="fav-title">Cafe Wishlist Saya</h1>
+        <p class="fav-subtitle">Daftar kafe yang telah Anda simpan ke wishlist Anda.</p>
     </div>
 
     @if($cafes->count() > 0)
@@ -236,7 +240,7 @@
                 <div class="cafe-card-badge">{{ $cafe->formatted_price_range }}</div>
                 
                 <button class="cafe-card-fav-btn active" onclick="toggleFavorite(this, {{ $cafe->id }})">
-                    <i class="fas fa-heart text-red-500"></i>
+                    <i class="fas fa-bookmark text-red-500"></i>
                 </button>
             </div>
             <div class="cafe-card-body">
@@ -258,7 +262,7 @@
                             <span class="cafe-card-facility" title="{{ $fac->name }}">{{ $fac->name }}</span>
                         @endforeach
                     </div>
-                    <div style="font-size: 0.65rem; font-weight:700; color:var(--primary); background:rgba(74, 52, 42, 0.05); padding:0.25rem 0.5rem; border-radius:4px;">
+                    <div style="font-size: 0.7rem; font-weight: 700; color: var(--primary); background: rgba(74, 52, 42, 0.08); padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid rgba(74, 52, 42, 0.05); white-space: nowrap;">
                         {{ $cafe->vibe_array[0] ?? 'Cafe' }}
                     </div>
                 </div>
@@ -273,10 +277,10 @@
     @else
     <div class="empty-state">
         <div class="empty-icon">
-            <i class="far fa-heart" style="font-size: 2.5rem;"></i>
+            <i class="far fa-bookmark" style="font-size: 2.5rem;"></i>
         </div>
-        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--gray-800); margin-bottom: 0.75rem;">Daftar Favorit Kosong</h2>
-        <p class="text-muted" style="margin-bottom: 2rem; line-height: 1.6;">Anda belum menandai kafe mana pun sebagai favorit. Mulai jelajahi kafe terbaik untuk menemukan tempat impian Anda!</p>
+        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--gray-800); margin-bottom: 0.75rem;">Wishlist Anda Kosong</h2>
+        <p class="text-muted" style="margin-bottom: 2rem; line-height: 1.6;">Anda belum menandai kafe mana pun sebagai wishlist. Mulai jelajahi kafe terbaik untuk menemukan tempat impian Anda!</p>
         <a href="{{ route('cafes.index') }}" class="btn btn-primary">
             Jelajahi Kafe Sekarang
         </a>

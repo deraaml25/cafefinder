@@ -973,7 +973,7 @@ body {
     }
 
     function promptLogin() {
-        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
+        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe ke wishlist. Ingin login sekarang?')) {
             window.location.href = "{{ route('login') }}";
         }
     }

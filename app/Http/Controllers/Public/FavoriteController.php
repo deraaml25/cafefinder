@@ -32,11 +32,11 @@ class FavoriteController extends Controller
         if ($user->favoriteCafes()->where('cafe_id', $cafe->id)->exists()) {
             $user->favoriteCafes()->detach($cafe->id);
             $status = 'removed';
-            $message = 'Kafe dihapus dari favorit Anda.';
+            $message = 'Kafe dihapus dari wishlist Anda.';
         } else {
             $user->favoriteCafes()->attach($cafe->id);
             $status = 'added';
-            $message = 'Kafe ditambahkan ke favorit Anda.';
+            $message = 'Kafe ditambahkan ke wishlist Anda.';
         }
 
         return response()->json([

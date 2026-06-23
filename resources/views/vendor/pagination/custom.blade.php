@@ -1,36 +1,33 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="{{ __('Pagination Navigation') }}" class="pagination-container">
-        {{-- Info showing results --}}
-        <div class="pagination-info">
+    <div class="d-flex align-center justify-between" style="flex-wrap: wrap; gap: 1rem; width: 100%; margin-top: 1.5rem;">
+        <!-- Pagination Info -->
+        <div style="font-size: 0.875rem; color: var(--gray-500); font-weight: 500;">
             Showing {{ $paginator->firstItem() }} to {{ $paginator->lastItem() }} of {{ $paginator->total() }} results
         </div>
 
-        <ul class="pagination">
+        <!-- Pagination Links -->
+        <div class="pagination" style="margin-top: 0;">
             {{-- Previous Page Link --}}
             @if ($paginator->onFirstPage())
-                <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                    <span class="page-link" aria-hidden="true">&lsaquo;</span>
-                </li>
+                <span class="disabled" style="cursor: not-allowed;"><i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i></span>
             @else
-                <li class="page-item">
-                    <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
-                </li>
+                <a href="{{ $paginator->previousPageUrl() }}" rel="prev"><i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i></a>
             @endif
 
             {{-- Pagination Elements --}}
             @foreach ($elements as $element)
                 {{-- "Three Dots" Separator --}}
                 @if (is_string($element))
-                    <li class="page-item disabled" aria-disabled="true"><span class="page-link">{{ $element }}</span></li>
+                    <span class="disabled">{{ $element }}</span>
                 @endif
 
                 {{-- Array Of Links --}}
                 @if (is_array($element))
                     @foreach ($element as $page => $url)
                         @if ($page == $paginator->currentPage())
-                            <li class="page-item active" aria-current="page"><span class="page-link">{{ $page }}</span></li>
+                            <span class="active">{{ $page }}</span>
                         @else
-                            <li class="page-item"><a class="page-link" href="{{ $url }}">{{ $page }}</a></li>
+                            <a href="{{ $url }}">{{ $page }}</a>
                         @endif
                     @endforeach
                 @endif
@@ -38,14 +35,10 @@
 
             {{-- Next Page Link --}}
             @if ($paginator->hasMorePages())
-                <li class="page-item">
-                    <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
-                </li>
+                <a href="{{ $paginator->nextPageUrl() }}" rel="next"><i class="fas fa-chevron-right" style="font-size: 0.75rem;"></i></a>
             @else
-                <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                    <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                </li>
+                <span class="disabled" style="cursor: not-allowed;"><i class="fas fa-chevron-right" style="font-size: 0.75rem;"></i></span>
             @endif
-        </ul>
-    </nav>
+        </div>
+    </div>
 @endif

@@ -21,12 +21,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Gunakan Bootstrap untuk pagination agar ukurannya tidak raksasa
-        Paginator::useBootstrapFive();
-
-        // NFR-S07: Force HTTPS pada production
-        if ($this->app->environment('production')) {
-            URL::forceScheme('https');
-        }
+        Paginator::defaultView('vendor.pagination.custom');
     }
 }

@@ -1301,6 +1301,166 @@
             </div>
         @endif
 
+<<<<<<< HEAD
+    {{-- Trending Section --}}
+    @php
+        $trendingCafes = collect();
+        if ($featuredCafes && $featuredCafes->count() > 0) {
+            $trendingCafes = $featuredCafes->slice(3, 3);
+            if ($trendingCafes->count() < 3) {
+                $trendingCafes = $featuredCafes->slice(0, min(3, $featuredCafes->count()));
+            }
+        }
+    @endphp
+
+    @if($trendingCafes->count() > 0)
+        <div class="trending-banner">
+            <div class="trending-left">
+                <span class="badge badge-pill badge-trending">Lagi Rame!</span>
+                <h2 class="trending-title">Trending Minggu Ini di Purwokerto</h2>
+                <div class="trending-list">
+                    @foreach($trendingCafes as $cafe)
+                    <a href="{{ route('cafes.show', $cafe) }}" class="trending-item">
+                        <div class="trending-number">{{ $loop->iteration }}</div>
+                        <div class="trending-details">
+                            <span class="trending-name">{{ $cafe->name }}</span>
+                            <span class="trending-desc">{{ Str::limit($cafe->description, 90) }}</span>
+                        </div>
+                    </a>
+                    @endforeach
+                </div>
+            </div>
+            <div class="trending-right">
+                <a href="{{ route('cafes.show', $trendingCafes->first()) }}" class="slanted-card">
+                    <img src="{{ $trendingCafes->first()->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $trendingCafes->first()->name }}">
+                </a>
+            </div>
+        </div>
+    @endif
+
+    {{-- CTA Section Redesign --}}
+    <section style="margin-bottom: 2rem;">
+        <div class="cta-section-modern">
+            <h2 class="cta-title-redesign">Siap Menemukan Tempat Nongkrong Baru?</h2>
+            <p class="cta-subtitle-redesign">Daftarkan akun gratis untuk membookmark kafe ke wishlist Anda dan menulis review.</p>
+            @guest
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ route('register') }}" class="btn btn-lg" style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
+                    <i class="fas fa-user-plus"></i>
+                    Daftar Gratis
+                </a>
+                <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.35); font-weight: 700; border-radius: 50px;">
+                    Jelajahi Dulu
+                </a>
+            </div>
+            @else
+            <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
+                Jelajahi Kafe Sekarang
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            @endguest
+        </div>
+    </section>
+</div>
+
+{{-- Recommendation Wizard Modal --}}
+<div class="recommend-modal" id="recommendWizard">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">
+                <i class="fas fa-magic"></i>
+                Rekomendasi Kafe Otomatis
+            </h3>
+            <button class="modal-close" onclick="closeWizard()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <!-- STEP 1: City Selection -->
+            <div class="wizard-step active" id="step-1">
+                <h4 class="step-title">1. Pilih Lokasi Kafe yang Diinginkan</h4>
+                <div class="options-list">
+                    <button class="option-btn" onclick="selectWizardValue('city', 'Purwokerto', 1)">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Purwokerto
+                    </button>
+                    <button class="option-btn" onclick="selectWizardValue('city', 'Purbalingga', 1)">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Purbalingga
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Budget Selection -->
+            <div class="wizard-step" id="step-2">
+                <h4 class="step-title">2. Pilih Estimasi Anggaran (Price Range)</h4>
+                <div class="options-list">
+                    <button class="option-btn" onclick="selectWizardValue('budget', '$', 2)">
+                        <i class="fas fa-wallet"></i>
+                        &lt; Rp 25rb
+                    </button>
+                    <button class="option-btn" onclick="selectWizardValue('budget', '$$', 2)">
+                        <i class="fas fa-wallet"></i>
+                        Rp 25rb - 50rb
+                    </button>
+                    <button class="option-btn" onclick="selectWizardValue('budget', '$$$', 2)">
+                        <i class="fas fa-wallet"></i>
+                        Rp 50rb - 100rb
+                    </button>
+                    <button class="option-btn" onclick="selectWizardValue('budget', '$$$$', 2)">
+                        <i class="fas fa-wallet"></i>
+                        &gt; Rp 100rb
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Vibe Selection -->
+            <div class="wizard-step" id="step-3">
+                <h4 class="step-title">3. Vibes / Suasana Kafe yang Dicari</h4>
+                <div class="options-list">
+                    <button class="option-btn" onclick="selectWizardValue('suasana', 'Work-friendly', 3)">
+                        <i class="fas fa-laptop-code"></i>
+                        Work-friendly (Nugas)
+                    </button>
+                    <button class="option-btn" onclick="selectWizardValue('suasana', 'Aesthetic', 3)">
+                        <i class="fas fa-camera"></i>
+                        Aesthetic (Foto-foto)
+                    </button>
+                    <button class="option-btn" onclick="selectWizardValue('suasana', 'Cozy', 3)">
+                        <i class="fas fa-couch"></i>
+                        Cozy (Santai)
+                    </button>
+                    <button class="option-btn" onclick="selectWizardValue('suasana', 'Minimalist', 3)">
+                        <i class="fas fa-border-none"></i>
+                        Minimalist (Tenang)
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Facilities Selection (Multi-select) -->
+            <div class="wizard-step" id="step-4">
+                <h4 class="step-title">4. Fasilitas Wajib (Pilih beberapa jika perlu)</h4>
+                <div class="options-list" style="margin-bottom: 1rem;">
+                    <button class="option-btn fac-option" data-id="WiFi Cepat" onclick="toggleWizardFacility('WiFi Cepat')">
+                        <i class="fas fa-wifi"></i>
+                        WiFi Cepat
+                    </button>
+                    <button class="option-btn fac-option" data-id="Power Outlet" onclick="toggleWizardFacility('Power Outlet')">
+                        <i class="fas fa-plug"></i>
+                        Colokan Listrik
+                    </button>
+                    <button class="option-btn fac-option" data-id="Outdoor Seating" onclick="toggleWizardFacility('Outdoor Seating')">
+                        <i class="fas fa-sun"></i>
+                        Area Outdoor
+                    </button>
+                    <button class="option-btn fac-option" data-id="Smoking Area" onclick="toggleWizardFacility('Smoking Area')">
+                        <i class="fas fa-smoking"></i>
+                        Area Merokok
+                    </button>
+                </div>
+                
+                <div style="text-align: right; margin-top: 1.5rem;">
+                    <button class="btn btn-primary" onclick="submitWizard()" style="background: var(--coffee-dark); border-radius: 50px; padding: 0.75rem 1.75rem; font-weight: 700;">
+                        Cari Rekomendasi
+=======
         {{-- CTA Section Redesign --}}
         <section style="margin-bottom: 2rem;">
             <div class="cta-section-modern">
@@ -1323,6 +1483,7 @@
                     <a href="{{ route('cafes.index') }}" class="btn btn-lg"
                         style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
                         Jelajahi Kafe Sekarang
+>>>>>>> 7fd2997f90896e75346791e39b0ba530ffcf7758
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 @endguest
@@ -1526,6 +1687,32 @@
             if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
                 window.location.href = "{{ route('login') }}";
             }
+<<<<<<< HEAD
+            return response.json();
+        })
+        .then(data => {
+            if (data) {
+                const icon = button.querySelector('i');
+                if (data.active) {
+                    button.classList.add('active');
+                    icon.className = 'fas fa-heart text-red-500';
+                } else {
+                    button.classList.remove('active');
+                    icon.className = 'far fa-heart';
+                }
+            }
+        })
+        .catch(err => console.error(err))
+        .finally(() => {
+            button.disabled = false;
+        });
+    }
+
+    function promptLogin() {
+        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe ke wishlist. Ingin login sekarang?')) {
+            window.location.href = "{{ route('login') }}";
+=======
+>>>>>>> 7fd2997f90896e75346791e39b0ba530ffcf7758
         }
 
         // Recommendation Wizard Logic
