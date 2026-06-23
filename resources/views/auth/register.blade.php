@@ -82,6 +82,54 @@
     color: var(--gray-400);
     margin-top: 0.5rem;
 }
+
+.password-strength {
+    margin-top: 0.65rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 0.85rem;
+}
+
+.password-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    transition: color 0.2s;
+}
+
+.password-rule .rule-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+    color: var(--gray-400);
+    font-size: 0.7rem;
+    transition: all 0.2s;
+}
+
+.password-rule.is-valid {
+    color: #059669;
+}
+
+.password-rule.is-valid .rule-icon {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.password-rule.is-invalid {
+    color: #b91c1c;
+}
+
+.password-rule.is-invalid .rule-icon {
+    background: #fee2e2;
+    color: #b91c1c;
+}
 </style>
 @endpush
 
@@ -108,7 +156,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('register') }}" method="POST">
+            <form action="{{ route('register') }}" method="POST" id="registerForm">
                 @csrf
                 <div class="form-group">
                     <label class="form-label">Nama Lengkap</label>
@@ -122,16 +170,39 @@
 
                 <div class="form-group">
                     <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Min 8 karakter, huruf besar, kecil, angka, simbol" required minlength="8">
-                    <p class="form-hint">Min. 8 karakter, harus ada huruf kapital, huruf kecil, angka, dan simbol (@$!%*#?&^)</p>
+                    <input type="password" name="password" id="passwordInput" class="form-control" placeholder="Min 8 karakter, huruf besar, kecil, angka, simbol" required minlength="8" autocomplete="new-password">
+                    <p class="form-hint">Password harus memenuhi semua syarat berikut:</p>
+                    <div class="password-strength" id="passwordRules">
+                        <div class="password-rule" data-rule="length">
+                            <span class="rule-icon"><i class="fas fa-check"></i></span>
+                            <span>Minimal 8 karakter</span>
+                        </div>
+                        <div class="password-rule" data-rule="uppercase">
+                            <span class="rule-icon"><i class="fas fa-check"></i></span>
+                            <span>Huruf kapital (A-Z)</span>
+                        </div>
+                        <div class="password-rule" data-rule="lowercase">
+                            <span class="rule-icon"><i class="fas fa-check"></i></span>
+                            <span>Huruf kecil (a-z)</span>
+                        </div>
+                        <div class="password-rule" data-rule="number">
+                            <span class="rule-icon"><i class="fas fa-check"></i></span>
+                            <span>Angka (0-9)</span>
+                        </div>
+                        <div class="password-rule" data-rule="symbol" style="grid-column: 1 / -1;">
+                            <span class="rule-icon"><i class="fas fa-check"></i></span>
+                            <span>Simbol (@$!%*#?&^)</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Konfirmasi Password</label>
-                    <input type="password" name="password_confirmation" class="form-control" placeholder="Masukkan ulang password" required>
+                    <input type="password" name="password_confirmation" id="passwordConfirmInput" class="form-control" placeholder="Masukkan ulang password" required autocomplete="new-password">
+                    <p class="form-hint" id="confirmHint" style="display: none;"></p>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; padding: 1rem;">
                     <i class="fas fa-user-plus"></i>
                     Daftar
                 </button>
@@ -147,3 +218,80 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+    const passwordInput = document.getElementById('passwordInput');
+    const passwordConfirmInput = document.getElementById('passwordConfirmInput');
+    const rulesContainer = document.getElementById('passwordRules');
+    const confirmHint = document.getElementById('confirmHint');
+    const submitBtn = document.getElementById('submitBtn');
+    const form = document.getElementById('registerForm');
+
+    const rules = {
+        length:    (v) => v.length >= 8,
+        uppercase: (v) => /[A-Z]/.test(v),
+        lowercase: (v) => /[a-z]/.test(v),
+        number:    (v) => /[0-9]/.test(v),
+        symbol:    (v) => /[@$!%*#?&^]/.test(v),
+    };
+
+    function updateRule(el, valid) {
+        el.classList.remove('is-valid', 'is-invalid');
+        if (valid) {
+            el.classList.add('is-valid');
+        } else {
+            el.classList.add('is-invalid');
+        }
+    }
+
+    function validatePassword() {
+        const value = passwordInput.value;
+        let allValid = true;
+
+        rulesContainer.querySelectorAll('.password-rule').forEach((el) => {
+            const rule = el.dataset.rule;
+            const value2 = value.length === 0 ? '' : value;
+            const isValid = rules[rule](value2);
+            updateRule(el, isValid);
+            if (!isValid) allValid = false;
+        });
+
+        // Konfirmasi password cocok?
+        if (passwordConfirmInput.value.length > 0) {
+            checkConfirm();
+        }
+
+        return allValid && value.length > 0;
+    }
+
+    function checkConfirm() {
+        const match = passwordInput.value === passwordConfirmInput.value && passwordInput.value.length > 0;
+        confirmHint.style.display = match ? 'none' : 'block';
+        if (!match) {
+            confirmHint.style.color = '#b91c1c';
+            confirmHint.innerHTML = '<i class="fas fa-exclamation-circle"></i> Konfirmasi password tidak cocok.';
+        }
+        return match;
+    }
+
+    passwordInput.addEventListener('input', validatePassword);
+    passwordConfirmInput.addEventListener('input', checkConfirm);
+
+    form.addEventListener('submit', function (e) {
+        const passwordOk = validatePassword();
+        const confirmOk = checkConfirm();
+        if (!passwordOk || !confirmOk) {
+            e.preventDefault();
+            // Focus ke field yang pertama kali gagal
+            if (!passwordOk) {
+                passwordInput.focus();
+            } else {
+                passwordConfirmInput.focus();
+            }
+        }
+    });
+})();
+</script>
+@endpush
