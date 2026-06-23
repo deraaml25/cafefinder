@@ -12,27 +12,25 @@ class ReviewController extends Controller
     public function store(Request $request, $cafeId)
     {
         $request->validate([
-            'rating' => 'required|integer|min:1|max:5',
+            'rating'  => 'required|integer|min:1|max:5',
             'comment' => 'nullable|string|max:1000',
+            'image'   => 'nullable|image|mimes:jpeg,png,jpg|max:10240',
         ]);
 
         $cafe = Cafe::findOrFail($cafeId);
 
-        // Check if user already reviewed
-        $existingReview = Review::where('cafe_id', $cafeId)
-            ->where('user_id', auth()->id())
-            ->first();
-
-        if ($existingReview) {
-            return back()->withErrors(['error' => 'Anda sudah memberikan review untuk kafe ini.']);
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('reviews', 'public');
         }
 
         Review::create([
             'cafe_id' => $cafeId,
             'user_id' => auth()->id(),
-            'rating' => $request->rating,
+            'rating'  => $request->rating,
             'comment' => $request->comment,
-            'status' => 'approved',
+            'image'   => $imagePath,
+            'status'  => 'approved',
         ]);
 
         $cafe->calculateRating();

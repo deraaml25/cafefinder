@@ -193,7 +193,7 @@ class CafeController extends Controller
 
     public function show($id)
     {
-        $cafe = Cafe::with(['facilities', 'reviews.user'])->findOrFail($id);
+        $cafe = Cafe::with(['facilities', 'reviews.user', 'menuItems'])->findOrFail($id);
 
         if ($cafe->status !== 'active' && !auth()->check()) {
             abort(404);
