@@ -124,7 +124,14 @@ class CafeController extends Controller
 
         // Filter by price range (budget)
         if ($request->has('price_range') && $request->price_range) {
-            $query->where('price_range', $request->price_range);
+            $budgetMap = [
+                '$' => '<Rp25.000',
+                '$$' => 'Rp25.000-Rp50.000',
+                '$$$' => 'Rp50.000-Rp100.000',
+                '$$$$' => '>Rp100.000',
+            ];
+            $dbBudget = $budgetMap[$request->price_range] ?? $request->price_range;
+            $query->where('price_range', $dbBudget);
         }
 
         // Filter by vibe

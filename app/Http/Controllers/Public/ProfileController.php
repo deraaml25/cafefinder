@@ -18,14 +18,14 @@ class ProfileController extends Controller
     public function index()
     {
         $user = Auth::user();
-        
+
         // Mengambil riwayat review milik user saat ini beserta data cafenya
         $reviews = $user->reviews()->with('cafe')->latest()->get();
-        
+
         // Menghitung statistik ulasan user
         $totalReviews = $reviews->count();
         $averageRating = $totalReviews > 0 ? round($reviews->avg('rating'), 1) : 0;
-        
+
         return view('public.profile.index', compact('user', 'reviews', 'totalReviews', 'averageRating'));
     }
 
@@ -37,11 +37,26 @@ class ProfileController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
+        // Debug logging for profile updates
+        \Log::info('Profile Update Attempt:', [
+            'user_id' => $user->id,
+            'request_data' => $request->except(['avatar']),
+            'has_avatar' => $request->hasFile('avatar'),
+            'avatar_error' => $request->hasFile('avatar') ? $request->file('avatar')->getError() : null,
+            'avatar_size' => $request->hasFile('avatar') ? $request->file('avatar')->getSize() : null,
+            'raw_files' => $_FILES,
+        ]);
+
+        // Force the email parameter to be the user's current email since the input is disabled
+        $request->merge(['email' => $user->email]);
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $user->id],
+            'phone' => ['nullable', 'string', 'max:20'],
             'bio' => ['nullable', 'string', 'max:1000'],
-            'avatar' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'], // max 2MB
+            'preferences' => ['nullable', 'string', 'max:255'],
+            'avatar' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,webp', 'max:10240'], // max 10MB
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Email wajib diisi.',
@@ -49,12 +64,14 @@ class ProfileController extends Controller
             'email.unique' => 'Email sudah digunakan oleh akun lain.',
             'bio.max' => 'Bio tidak boleh lebih dari 1000 karakter.',
             'avatar.mimes' => 'Format gambar harus jpeg, png, jpg, gif, atau webp.',
-            'avatar.max' => 'Ukuran gambar tidak boleh lebih dari 2MB.',
+            'avatar.max' => 'Ukuran gambar tidak boleh lebih dari 10MB.',
         ]);
 
         $user->name = $request->name;
         $user->email = $request->email;
+        $user->phone = $request->phone;
         $user->bio = $request->bio;
+        $user->preferences = $request->preferences;
 
         // Proses unggah foto profil (avatar)
         if ($request->hasFile('avatar')) {
@@ -82,7 +99,7 @@ class ProfileController extends Controller
 
             // Pindahkan file ke folder tujuan
             $file->move($destinationPath, $filename);
-            
+
             // Simpan path relatif ke database
             $user->avatar = 'uploads/avatars/' . $filename;
         }
@@ -149,6 +166,11 @@ class ProfileController extends Controller
             $user->id
         );
 
-        return back()->with('success', 'Password Anda berhasil diperbarui!');
+        // Logout pengguna dan hancurkan session agar diarahkan login ulang (sesuai TC-050)
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->with('success', 'Password Anda berhasil diperbarui! Silakan masuk kembali dengan password baru Anda.');
     }
 }

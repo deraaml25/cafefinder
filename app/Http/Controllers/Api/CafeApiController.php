@@ -125,7 +125,14 @@ class CafeApiController extends Controller
                 }
 
                 // Match budget
-                if ($budget && $cafe->price_range === $budget) {
+                $budgetMap = [
+                    '$' => '<Rp25.000',
+                    '$$' => 'Rp25.000-Rp50.000',
+                    '$$$' => 'Rp50.000-Rp100.000',
+                    '$$$$' => '>Rp100.000',
+                ];
+                $mappedBudget = $budgetMap[$budget] ?? $budget;
+                if ($budget && $cafe->price_range === $mappedBudget) {
                     $score += 20.0;
                 }
 
@@ -236,7 +243,15 @@ class CafeApiController extends Controller
 
         // 2. Budget Filter
         if ($request->has('budget') && $request->get('budget')) {
-            $query->where('price_range', $request->get('budget'));
+            $budgetVal = $request->get('budget');
+            $budgetMap = [
+                '$' => '<Rp25.000',
+                '$$' => 'Rp25.000-Rp50.000',
+                '$$$' => 'Rp50.000-Rp100.000',
+                '$$$$' => '>Rp100.000',
+            ];
+            $dbBudget = $budgetMap[$budgetVal] ?? $budgetVal;
+            $query->where('price_range', $dbBudget);
         }
 
         // 3. Vibe (suasana) Filter
