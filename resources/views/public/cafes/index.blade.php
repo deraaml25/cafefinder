@@ -691,6 +691,37 @@
                     </div>
                 </div>
 
+                {{-- JAM OPERASIONAL --}}
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Jam Operasional</h4>
+                    <div class="facility-checkbox-list">
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="operational_hours[]" value="open_now" 
+                                   {{ is_array(request('operational_hours')) && in_array('open_now', request('operational_hours')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Buka Sekarang
+                        </label>
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="operational_hours[]" value="open_24" 
+                                   {{ is_array(request('operational_hours')) && in_array('open_24', request('operational_hours')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Buka 24 Jam
+                        </label>
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="operational_hours[]" value="open_early" 
+                                   {{ is_array(request('operational_hours')) && in_array('open_early', request('operational_hours')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Buka Pagi (s/d 09:00)
+                        </label>
+                        <label class="facility-checkbox">
+                            <input type="checkbox" name="operational_hours[]" value="close_late" 
+                                   {{ is_array(request('operational_hours')) && in_array('close_late', request('operational_hours')) ? 'checked' : '' }}
+                                   onchange="submitFilterForm()">
+                            Tutup Malam (di atas 22:00)
+                        </label>
+                    </div>
+                </div>
+
                 {{-- FASILITAS --}}
                 <div class="filter-section">
                     <h4 class="filter-section-title">Fasilitas</h4>
@@ -767,8 +798,8 @@
                         <div class="cafe-card-badge">{{ $cafe->formatted_price_range }}</div>
                         
                         @auth
-                        <button class="cafe-card-fav-btn {{ Auth::user()->favorites->contains($cafe->id) ? 'active' : '' }}" onclick="event.stopPropagation(); toggleFavorite(this, {{ $cafe->id }})">
-                            <i class="{{ Auth::user()->favorites->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark"></i>
+                        <button class="cafe-card-fav-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" onclick="event.stopPropagation(); toggleFavorite(this, {{ $cafe->id }})">
+                            <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark"></i>
                         </button>
                         @else
                         <button class="cafe-card-fav-btn" onclick="event.stopPropagation(); promptLogin()">

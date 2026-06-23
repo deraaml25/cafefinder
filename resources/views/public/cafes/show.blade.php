@@ -592,6 +592,168 @@ body {
     color: var(--warning);
     transform: scale(1.1);
 }
+
+/* Elegant Menu Modal Styles */
+.menu-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(37, 23, 16, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu-modal-content {
+    background: var(--white);
+    width: 90%;
+    max-width: 650px;
+    max-height: 85vh;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.menu-modal-overlay.active .menu-modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.menu-modal-header {
+    padding: 1.75rem 2rem 1.25rem;
+    border-bottom: 1px solid rgba(74, 52, 42, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.menu-modal-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--coffee-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.menu-modal-close {
+    background: rgba(74, 52, 42, 0.05);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.menu-modal-close:hover {
+    background: rgba(74, 52, 42, 0.1);
+    color: var(--danger);
+    transform: rotate(90deg);
+}
+
+.menu-modal-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(74, 52, 42, 0.05);
+    scrollbar-width: none;
+    flex-shrink: 0;
+}
+.menu-modal-tabs::-webkit-scrollbar { display: none; }
+
+.menu-tab-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(74, 52, 42, 0.1);
+    background: transparent;
+    color: var(--gray-600);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.menu-tab-btn.active {
+    background: var(--coffee-dark);
+    color: var(--white);
+    border-color: var(--coffee-dark);
+}
+
+.menu-modal-body {
+    padding: 1.5rem 2rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.menu-item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.25rem;
+    border: 1px solid rgba(74, 52, 42, 0.08);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+}
+
+.menu-item-card:hover {
+    border-color: rgba(74, 52, 42, 0.2);
+    box-shadow: 0 4px 12px rgba(74, 52, 42, 0.03);
+}
+
+.menu-item-info {
+    flex: 1;
+    padding-right: 1.5rem;
+}
+
+.menu-item-name {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--gray-800);
+    margin: 0 0 0.35rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.menu-item-desc {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin: 0 0 0.75rem 0;
+    line-height: 1.5;
+}
+
+.menu-item-price {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+}
+
+.menu-item-unavailable {
+    opacity: 0.5;
+}
 </style>
 {{-- Leaflet JS CSS --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -612,9 +774,9 @@ body {
                 <i class="fas fa-share-alt"></i> Bagikan
             </button>
             @auth
-            <button class="action-btn {{ Auth::user()->favorites->contains($cafe->id) ? 'active' : '' }}" id="detailFavBtn" onclick="toggleDetailFavorite({{ $cafe->id }})">
-                <i class="{{ Auth::user()->favorites->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark" id="detailFavIcon"></i> 
-                <span id="detailFavText">{{ Auth::user()->favorites->contains($cafe->id) ? 'Tersimpan' : 'Simpan' }}</span>
+            <button class="action-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" id="detailFavBtn" onclick="toggleDetailFavorite({{ $cafe->id }})">
+                <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark" id="detailFavIcon"></i>
+                <span id="detailFavText">{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'Tersimpan' : 'Simpan' }}</span>
             </button>
             @else
             <button class="action-btn" onclick="promptLogin()">
@@ -730,7 +892,7 @@ body {
                 <div class="card" id="addReviewForm" style="margin-bottom: 2.5rem; border-radius: 24px; border: 1px solid rgba(74, 52, 42, 0.08); box-shadow: 0 8px 24px rgba(74, 52, 42, 0.01);">
                     <div class="card-body" style="padding: 2rem;">
                         <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--coffee-dark);">Bagikan Pengalamanmu</h3>
-                        <form action="{{ route('reviews.store', $cafe) }}" method="POST">
+                        <form action="{{ route('reviews.store', $cafe) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div style="margin-bottom: 1.5rem;">
                                 <label style="display: block; margin-bottom: 0.65rem; font-weight: 700; color: var(--coffee-dark); font-size: 0.9rem;">Rating</label>
@@ -739,7 +901,7 @@ body {
                                         <i class="fas fa-star" data-value="{{ $i }}" onclick="setRating({{ $i }})" onmouseover="hoverStar({{ $i }})" onmouseout="resetStars()"></i>
                                     @endfor
                                 </div>
-                                <input type="hidden" name="rating" id="ratingInput" value="0">
+                                <input type="hidden" name="rating" id="ratingInput" value="{{ old('rating', 0) }}">
                                 @error('rating')
                                     <span style="color: var(--danger); font-size: 0.875rem; display: block; margin-top: 0.5rem;">{{ $message }}</span>
                                 @enderror
@@ -748,7 +910,31 @@ body {
                                 <label class="form-label" style="font-weight: 700; color: var(--coffee-dark); font-size: 0.9rem;">Komentar</label>
                                 <textarea name="comment" class="form-control" rows="4" placeholder="Ceritakan pengalamanmu di kafe ini..." style="border-radius: 14px; border: 1.5px solid rgba(74, 52, 42, 0.1);">{{ old('comment') }}</textarea>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="background: var(--coffee-dark); border-radius: 50px; font-weight:700; padding: 0.75rem 2rem; border: none; margin-top: 0.5rem; box-shadow: 0 4px 12px rgba(37,23,16,0.18);">
+                            
+                            {{-- Foto Upload Opsional --}}
+                            <div class="form-group" style="margin-bottom: 1.5rem;">
+                                <label class="form-label" style="font-weight: 700; color: var(--coffee-dark); font-size: 0.9rem;">Unggah Foto <span style="font-weight: 400; color: var(--gray-400);">(opsional)</span></label>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <label for="reviewImage" style="cursor: pointer; background: var(--gray-50); border: 1.5px dashed rgba(74, 52, 42, 0.2); border-radius: 12px; padding: 0.75rem 1.25rem; font-size: 0.85rem; color: var(--gray-600); transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='rgba(74, 52, 42, 0.2)'">
+                                        <i class="fas fa-camera"></i> Pilih Foto
+                                    </label>
+                                    <input type="file" id="reviewImage" name="image" accept="image/*" style="display: none;" onchange="
+                                        if(this.files[0] && this.files[0].size > 10 * 1024 * 1024) { 
+                                            alert('Ukuran foto terlalu besar! Maksimal 10MB.'); 
+                                            this.value = ''; 
+                                            document.getElementById('fileName').textContent = ''; 
+                                        } else { 
+                                            document.getElementById('fileName').textContent = this.files[0] ? this.files[0].name : ''; 
+                                        }
+                                    ">
+                                    <span id="fileName" style="font-size: 0.8rem; color: var(--gray-500); max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
+                                </div>
+                                @error('image')
+                                    <span style="color: var(--danger); font-size: 0.875rem; display: block; margin-top: 0.5rem;">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="background: var(--coffee-dark); border-radius: 50px; font-weight:700; padding: 0.75rem 2rem; border: none; box-shadow: 0 4px 12px rgba(37,23,16,0.18);">
                                 <i class="fas fa-paper-plane" style="font-size: 0.85rem; margin-right: 0.25rem;"></i> Kirim Review
                             </button>
                         </form>
@@ -770,7 +956,7 @@ body {
                 {{-- Review cards list --}}
                 <div>
                     @forelse($cafe->reviews->where('status', 'approved') as $review)
-                    <div class="review-card">
+                    <div class="review-card review-item" {!! $loop->index > 2 ? 'style="display: none;"' : '' !!}>
                         <div class="review-card-header">
                             <div class="review-card-user">
                                 <div class="review-card-avatar">{{ substr($review->user->name, 0, 1) }}</div>
@@ -789,15 +975,13 @@ body {
                         <p class="review-card-comment">{{ $review->comment }}</p>
                         @endif
 
-                        {{-- Attachments mockup matching the reference --}}
-                        <div class="review-attachments">
-                            <div class="review-attachment-img">
-                                <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=120" alt="coffee attachment">
-                            </div>
-                            <div class="review-attachment-img">
-                                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=120" alt="latte attachment">
+                        @if($review->image)
+                        <div class="review-attachments" style="margin-top: 1rem;">
+                            <div class="review-attachment-img" style="width: 100%; max-width: 250px; height: auto; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; border: 1px solid rgba(74, 52, 42, 0.08);">
+                                <img src="{{ Storage::url($review->image) }}" alt="Review attachment" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                         </div>
+                        @endif
                     </div>
                     @empty
                     <div style="text-align: center; padding: 4rem; color: var(--gray-400);">
@@ -808,8 +992,8 @@ body {
                     @endforelse
                 </div>
 
-                @if($cafe->reviews->where('status', 'approved')->count() > 0)
-                <button class="btn btn-secondary" style="width: 100%; border-radius: 50px; font-weight:700; padding: 0.85rem; border: 1.5px solid rgba(74, 52, 42, 0.1); color: var(--coffee-dark); margin-top: 1rem; background: var(--white);">
+                @if($cafe->reviews->where('status', 'approved')->count() > 3)
+                <button id="showAllReviewsBtn" onclick="showAllReviews()" class="btn btn-secondary" style="width: 100%; border-radius: 50px; font-weight:700; padding: 0.85rem; border: 1.5px solid rgba(74, 52, 42, 0.1); color: var(--coffee-dark); margin-top: 1rem; background: var(--white);">
                     Tampilkan Semua Review
                 </button>
                 @endif
@@ -829,7 +1013,7 @@ body {
                     <span class="rec-price-value">Rp 35.000</span>
                 </div>
 
-                <button class="rec-menu-btn" onclick="alert('Menu kami sedang disiapkan!')">Cek Menu</button>
+                <button class="rec-menu-btn" onclick="openMenuModal()">Cek Menu</button>
 
                 <div class="rec-info-item">
                     <i class="fas fa-clock"></i>
@@ -860,7 +1044,59 @@ body {
         </aside>
     </div>
 </div>
+
+{{-- Elegant Menu Modal --}}
+<div class="menu-modal-overlay" id="menuModal" onclick="if(event.target === this) closeMenuModal()">
+    <div class="menu-modal-content">
+        <div class="menu-modal-header">
+            <h3 class="menu-modal-title">
+                <i class="fas fa-utensils" style="color: var(--primary);"></i> Menu {{ explode(' ', $cafe->name)[0] }}
+            </h3>
+            <button class="menu-modal-close" onclick="closeMenuModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="menu-modal-tabs">
+            <button class="menu-tab-btn active" onclick="filterMenu('all', this)">Semua</button>
+            <button class="menu-tab-btn" onclick="filterMenu('Minuman', this)">Minuman</button>
+            <button class="menu-tab-btn" onclick="filterMenu('Makanan', this)">Makanan</button>
+            <button class="menu-tab-btn" onclick="filterMenu('Snack', this)">Snack</button>
+            <button class="menu-tab-btn" onclick="filterMenu('Dessert', this)">Dessert</button>
+        </div>
+
+        <div class="menu-modal-body" id="menuContainer">
+            @forelse($cafe->menuItems as $item)
+            <div class="menu-item-card {{ $item->is_available ? '' : 'menu-item-unavailable' }}" data-category="{{ $item->category }}">
+                <div class="menu-item-info">
+                    <h4 class="menu-item-name">
+                        {{ $item->name }}
+                        @if(!$item->is_available)
+                        <span style="font-size: 0.7rem; padding: 0.15rem 0.5rem; background: var(--gray-200); color: var(--gray-600); border-radius: 12px; font-weight: 600;">Habis</span>
+                        @endif
+                    </h4>
+                    @if($item->description)
+                    <p class="menu-item-desc">{{ $item->description }}</p>
+                    @endif
+                    <div class="menu-item-price">Rp {{ number_format($item->price, 0, ',', '.') }}</div>
+                </div>
+            </div>
+            @empty
+            <div style="text-align: center; padding: 3rem 1rem;">
+                <i class="fas fa-file-alt" style="font-size: 2.5rem; color: var(--gray-300); margin-bottom: 1rem;"></i>
+                <p style="color: var(--gray-500); font-weight: 600;">Belum ada data menu.</p>
+            </div>
+            @endforelse
+            
+            <div id="emptyMenuState" style="display: none; text-align: center; padding: 3rem 1rem;">
+                <i class="fas fa-search" style="font-size: 2.5rem; color: var(--gray-300); margin-bottom: 1rem;"></i>
+                <p style="color: var(--gray-500); font-weight: 600;">Menu untuk kategori ini belum tersedia.</p>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
+
 
 @push('scripts')
 {{-- Leaflet JS --}}
@@ -886,7 +1122,12 @@ body {
 
 <script>
     // Rating star interactions
-    let currentRating = 0;
+    let currentRating = parseInt("{{ old('rating', 0) }}");
+
+    // Initialize stars on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        updateStars();
+    });
 
     function setRating(rating) {
         currentRating = rating;
@@ -976,6 +1217,67 @@ body {
         if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe ke wishlist. Ingin login sekarang?')) {
             window.location.href = "{{ route('login') }}";
         }
+    }
+
+    // Show all hidden reviews with smooth animation
+    function showAllReviews() {
+        const hiddenItems = document.querySelectorAll('.review-item[style*="display: none"]');
+        hiddenItems.forEach((item, i) => {
+            setTimeout(() => {
+                item.style.display = 'block';
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(16px)';
+                item.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+                requestAnimationFrame(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                });
+            }, i * 80);
+        });
+        // Replace button with "all shown" text
+        const btn = document.getElementById('showAllReviewsBtn');
+        if (btn) {
+            setTimeout(() => {
+                btn.style.transition = 'opacity 0.3s';
+                btn.style.opacity = '0';
+                setTimeout(() => {
+                    btn.outerHTML = '<div style="text-align:center; margin-top:1rem; font-size:0.85rem; color:var(--gray-400); font-weight:500;">Semua review telah ditampilkan</div>';
+                }, 300);
+            }, hiddenItems.length * 80 + 200);
+        }
+    }
+
+    // Modal Menu Functions
+    function openMenuModal() {
+        document.body.style.overflow = 'hidden'; // Prevent scrolling background
+        document.getElementById('menuModal').classList.add('active');
+    }
+
+    function closeMenuModal() {
+        document.body.style.overflow = '';
+        document.getElementById('menuModal').classList.remove('active');
+    }
+
+    function filterMenu(category, btnElement) {
+        // Update active tab
+        document.querySelectorAll('.menu-tab-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+
+        // Filter items
+        const items = document.querySelectorAll('.menu-item-card');
+        let visibleCount = 0;
+
+        items.forEach(item => {
+            if (category === 'all' || item.dataset.category === category) {
+                item.style.display = 'flex';
+                visibleCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        // Show empty state if no items
+        document.getElementById('emptyMenuState').style.display = visibleCount === 0 ? 'block' : 'none';
     }
 </script>
 @endpush

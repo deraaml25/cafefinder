@@ -101,4 +101,177 @@
         </form>
     </div>
 </div>
+
+{{-- ─── Kelola Menu ─── --}}
+<div class="card" style="margin-top: 2rem;">
+    <div class="card-body">
+
+        {{-- Header --}}
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem;">
+            <div>
+                <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--gray-800); margin-bottom: 0.2rem;">
+                    <i class="fas fa-utensils" style="color: var(--primary); margin-right: 0.5rem; font-size: 0.95rem;"></i>Kelola Menu
+                </h3>
+                <p style="font-size: 0.8125rem; color: var(--gray-400); margin: 0;">{{ $cafe->menuItems->count() }} item menu tersedia</p>
+            </div>
+            <button onclick="document.getElementById('addMenuForm').classList.toggle('hidden-form')"
+                    class="btn btn-primary" style="font-size: 0.875rem; padding: 0.6rem 1.25rem; border-radius: 10px;">
+                <i class="fas fa-plus" style="margin-right: 0.4rem;"></i>Tambah Menu
+            </button>
+        </div>
+
+        @if(session('menu_success'))
+        <div class="alert alert-success" style="margin-bottom: 1.5rem;">
+            <i class="fas fa-check-circle"></i> {{ session('menu_success') }}
+        </div>
+        @endif
+
+        {{-- Form Tambah Menu --}}
+        <div id="addMenuForm" class="hidden-form" style="background: var(--gray-50); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; border: 1px solid var(--gray-100);">
+            <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--gray-700); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.05em;">Item Baru</h4>
+            <form action="{{ route('admin.menus.store', $cafe) }}" method="POST">
+                @csrf
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1rem; align-items: end;">
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label" style="font-size: 0.8rem;">Nama Menu *</label>
+                        <input type="text" name="name" class="form-control" placeholder="cth: Kopi Susu Gula Aren" required>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label" style="font-size: 0.8rem;">Kategori *</label>
+                        <select name="category" class="form-control" required>
+                            <option value="Minuman">Minuman</option>
+                            <option value="Makanan">Makanan</option>
+                            <option value="Snack">Snack</option>
+                            <option value="Dessert">Dessert</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label" style="font-size: 0.8rem;">Harga (Rp) *</label>
+                        <input type="number" name="price" class="form-control" placeholder="25000" min="0" required>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label class="form-check" style="margin: 0 0 0.5rem;">
+                            <input type="checkbox" name="is_available" value="1" checked>
+                            <span style="font-size: 0.8rem; font-weight: 600;">Tersedia</span>
+                        </label>
+                        <button type="submit" class="btn btn-primary" style="font-size: 0.875rem; padding: 0.6rem; border-radius: 10px; width: 100%;">
+                            <i class="fas fa-save" style="margin-right: 0.3rem;"></i>Simpan
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 1rem; margin-bottom: 0;">
+                    <label class="form-label" style="font-size: 0.8rem;">Deskripsi <span style="color: var(--gray-400); font-weight: 400;">(opsional)</span></label>
+                    <input type="text" name="description" class="form-control" placeholder="Deskripsi singkat menu...">
+                </div>
+            </form>
+        </div>
+
+        {{-- Tabel Daftar Menu --}}
+        @if($cafe->menuItems->count() > 0)
+        <div style="overflow-x: auto;">
+            <table class="table" style="font-size: 0.875rem;">
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">Nama</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Status</th>
+                        <th style="text-align: right;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($cafe->menuItems as $item)
+                    <tr id="menu-row-{{ $item->id }}">
+                        <td>
+                            <div style="font-weight: 700; color: var(--gray-800);">{{ $item->name }}</div>
+                            @if($item->description)
+                            <div style="font-size: 0.775rem; color: var(--gray-400); margin-top: 0.1rem;">{{ $item->description }}</div>
+                            @endif
+                        </td>
+                        <td>
+                            @php
+                                $catColors = ['Minuman'=>'#3B82F6','Makanan'=>'#10B981','Snack'=>'#F59E0B','Dessert'=>'#EC4899'];
+                            @endphp
+                            <span style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.65rem; border-radius: 20px; font-size: 0.775rem; font-weight: 700; background: {{ $catColors[$item->category] ?? '#6B7280' }}18; color: {{ $catColors[$item->category] ?? '#6B7280' }};">
+                                {{ $item->category }}
+                            </span>
+                        </td>
+                        <td style="font-weight: 700; color: var(--gray-700);">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
+                        <td>
+                            @if($item->is_available)
+                                <span style="padding: 0.2rem 0.65rem; border-radius: 20px; font-size: 0.775rem; font-weight: 700; background: rgba(16,185,129,0.1); color: #059669;">● Tersedia</span>
+                            @else
+                                <span style="padding: 0.2rem 0.65rem; border-radius: 20px; font-size: 0.775rem; font-weight: 700; background: rgba(107,114,128,0.1); color: #6B7280;">● Habis</span>
+                            @endif
+                        </td>
+                        <td style="text-align: right;">
+                            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                <button onclick="toggleEdit({{ $item->id }})" class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.85rem; border-radius: 8px;">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <form action="{{ route('admin.menus.destroy', [$cafe, $item]) }}" method="POST" style="display: inline;"
+                                      onsubmit="return confirm('Hapus menu {{ $item->name }}?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn" style="font-size: 0.75rem; padding: 0.4rem 0.85rem; border-radius: 8px; background: rgba(239,68,68,0.08); color: #DC2626; border: 1px solid rgba(239,68,68,0.15);">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            {{-- Inline edit form --}}
+                            <div id="edit-form-{{ $item->id }}" style="display: none; margin-top: 1rem; text-align: left;">
+                                <form action="{{ route('admin.menus.update', [$cafe, $item]) }}" method="POST">
+                                    @csrf @method('PUT')
+                                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                                        <input type="text" name="name" class="form-control" value="{{ $item->name }}" placeholder="Nama" required style="font-size: 0.8rem;">
+                                        <select name="category" class="form-control" style="font-size: 0.8rem;">
+                                            @foreach(['Minuman','Makanan','Snack','Dessert'] as $cat)
+                                            <option value="{{ $cat }}" {{ $item->category === $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                                            @endforeach
+                                        </select>
+                                        <input type="number" name="price" class="form-control" value="{{ $item->price }}" placeholder="Harga" min="0" required style="font-size: 0.8rem;">
+                                    </div>
+                                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                                        <input type="text" name="description" class="form-control" value="{{ $item->description }}" placeholder="Deskripsi..." style="font-size: 0.8rem; flex: 1;">
+                                        <label class="form-check" style="white-space: nowrap;">
+                                            <input type="checkbox" name="is_available" value="1" {{ $item->is_available ? 'checked' : '' }}>
+                                            <span style="font-size: 0.8rem;">Tersedia</span>
+                                        </label>
+                                        <button type="submit" class="btn btn-primary" style="font-size: 0.8rem; padding: 0.5rem 1rem; border-radius: 8px; white-space: nowrap;">
+                                            <i class="fas fa-check"></i> Simpan
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+        @else
+        <div style="text-align: center; padding: 3rem 1rem; color: var(--gray-400);">
+            <i class="fas fa-utensils" style="font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.2;"></i>
+            <p style="font-weight: 600; color: var(--gray-500);">Belum ada menu</p>
+            <p style="font-size: 0.875rem;">Klik "Tambah Menu" untuk menambahkan item pertama.</p>
+        </div>
+        @endif
+
+    </div>
+</div>
+
+@push('styles')
+<style>
+.hidden-form { display: none !important; }
+</style>
+@endpush
+
+@push('scripts')
+<script>
+function toggleEdit(id) {
+    const form = document.getElementById('edit-form-' + id);
+    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+</script>
+@endpush
+
 @endsection

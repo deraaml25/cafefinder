@@ -36,7 +36,12 @@ class Cafe extends Model
 
     public function reviews(): HasMany
     {
-        return $this->hasMany(Review::class);
+        return $this->hasMany(Review::class)->latest();
+    }
+
+    public function menuItems(): HasMany
+    {
+        return $this->hasMany(MenuItem::class)->orderBy('category')->orderBy('name');
     }
 
     public function facilities(): BelongsToMany
