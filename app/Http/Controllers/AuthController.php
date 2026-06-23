@@ -37,11 +37,7 @@ class AuthController extends Controller
             RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
 
-            // Update last_login_at
             $user = Auth::user();
-            $user->last_login_at = now();
-            $user->save();
-
             ActivityLog::record(
                 'login',
                 $user->id,
