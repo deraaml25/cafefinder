@@ -17,8 +17,6 @@ use App\Http\Controllers\Public\ProfileController;
 
 // Public Routes
 Route::get('/', [PublicCafeController::class, 'home'])->name('home');
-Route::get('/cafes', [PublicCafeController::class, 'index'])->name('cafes.index');
-Route::get('/cafes/{id}', [PublicCafeController::class, 'show'])->name('cafes.show');
 Route::post('/api/chatbot', [ChatbotController::class, 'message'])->name('chatbot.message');
 
 // Auth Routes
@@ -30,6 +28,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Authenticated User Routes
 Route::middleware('auth')->group(function () {
+    Route::get('/cafes', [PublicCafeController::class, 'index'])->name('cafes.index');
+    Route::get('/cafes/{id}', [PublicCafeController::class, 'show'])->name('cafes.show');
     Route::post('/cafes/{cafe}/reviews', [PublicReviewController::class, 'store'])->name('reviews.store');
     Route::get('/favorit', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/cafes/{cafe}/favorite', [FavoriteController::class, 'toggle'])->name('cafes.favorite');
