@@ -24,14 +24,12 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        // Rate limiting: max 5 percobaan per menit per email+IP
+        // Rate limiting: max 4 percobaan gagal (percobaan ke-5 diblokir) selama 5 menit
         $throttleKey = Str::lower($request->input('email')) . '|' . $request->ip();
 
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
-
+        if (RateLimiter::tooManyAttempts($throttleKey, 4)) {
             return back()->withErrors([
-                'email' => "Terlalu banyak percobaan login. Silakan coba lagi dalam {$seconds} detik.",
+                'email' => 'Akun terkunci sementara selama 5 menit',
             ])->onlyInput('email');
         }
 
@@ -49,7 +47,7 @@ class AuthController extends Controller
             return redirect()->intended('/');
         }
 
-        RateLimiter::hit($throttleKey, 60); // blokir selama 60 detik
+        RateLimiter::hit($throttleKey, 300); // blokir selama 5 menit (300 detik)
 
         return back()->withErrors([
             'email' => 'Email atau password salah.',
@@ -77,8 +75,8 @@ class AuthController extends Controller
                 'regex:/[@$!%*#?&^]/',// min 1 simbol
             ],
         ], [
-            'password.min' => 'Password minimal 8 karakter.',
-            'password.regex' => 'Password harus mengandung huruf kapital, huruf kecil, angka, dan simbol (@$!%*#?&^).',
+            'password.min' => 'Password minimal 8 karakter, harus ada huruf kapital, huruf kecil, angka, dan simbol!',
+            'password.regex' => 'Password minimal 8 karakter, harus ada huruf kapital, huruf kecil, angka, dan simbol!',
         ]);
 
         User::create([

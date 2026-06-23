@@ -97,33 +97,32 @@
         </div>
 
         <div class="auth-body">
-            @if($errors->any())
-                <div class="alert alert-danger" style="margin-bottom: 1.5rem;">
-                    <i class="fas fa-exclamation-circle"></i>
-                    <div>
-                        @foreach($errors->all() as $error)
-                            <div>{{ $error }}</div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-
             <form action="{{ route('register') }}" method="POST">
                 @csrf
                 <div class="form-group">
                     <label class="form-label">Nama Lengkap</label>
-                    <input type="text" name="name" class="form-control" value="{{ old('name') }}" placeholder="Masukkan nama lengkap" required autofocus>
+                    <input type="text" name="name" class="form-control" value="{{ old('name') }}" placeholder="Masukkan nama lengkap" required autofocus style="@error('name') border-color: var(--danger); @enderror">
+                    @error('name')
+                        <div style="color: var(--danger); font-size: 0.8125rem; margin-top: 0.375rem; font-weight: 500;">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="nama@email.com" required>
+                    <input type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="nama@email.com" required style="@error('email') border-color: var(--danger); @enderror">
+                    @error('email')
+                        <div style="color: var(--danger); font-size: 0.8125rem; margin-top: 0.375rem; font-weight: 500;">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Min 8 karakter, huruf besar, kecil, angka, simbol" required minlength="8">
-                    <p class="form-hint">Min. 8 karakter, harus ada huruf kapital, huruf kecil, angka, dan simbol (@$!%*#?&^)</p>
+                    <input type="password" name="password" class="form-control" placeholder="Min 8 karakter, huruf besar, kecil, angka, simbol" required minlength="8" style="@error('password') border-color: var(--danger); @enderror">
+                    @error('password')
+                        <div style="color: var(--danger); font-size: 0.8125rem; margin-top: 0.375rem; font-weight: 500;">{{ $message }}</div>
+                    @else
+                        <p class="form-hint">Min. 8 karakter, harus ada huruf kapital, huruf kecil, angka, dan simbol (@$!%*#?&^)</p>
+                    @enderror
                 </div>
 
                 <div class="form-group">
