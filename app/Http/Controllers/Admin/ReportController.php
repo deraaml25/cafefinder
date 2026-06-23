@@ -45,8 +45,13 @@ class ReportController extends Controller
 
         // ── Top 10 cafe berdasarkan jumlah review ─────────────────────────
         $topCafes = Cafe::select('id', 'name', 'average_rating', 'review_count', 'image')
+            ->whereHas('reviews', function ($q) use ($startDate, $endDate) {
+                $q->where('status', 'approved')
+                  ->whereBetween('created_at', [$startDate, $endDate]);
+            })
             ->withCount(['reviews as reviews_in_period' => function ($q) use ($startDate, $endDate) {
-                $q->whereBetween('created_at', [$startDate, $endDate]);
+                $q->where('status', 'approved')
+                  ->whereBetween('created_at', [$startDate, $endDate]);
             }])
             ->orderByDesc('reviews_in_period')
             ->take(10)
