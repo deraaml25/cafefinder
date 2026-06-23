@@ -1346,10 +1346,6 @@
                             <i class="fas fa-user-plus"></i>
                             Daftar Gratis
                         </a>
-                        <a href="{{ route('cafes.index') }}" class="btn btn-lg"
-                            style="background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.35); font-weight: 700; border-radius: 50px;">
-                            Jelajahi Dulu
-                        </a>
                     </div>
                 @else
                     <a href="{{ route('cafes.index') }}" class="btn btn-lg"
@@ -1515,202 +1511,202 @@
                         }
                     }
 
-                        // Recommendation Wizard Logic
-                        let wizardData = {
+                    // Recommendation Wizard Logic
+                    let wizardData = {
+                        city: '',
+                        budget: '',
+                        suasana: '',
+                        facilities: []
+                    };
+                    let currentWizardStep = 1;
+
+                    function openWizard() {
+                        document.getElementById('recommendWizard').classList.add('show');
+                        restartWizard();
+                    }
+
+                    function closeWizard() {
+                        document.getElementById('recommendWizard').classList.remove('show');
+                    }
+
+                    function selectWizardValue(field, value, step) {
+                        wizardData[field] = value;
+
+                        // Highlight selection
+                        const stepDiv = document.getElementById(`step-${step}`);
+                        const buttons = stepDiv.querySelectorAll('.option-btn');
+                        buttons.forEach(btn => {
+                            if (btn.innerText.includes(value) || btn.innerHTML.includes(value)) {
+                                btn.classList.add('selected');
+                            } else {
+                                btn.classList.remove('selected');
+                            }
+                        });
+
+                        // Automatically go to next step
+                        setTimeout(() => {
+                            goToStep(step + 1);
+                        }, 300);
+                    }
+
+                    function toggleWizardFacility(facName) {
+                        const index = wizardData.facilities.indexOf(facName);
+                        const optionBtn = document.querySelector(`.fac-option[data-id="${facName}"]`);
+
+                        if (index > -1) {
+                            wizardData.facilities.splice(index, 1);
+                            optionBtn.classList.remove('selected');
+                        } else {
+                            wizardData.facilities.push(facName);
+                            optionBtn.classList.add('selected');
+                        }
+                    }
+
+                    function goToStep(step) {
+                        // Hide all steps
+                        document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
+
+                        currentWizardStep = step;
+
+                        if (step <= 4) {
+                            document.getElementById(`step-${step}`).classList.add('active');
+                            // Update progress dots
+                            document.querySelectorAll('.progress-dot').forEach((dot, idx) => {
+                                if (idx + 1 === step) {
+                                    dot.classList.add('active');
+                                } else {
+                                    dot.classList.remove('active');
+                                }
+                            });
+                            document.getElementById('wizardFooter').style.display = 'flex';
+                            document.getElementById('prevBtn').style.display = step > 1 ? 'block' : 'none';
+                        } else if (step === 'loading') {
+                            document.getElementById('step-loading').classList.add('active');
+                            document.getElementById('wizardFooter').style.display = 'none';
+                        } else if (step === 'results') {
+                            document.getElementById('step-results').classList.add('active');
+                            document.getElementById('wizardFooter').style.display = 'none';
+                        }
+                    }
+
+                    function prevStep() {
+                        if (currentWizardStep > 1) {
+                            goToStep(currentWizardStep - 1);
+                        }
+                    }
+
+                    function restartWizard() {
+                        wizardData = {
                             city: '',
                             budget: '',
                             suasana: '',
                             facilities: []
                         };
-                        let currentWizardStep = 1;
+                        // Reset selections classes
+                        document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+                        goToStep(1);
+                    }
 
-                        function openWizard() {
-                            document.getElementById('recommendWizard').classList.add('show');
-                            restartWizard();
-                        }
+                    function submitWizard() {
+                        goToStep('loading');
 
-                        function closeWizard() {
-                            document.getElementById('recommendWizard').classList.remove('show');
-                        }
+                        const loadingTexts = [
+                            "Menganalisis budget dan lokasi...",
+                            "Mengevaluasi fasilitas colokan & wifi...",
+                            "Menghitung skor kecocokan kafe..."
+                        ];
+                        let textIdx = 0;
+                        const interval = setInterval(() => {
+                            if (textIdx < loadingTexts.length) {
+                                document.getElementById('loading-text').innerText = loadingTexts[textIdx];
+                                textIdx++;
+                            }
+                        }, 600);
 
-                        function selectWizardValue(field, value, step) {
-                            wizardData[field] = value;
+                        // Call our FR-003 endpoint!
+                        const queryParams = new URLSearchParams({
+                            limit: 5,
+                            city: wizardData.city,
+                            budget: wizardData.budget,
+                            suasana: wizardData.suasana,
+                            fasilitas: wizardData.facilities.join(',')
+                        });
 
-                            // Highlight selection
-                            const stepDiv = document.getElementById(`step-${step}`);
-                            const buttons = stepDiv.querySelectorAll('.option-btn');
-                            buttons.forEach(btn => {
-                                if (btn.innerText.includes(value) || btn.innerHTML.includes(value)) {
-                                    btn.classList.add('selected');
+                        fetch(`/api/cafes/recommendations?${queryParams.toString()}`)
+                            .then(res => res.json())
+                            .then(res => {
+                                clearInterval(interval);
+                                if (res.data && res.data.length > 0) {
+                                    const bestCafe = res.data[0]; // The top match is the first item
+                                    showWizardResult(bestCafe);
                                 } else {
-                                    btn.classList.remove('selected');
-                                }
-                            });
-
-                            // Automatically go to next step
-                            setTimeout(() => {
-                                goToStep(step + 1);
-                            }, 300);
-                        }
-
-                        function toggleWizardFacility(facName) {
-                            const index = wizardData.facilities.indexOf(facName);
-                            const optionBtn = document.querySelector(`.fac-option[data-id="${facName}"]`);
-
-                            if (index > -1) {
-                                wizardData.facilities.splice(index, 1);
-                                optionBtn.classList.remove('selected');
-                            } else {
-                                wizardData.facilities.push(facName);
-                                optionBtn.classList.add('selected');
-                            }
-                        }
-
-                        function goToStep(step) {
-                            // Hide all steps
-                            document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
-
-                            currentWizardStep = step;
-
-                            if (step <= 4) {
-                                document.getElementById(`step-${step}`).classList.add('active');
-                                // Update progress dots
-                                document.querySelectorAll('.progress-dot').forEach((dot, idx) => {
-                                    if (idx + 1 === step) {
-                                        dot.classList.add('active');
-                                    } else {
-                                        dot.classList.remove('active');
-                                    }
-                                });
-                                document.getElementById('wizardFooter').style.display = 'flex';
-                                document.getElementById('prevBtn').style.display = step > 1 ? 'block' : 'none';
-                            } else if (step === 'loading') {
-                                document.getElementById('step-loading').classList.add('active');
-                                document.getElementById('wizardFooter').style.display = 'none';
-                            } else if (step === 'results') {
-                                document.getElementById('step-results').classList.add('active');
-                                document.getElementById('wizardFooter').style.display = 'none';
-                            }
-                        }
-
-                        function prevStep() {
-                            if (currentWizardStep > 1) {
-                                goToStep(currentWizardStep - 1);
-                            }
-                        }
-
-                        function restartWizard() {
-                            wizardData = {
-                                city: '',
-                                budget: '',
-                                suasana: '',
-                                facilities: []
-                            };
-                            // Reset selections classes
-                            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
-                            goToStep(1);
-                        }
-
-                        function submitWizard() {
-                            goToStep('loading');
-
-                            const loadingTexts = [
-                                "Menganalisis budget dan lokasi...",
-                                "Mengevaluasi fasilitas colokan & wifi...",
-                                "Menghitung skor kecocokan kafe..."
-                            ];
-                            let textIdx = 0;
-                            const interval = setInterval(() => {
-                                if (textIdx < loadingTexts.length) {
-                                    document.getElementById('loading-text').innerText = loadingTexts[textIdx];
-                                    textIdx++;
-                                }
-                            }, 600);
-
-                            // Call our FR-003 endpoint!
-                            const queryParams = new URLSearchParams({
-                                limit: 5,
-                                city: wizardData.city,
-                                budget: wizardData.budget,
-                                suasana: wizardData.suasana,
-                                fasilitas: wizardData.facilities.join(',')
-                            });
-
-                            fetch(`/api/cafes/recommendations?${queryParams.toString()}`)
-                                .then(res => res.json())
-                                .then(res => {
-                                    clearInterval(interval);
-                                    if (res.data && res.data.length > 0) {
-                                        const bestCafe = res.data[0]; // The top match is the first item
-                                        showWizardResult(bestCafe);
-                                    } else {
-                                        document.getElementById('wizard-result-card').innerHTML = `
-                                                                                                                <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
-                                                                                                                    <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-                                                                                                                    <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
-                                                                                                                </div>
-                                                                                                            `;
-                                        document.getElementById('wizard-result-link').style.display = 'none';
-                                        goToStep('results');
-                                    }
-                                })
-                                .catch(err => {
-                                    clearInterval(interval);
-                                    console.error(err);
-                                    goToStep(4);
-                                });
-                        }
-
-                        function showWizardResult(cafe) {
-                            const resultCard = document.getElementById('wizard-result-card');
-                            const relevance = cafe.score_relevance || 100;
-
-                            let stars = '';
-                            const ratingNum = parseFloat(cafe.rating);
-                            for (let i = 1; i <= 5; i++) {
-                                if (i <= Math.round(ratingNum)) {
-                                    stars += '<i class="fas fa-star" style="color: #F59E0B; margin-right: 0.15rem;"></i>';
-                                } else {
-                                    stars += '<i class="far fa-star" style="color: var(--gray-300); margin-right: 0.15rem;"></i>';
-                                }
-                            }
-
-                            resultCard.innerHTML = `
-                                                                                                        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
-                                                                                                            <div style="width: 150px; height: 110px; border-radius: 16px; overflow: hidden; background: var(--gray-200); flex-shrink: 0;">
-                                                                                                                <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
-                                                                                                            </div>
-                                                                                                            <div style="flex: 1; min-width: 200px;">
-                                                                                                                <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-                                                                                                                    <div>
-                                                                                                                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
-                                                                                                                        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
+                                    document.getElementById('wizard-result-card').innerHTML = `
+                                                                                                                    <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
+                                                                                                                        <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                                                                                                        <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
                                                                                                                     </div>
-                                                                                                                    <span class="match-score-badge">
-                                                                                                                        <i class="fas fa-check-circle"></i>
-                                                                                                                        ${relevance}% Cocok
-                                                                                                                    </span>
+                                                                                                                `;
+                                    document.getElementById('wizard-result-link').style.display = 'none';
+                                    goToStep('results');
+                                }
+                            })
+                            .catch(err => {
+                                clearInterval(interval);
+                                console.error(err);
+                                goToStep(4);
+                            });
+                    }
+
+                    function showWizardResult(cafe) {
+                        const resultCard = document.getElementById('wizard-result-card');
+                        const relevance = cafe.score_relevance || 100;
+
+                        let stars = '';
+                        const ratingNum = parseFloat(cafe.rating);
+                        for (let i = 1; i <= 5; i++) {
+                            if (i <= Math.round(ratingNum)) {
+                                stars += '<i class="fas fa-star" style="color: #F59E0B; margin-right: 0.15rem;"></i>';
+                            } else {
+                                stars += '<i class="far fa-star" style="color: var(--gray-300); margin-right: 0.15rem;"></i>';
+                            }
+                        }
+
+                        resultCard.innerHTML = `
+                                                                                                            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                                                                                                                <div style="width: 150px; height: 110px; border-radius: 16px; overflow: hidden; background: var(--gray-200); flex-shrink: 0;">
+                                                                                                                    <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
                                                                                                                 </div>
+                                                                                                                <div style="flex: 1; min-width: 200px;">
+                                                                                                                    <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                                                                                                                        <div>
+                                                                                                                            <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
+                                                                                                                            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
+                                                                                                                        </div>
+                                                                                                                        <span class="match-score-badge">
+                                                                                                                            <i class="fas fa-check-circle"></i>
+                                                                                                                            ${relevance}% Cocok
+                                                                                                                        </span>
+                                                                                                                    </div>
 
-                                                                                                                <p style="font-size: 0.8125rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem;">
-                                                                                                                    <i class="fas fa-map-marker-alt"></i> ${cafe.address}, ${cafe.city}
-                                                                                                                </p>
+                                                                                                                    <p style="font-size: 0.8125rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem;">
+                                                                                                                        <i class="fas fa-map-marker-alt"></i> ${cafe.address}, ${cafe.city}
+                                                                                                                    </p>
 
-                                                                                                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                                                                                                    <span style="display: flex;">${stars}</span>
-                                                                                                                    <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
-                                                                                                                    <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
+                                                                                                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                                                                                                        <span style="display: flex;">${stars}</span>
+                                                                                                                        <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
+                                                                                                                        <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
+                                                                                                                    </div>
                                                                                                                 </div>
                                                                                                             </div>
-                                                                                                        </div>
-                                                                                                    `;
+                                                                                                        `;
 
-                            // Set details link
-                            const detailLink = document.getElementById('wizard-result-link');
-                            detailLink.href = `/cafes/${cafe.id}`;
-                            detailLink.style.display = 'inline-flex';
+                        // Set details link
+                        const detailLink = document.getElementById('wizard-result-link');
+                        detailLink.href = `/cafes/${cafe.id}`;
+                        detailLink.style.display = 'inline-flex';
 
-                            goToStep('results');
-                        }
+                        goToStep('results');
+                    }
                 </script>
             @endpush
