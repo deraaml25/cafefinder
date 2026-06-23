@@ -22,7 +22,7 @@ class UserController extends Controller
             $query->where('role', $request->role);
         }
 
-        $users = $query->latest()->paginate(15);
+        $users = $query->withCount('reviews')->latest()->paginate(15);
 
         return view('admin.users.index', compact('users'));
     }
@@ -46,8 +46,17 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
+        // Admin tidak bisa menghapus diri sendiri
         if ($user->id === auth()->id()) {
             return redirect()->route('admin.users.index')->with('error', 'Anda tidak dapat menghapus akun Anda sendiri!');
+        }
+
+        // Admin terakhir tidak bisa dihapus
+        if ($user->role === 'admin') {
+            $activeAdminCount = User::where('role', 'admin')->where('id', '!=', $user->id)->count();
+            if ($activeAdminCount <= 0) {
+                return redirect()->route('admin.users.index')->with('error', 'Tidak dapat menghapus admin terakhir!');
+            }
         }
 
         ActivityLog::record(

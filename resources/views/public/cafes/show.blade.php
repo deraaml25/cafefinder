@@ -775,7 +775,7 @@ body {
             </button>
             @auth
             <button class="action-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" id="detailFavBtn" onclick="toggleDetailFavorite({{ $cafe->id }})">
-                <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark" id="detailFavIcon"></i> 
+                <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark" id="detailFavIcon"></i>
                 <span id="detailFavText">{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'Tersimpan' : 'Simpan' }}</span>
             </button>
             @else

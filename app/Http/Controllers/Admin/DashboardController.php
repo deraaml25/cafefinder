@@ -14,9 +14,13 @@ class DashboardController extends Controller
     {
         $stats = [
             'total_cafes' => Cafe::count(),
+            'total_cafes_active' => Cafe::where('status', 'active')->count(),
+            'total_cafes_pending' => Cafe::where('status', 'pending')->count(),
             'total_reviews' => Review::count(),
             'total_users' => User::count(),
             'pending_reviews' => Review::where('status', 'pending')->count(),
+            'approved_reviews' => Review::where('status', 'approved')->count(),
+            'rejected_reviews' => Review::where('status', 'rejected')->count(),
         ];
 
         $recent_reviews = Review::with(['cafe', 'user'])
@@ -24,7 +28,9 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        $top_cafes = Cafe::orderByDesc('average_rating')
+        $top_cafes = Cafe::where('status', 'active')
+            ->whereNotNull('average_rating')
+            ->orderByDesc('average_rating')
             ->take(5)
             ->get();
 
