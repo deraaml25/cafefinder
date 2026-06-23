@@ -616,10 +616,10 @@
                     <h4 class="filter-section-title">Anggaran</h4>
                     <div class="budget-selector">
                         <input type="hidden" name="price_range" id="priceRangeInput" value="{{ request('price_range') }}">
-                        <button type="button" class="budget-btn {{ request('price_range') === '$' ? 'active' : '' }}" onclick="selectBudget('$')">$</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === '$$' ? 'active' : '' }}" onclick="selectBudget('$$')">$$</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === '$$$' ? 'active' : '' }}" onclick="selectBudget('$$$')">$$$</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === '$$$$' ? 'active' : '' }}" onclick="selectBudget('$$$$')">$$$$</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '<Rp25.000' ? 'active' : '' }}" onclick="selectBudget('<Rp25.000')">&lt;Rp25.000</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === 'Rp25.000-Rp50.000' ? 'active' : '' }}" onclick="selectBudget('Rp25.000-Rp50.000')">Rp25.000-Rp50.000</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === 'Rp50.000-Rp100.000' ? 'active' : '' }}" onclick="selectBudget('Rp50.000-Rp100.000')">Rp50.000-Rp100.000</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '>Rp100.000' ? 'active' : '' }}" onclick="selectBudget('>Rp100.000')">&gt;Rp100.000</button>
                     </div>
                 </div>
 

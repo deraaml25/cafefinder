@@ -54,21 +54,61 @@ class DatabaseSeeder extends Seeder
 
         // List of 52 cafe names to generate rich unique dataset
         $cafeNames = [
-            'Society Coffee House', 'Orak Arik Cafe & Space', 'Choco Klik Cafe', 'Hangout Cafe & Resto',
-            'Table Nine Kitchen & Co.', 'Loja Cafe Purwokerto', 'Kopi Sadis Purbalingga', 'Banyu Mili Cafe & Resto',
-            'Kopi Karang Purbalingga', 'Piknik Kopi Purbalingga', 'Kopi Senja Purwokerto', 'Sore Hari Coffee',
-            'Ruang Nugas Space', 'Garis Batas Kopi', 'Titik Temu Space Purwokerto', 'Kopi & Teman', 'Kancah Kopi',
-            'Seduhan Jiwa Coffee', 'Kopi Sila Purbalingga', 'Cangkir Hangat Cafe', 'Warung Kopi Rakyat', 'Kopi Halaman',
-            'Taman Kopi Resto', 'Kopi Sejuk Baturraden', 'Lentera Cafe', 'Coffee Corner', 'Brew & Bite',
-            'Kopi Kampus Unsoed', 'Kopi Pagi Purwokerto', 'Kopi Sepeda Purbalingga', 'Kedai Seduh Sore', 'Gula & Kopi',
-            'Kopi Tradisi Purwokerto', 'Gubuk Kopi', 'Kopi Puncak Purbalingga', 'Kopi & Cokelat', 'Coffee Lab Room',
-            'Kopi Kebun Purwokerto', 'Selasar Kopi', 'Kopi Kita', 'Kopi Rasa Purbalingga', 'Kopi Sahabat',
-            'Aroma Kopi Coffee', 'Dapur Kopi & Eatery', 'Kopi Damai Space', 'Kopi Rindu Purwokerto',
-            'Kopi Hangat Senja', 'Kopi Sore Hari', 'Kopi Malam Purbalingga', 'Kopi Subuh Purwokerto', 'Kopi Nusantara Purbalingga',
+            'Society Coffee House',
+            'Orak Arik Cafe & Space',
+            'Choco Klik Cafe',
+            'Hangout Cafe & Resto',
+            'Table Nine Kitchen & Co.',
+            'Loja Cafe Purwokerto',
+            'Kopi Sadis Purbalingga',
+            'Banyu Mili Cafe & Resto',
+            'Kopi Karang Purbalingga',
+            'Piknik Kopi Purbalingga',
+            'Kopi Senja Purwokerto',
+            'Sore Hari Coffee',
+            'Ruang Nugas Space',
+            'Garis Batas Kopi',
+            'Titik Temu Space Purwokerto',
+            'Kopi & Teman',
+            'Kancah Kopi',
+            'Seduhan Jiwa Coffee',
+            'Kopi Sila Purbalingga',
+            'Cangkir Hangat Cafe',
+            'Warung Kopi Rakyat',
+            'Kopi Halaman',
+            'Taman Kopi Resto',
+            'Kopi Sejuk Baturraden',
+            'Lentera Cafe',
+            'Coffee Corner',
+            'Brew & Bite',
+            'Kopi Kampus Unsoed',
+            'Kopi Pagi Purwokerto',
+            'Kopi Sepeda Purbalingga',
+            'Kedai Seduh Sore',
+            'Gula & Kopi',
+            'Kopi Tradisi Purwokerto',
+            'Gubuk Kopi',
+            'Kopi Puncak Purbalingga',
+            'Kopi & Cokelat',
+            'Coffee Lab Room',
+            'Kopi Kebun Purwokerto',
+            'Selasar Kopi',
+            'Kopi Kita',
+            'Kopi Rasa Purbalingga',
+            'Kopi Sahabat',
+            'Aroma Kopi Coffee',
+            'Dapur Kopi & Eatery',
+            'Kopi Damai Space',
+            'Kopi Rindu Purwokerto',
+            'Kopi Hangat Senja',
+            'Kopi Sore Hari',
+            'Kopi Malam Purbalingga',
+            'Kopi Subuh Purwokerto',
+            'Kopi Nusantara Purbalingga',
             'Kopi Oey Purwokerto'
         ];
 
-        $prices = ['$', '$$', '$$$', '$$$$'];
+        $priceRanges = ['<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000'];
         $vibesList = ['Work-friendly', 'Aesthetic', 'Cozy', 'Minimalist'];
 
         $descriptions = [
@@ -97,12 +137,12 @@ class DatabaseSeeder extends Seeder
         for ($i = 0; $i < 52; $i++) {
             $city = ($i % 3 === 0) ? 'Purbalingga' : 'Purwokerto';
             $name = $cafeNames[$i] ?? ("Kafe " . ($i + 1));
-            
-            $price = $prices[array_rand($prices)];
-            
+
+            $price = $priceRanges[array_rand($priceRanges)];
+
             // Random vibes selection (1 or 2 vibes)
             $vibeCount = rand(1, 2);
-            $randVibesKeys = (array)array_rand($vibesList, $vibeCount);
+            $randVibesKeys = (array) array_rand($vibesList, $vibeCount);
             $selectedVibes = [];
             foreach ($randVibesKeys as $key) {
                 $selectedVibes[] = $vibesList[$key];

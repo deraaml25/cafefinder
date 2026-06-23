@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin - CafeFinder')</title>
+    <link rel="icon" type="image/png" href="{{ asset('icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -637,7 +638,7 @@
     <aside class="sidebar">
         <div class="sidebar-brand">
             <div class="sidebar-brand-icon">
-                <i class="fas fa-mug-hot"></i>
+                <img src="{{ asset('icon.png') }}" alt="CafeFinder" style="width: 100%; height: 100%; object-fit: contain;">
             </div>
             <span>CafeFinder</span>
         </div>
