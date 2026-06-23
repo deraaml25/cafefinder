@@ -12,11 +12,14 @@
         /* Hero Section Redesign */
         .hero-wrapper {
             background: var(--latte-medium);
-            padding: 6.5rem 0 5.5rem;
-            border-radius: 0 0 48px 48px;
-            margin-bottom: 4.5rem;
+            padding: clamp(3rem, 8vh, 8rem) 0 clamp(2.5rem, 6vh, 6rem);
+            border-radius: 0;
+            margin-bottom: clamp(2rem, 4vh, 5rem);
             position: relative;
             overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
         }
 
         .hero-wrapper::before {
@@ -24,8 +27,8 @@
             position: absolute;
             top: -20%;
             right: -10%;
-            width: 600px;
-            height: 600px;
+            width: clamp(300px, 50vw, 600px);
+            height: clamp(300px, 50vw, 600px);
             background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
             border-radius: 50%;
             z-index: 0;
@@ -45,6 +48,18 @@
             .hero-grid {
                 grid-template-columns: 1fr;
                 gap: 3.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-grid {
+                gap: 2.5rem;
+            }
+
+            .hero-wrapper {
+                min-height: auto;
+                padding-top: clamp(2.5rem, 6vh, 5rem);
+                padding-bottom: clamp(2rem, 5vh, 4rem);
             }
         }
 
@@ -147,8 +162,8 @@
 
         .hero-image-wrapper {
             width: 100%;
-            height: 460px;
-            border-radius: 36px;
+            height: clamp(280px, 40vh, 460px);
+            border-radius: clamp(20px, 3vw, 36px);
             overflow: hidden;
             box-shadow: 0 24px 56px rgba(74, 52, 42, 0.16);
             border: 6px solid var(--white);
@@ -860,22 +875,22 @@
             color: var(--primary);
         }
 
-.modal-close {
-    background: rgba(74, 52, 42, 0.06);
-    border: none;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    cursor: pointer;
-    color: var(--coffee-dark);
-    font-size: 1.5rem;
-    transition: all 0.2s;
-    line-height: 1;
-    padding: 5px 0 0 0;
-}
+        .modal-close {
+            background: rgba(74, 52, 42, 0.06);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--coffee-dark);
+            font-size: 1.5rem;
+            transition: all 0.2s;
+            line-height: 1;
+            padding: 5px 0 0 0;
+        }
 
         .modal-close:hover {
             background: rgba(74, 52, 42, 0.12);
@@ -1301,171 +1316,11 @@
             </div>
         @endif
 
-<<<<<<< HEAD
-    {{-- Trending Section --}}
-    @php
-        $trendingCafes = collect();
-        if ($featuredCafes && $featuredCafes->count() > 0) {
-            $trendingCafes = $featuredCafes->slice(3, 3);
-            if ($trendingCafes->count() < 3) {
-                $trendingCafes = $featuredCafes->slice(0, min(3, $featuredCafes->count()));
-            }
-        }
-    @endphp
-
-    @if($trendingCafes->count() > 0)
-        <div class="trending-banner">
-            <div class="trending-left">
-                <span class="badge badge-pill badge-trending">Lagi Rame!</span>
-                <h2 class="trending-title">Trending Minggu Ini di Purwokerto</h2>
-                <div class="trending-list">
-                    @foreach($trendingCafes as $cafe)
-                    <a href="{{ route('cafes.show', $cafe) }}" class="trending-item">
-                        <div class="trending-number">{{ $loop->iteration }}</div>
-                        <div class="trending-details">
-                            <span class="trending-name">{{ $cafe->name }}</span>
-                            <span class="trending-desc">{{ Str::limit($cafe->description, 90) }}</span>
-                        </div>
-                    </a>
-                    @endforeach
-                </div>
-            </div>
-            <div class="trending-right">
-                <a href="{{ route('cafes.show', $trendingCafes->first()) }}" class="slanted-card">
-                    <img src="{{ $trendingCafes->first()->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $trendingCafes->first()->name }}">
-                </a>
-            </div>
-        </div>
-    @endif
-
-    {{-- CTA Section Redesign --}}
-    <section style="margin-bottom: 2rem;">
-        <div class="cta-section-modern">
-            <h2 class="cta-title-redesign">Siap Menemukan Tempat Nongkrong Baru?</h2>
-            <p class="cta-subtitle-redesign">Daftarkan akun gratis untuk membookmark kafe ke wishlist Anda dan menulis review.</p>
-            @guest
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="{{ route('register') }}" class="btn btn-lg" style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
-                    <i class="fas fa-user-plus"></i>
-                    Daftar Gratis
-                </a>
-                <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.35); font-weight: 700; border-radius: 50px;">
-                    Jelajahi Dulu
-                </a>
-            </div>
-            @else
-            <a href="{{ route('cafes.index') }}" class="btn btn-lg" style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
-                Jelajahi Kafe Sekarang
-                <i class="fas fa-arrow-right"></i>
-            </a>
-            @endguest
-        </div>
-    </section>
-</div>
-
-{{-- Recommendation Wizard Modal --}}
-<div class="recommend-modal" id="recommendWizard">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h3 class="modal-title">
-                <i class="fas fa-magic"></i>
-                Rekomendasi Kafe Otomatis
-            </h3>
-            <button class="modal-close" onclick="closeWizard()">&times;</button>
-        </div>
-        <div class="modal-body">
-            <!-- STEP 1: City Selection -->
-            <div class="wizard-step active" id="step-1">
-                <h4 class="step-title">1. Pilih Lokasi Kafe yang Diinginkan</h4>
-                <div class="options-list">
-                    <button class="option-btn" onclick="selectWizardValue('city', 'Purwokerto', 1)">
-                        <i class="fas fa-map-marker-alt"></i>
-                        Purwokerto
-                    </button>
-                    <button class="option-btn" onclick="selectWizardValue('city', 'Purbalingga', 1)">
-                        <i class="fas fa-map-marker-alt"></i>
-                        Purbalingga
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 2: Budget Selection -->
-            <div class="wizard-step" id="step-2">
-                <h4 class="step-title">2. Pilih Estimasi Anggaran (Price Range)</h4>
-                <div class="options-list">
-                    <button class="option-btn" onclick="selectWizardValue('budget', '$', 2)">
-                        <i class="fas fa-wallet"></i>
-                        &lt; Rp 25rb
-                    </button>
-                    <button class="option-btn" onclick="selectWizardValue('budget', '$$', 2)">
-                        <i class="fas fa-wallet"></i>
-                        Rp 25rb - 50rb
-                    </button>
-                    <button class="option-btn" onclick="selectWizardValue('budget', '$$$', 2)">
-                        <i class="fas fa-wallet"></i>
-                        Rp 50rb - 100rb
-                    </button>
-                    <button class="option-btn" onclick="selectWizardValue('budget', '$$$$', 2)">
-                        <i class="fas fa-wallet"></i>
-                        &gt; Rp 100rb
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 3: Vibe Selection -->
-            <div class="wizard-step" id="step-3">
-                <h4 class="step-title">3. Vibes / Suasana Kafe yang Dicari</h4>
-                <div class="options-list">
-                    <button class="option-btn" onclick="selectWizardValue('suasana', 'Work-friendly', 3)">
-                        <i class="fas fa-laptop-code"></i>
-                        Work-friendly (Nugas)
-                    </button>
-                    <button class="option-btn" onclick="selectWizardValue('suasana', 'Aesthetic', 3)">
-                        <i class="fas fa-camera"></i>
-                        Aesthetic (Foto-foto)
-                    </button>
-                    <button class="option-btn" onclick="selectWizardValue('suasana', 'Cozy', 3)">
-                        <i class="fas fa-couch"></i>
-                        Cozy (Santai)
-                    </button>
-                    <button class="option-btn" onclick="selectWizardValue('suasana', 'Minimalist', 3)">
-                        <i class="fas fa-border-none"></i>
-                        Minimalist (Tenang)
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 4: Facilities Selection (Multi-select) -->
-            <div class="wizard-step" id="step-4">
-                <h4 class="step-title">4. Fasilitas Wajib (Pilih beberapa jika perlu)</h4>
-                <div class="options-list" style="margin-bottom: 1rem;">
-                    <button class="option-btn fac-option" data-id="WiFi Cepat" onclick="toggleWizardFacility('WiFi Cepat')">
-                        <i class="fas fa-wifi"></i>
-                        WiFi Cepat
-                    </button>
-                    <button class="option-btn fac-option" data-id="Power Outlet" onclick="toggleWizardFacility('Power Outlet')">
-                        <i class="fas fa-plug"></i>
-                        Colokan Listrik
-                    </button>
-                    <button class="option-btn fac-option" data-id="Outdoor Seating" onclick="toggleWizardFacility('Outdoor Seating')">
-                        <i class="fas fa-sun"></i>
-                        Area Outdoor
-                    </button>
-                    <button class="option-btn fac-option" data-id="Smoking Area" onclick="toggleWizardFacility('Smoking Area')">
-                        <i class="fas fa-smoking"></i>
-                        Area Merokok
-                    </button>
-                </div>
-                
-                <div style="text-align: right; margin-top: 1.5rem;">
-                    <button class="btn btn-primary" onclick="submitWizard()" style="background: var(--coffee-dark); border-radius: 50px; padding: 0.75rem 1.75rem; font-weight: 700;">
-                        Cari Rekomendasi
-=======
         {{-- CTA Section Redesign --}}
         <section style="margin-bottom: 2rem;">
             <div class="cta-section-modern">
                 <h2 class="cta-title-redesign">Siap Menemukan Tempat Nongkrong Baru?</h2>
-                <p class="cta-subtitle-redesign">Daftarkan akun gratis untuk membookmark kafe favorit Anda dan menulis
+                <p class="cta-subtitle-redesign">Daftarkan akun gratis untuk membookmark kafe ke wishlist Anda dan menulis
                     review.</p>
                 @guest
                     <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
@@ -1483,7 +1338,6 @@
                     <a href="{{ route('cafes.index') }}" class="btn btn-lg"
                         style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
                         Jelajahi Kafe Sekarang
->>>>>>> 7fd2997f90896e75346791e39b0ba530ffcf7758
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 @endguest
@@ -1614,7 +1468,6 @@
                     <h4 class="step-title" style="margin-bottom: 1rem;">Rekomendasi Kafe Terbaik Untukmu:</h4>
 
                     <div class="result-container" id="wizard-result-card">
-                        <!-- Dynamic Result Content will be injected here -->
                     </div>
 
                     <div style="display: flex; gap: 1rem; justify-content: flex-end;">
@@ -1645,272 +1498,246 @@
     </div>
 @endsection
 
-@push('scripts')
-    <script>
-        // AJAX Bookmark Favorites
-        function toggleFavorite(button, cafeId) {
-            button.disabled = true;
-            fetch(`/cafes/${cafeId}/favorite`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                    'Accept': 'application/json'
-                }
-            })
-                .then(response => {
-                    if (response.status === 401) {
-                        window.location.href = "{{ route('login') }}";
-                        return;
+            @push('scripts')
+                <script>
+                    // AJAX Bookmark Favorites
+                    function toggleFavorite(button, cafeId) {
+                        button.disabled = true;
+                        fetch(`/cafes/${cafeId}/favorite`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                                'Accept': 'application/json'
+                            }
+                        })
+                            .then(response => {
+                                if (response.status === 401) {
+                                    window.location.href = "{{ route('login') }}";
+                                    return;
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                if (data) {
+                                    const icon = button.querySelector('i');
+                                    if (data.active) {
+                                        button.classList.add('active');
+                                        icon.className = 'fas fa-heart text-red-500';
+                                    } else {
+                                        button.classList.remove('active');
+                                        icon.className = 'far fa-heart';
+                                    }
+                                }
+                            })
+                            .catch(err => console.error(err))
+                            .finally(() => {
+                                button.disabled = false;
+                            });
                     }
-                    return response.json();
-                })
-                .then(data => {
-                    if (data) {
-                        const icon = button.querySelector('i');
-                        if (data.active) {
-                            button.classList.add('active');
-                            icon.className = 'fas fa-heart text-red-500';
-                        } else {
-                            button.classList.remove('active');
-                            icon.className = 'far fa-heart';
+
+                    function promptLogin() {
+                        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
+                            window.location.href = "{{ route('login') }}";
                         }
                     }
-                })
-                .catch(err => console.error(err))
-                .finally(() => {
-                    button.disabled = false;
-                });
-        }
 
-        function promptLogin() {
-            if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
-                window.location.href = "{{ route('login') }}";
-            }
-<<<<<<< HEAD
-            return response.json();
-        })
-        .then(data => {
-            if (data) {
-                const icon = button.querySelector('i');
-                if (data.active) {
-                    button.classList.add('active');
-                    icon.className = 'fas fa-heart text-red-500';
-                } else {
-                    button.classList.remove('active');
-                    icon.className = 'far fa-heart';
-                }
-            }
-        })
-        .catch(err => console.error(err))
-        .finally(() => {
-            button.disabled = false;
-        });
-    }
+                    // Recommendation Wizard Logic
+                        let wizardData = {
+                            city: '',
+                            budget: '',
+                            suasana: '',
+                            facilities: []
+                        };
+                        let currentWizardStep = 1;
 
-    function promptLogin() {
-        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe ke wishlist. Ingin login sekarang?')) {
-            window.location.href = "{{ route('login') }}";
-=======
->>>>>>> 7fd2997f90896e75346791e39b0ba530ffcf7758
-        }
+                        function openWizard() {
+                            document.getElementById('recommendWizard').classList.add('show');
+                            restartWizard();
+                        }
 
-        // Recommendation Wizard Logic
-        let wizardData = {
-            city: '',
-            budget: '',
-            suasana: '',
-            facilities: []
-        };
-        let currentWizardStep = 1;
+                        function closeWizard() {
+                            document.getElementById('recommendWizard').classList.remove('show');
+                        }
 
-        function openWizard() {
-            document.getElementById('recommendWizard').classList.add('show');
-            restartWizard();
-        }
+                        function selectWizardValue(field, value, step) {
+                            wizardData[field] = value;
 
-        function closeWizard() {
-            document.getElementById('recommendWizard').classList.remove('show');
-        }
+                            // Highlight selection
+                            const stepDiv = document.getElementById(`step-${step}`);
+                            const buttons = stepDiv.querySelectorAll('.option-btn');
+                            buttons.forEach(btn => {
+                                if (btn.innerText.includes(value) || btn.innerHTML.includes(value)) {
+                                    btn.classList.add('selected');
+                                } else {
+                                    btn.classList.remove('selected');
+                                }
+                            });
 
-        function selectWizardValue(field, value, step) {
-            wizardData[field] = value;
+                            // Automatically go to next step
+                            setTimeout(() => {
+                                goToStep(step + 1);
+                            }, 300);
+                        }
 
-            // Highlight selection
-            const stepDiv = document.getElementById(`step-${step}`);
-            const buttons = stepDiv.querySelectorAll('.option-btn');
-            buttons.forEach(btn => {
-                if (btn.innerText.includes(value) || btn.innerHTML.includes(value)) {
-                    btn.classList.add('selected');
-                } else {
-                    btn.classList.remove('selected');
-                }
-            });
+                        function toggleWizardFacility(facName) {
+                            const index = wizardData.facilities.indexOf(facName);
+                            const optionBtn = document.querySelector(`.fac-option[data-id="${facName}"]`);
 
-            // Automatically go to next step
-            setTimeout(() => {
-                goToStep(step + 1);
-            }, 300);
-        }
+                            if (index > -1) {
+                                wizardData.facilities.splice(index, 1);
+                                optionBtn.classList.remove('selected');
+                            } else {
+                                wizardData.facilities.push(facName);
+                                optionBtn.classList.add('selected');
+                            }
+                        }
 
-        function toggleWizardFacility(facName) {
-            const index = wizardData.facilities.indexOf(facName);
-            const optionBtn = document.querySelector(`.fac-option[data-id="${facName}"]`);
+                        function goToStep(step) {
+                            // Hide all steps
+                            document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
 
-            if (index > -1) {
-                wizardData.facilities.splice(index, 1);
-                optionBtn.classList.remove('selected');
-            } else {
-                wizardData.facilities.push(facName);
-                optionBtn.classList.add('selected');
-            }
-        }
+                            currentWizardStep = step;
 
-        function goToStep(step) {
-            // Hide all steps
-            document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
+                            if (step <= 4) {
+                                document.getElementById(`step-${step}`).classList.add('active');
+                                // Update progress dots
+                                document.querySelectorAll('.progress-dot').forEach((dot, idx) => {
+                                    if (idx + 1 === step) {
+                                        dot.classList.add('active');
+                                    } else {
+                                        dot.classList.remove('active');
+                                    }
+                                });
+                                document.getElementById('wizardFooter').style.display = 'flex';
+                                document.getElementById('prevBtn').style.display = step > 1 ? 'block' : 'none';
+                            } else if (step === 'loading') {
+                                document.getElementById('step-loading').classList.add('active');
+                                document.getElementById('wizardFooter').style.display = 'none';
+                            } else if (step === 'results') {
+                                document.getElementById('step-results').classList.add('active');
+                                document.getElementById('wizardFooter').style.display = 'none';
+                            }
+                        }
 
-            currentWizardStep = step;
+                        function prevStep() {
+                            if (currentWizardStep > 1) {
+                                goToStep(currentWizardStep - 1);
+                            }
+                        }
 
-            if (step <= 4) {
-                document.getElementById(`step-${step}`).classList.add('active');
-                // Update progress dots
-                document.querySelectorAll('.progress-dot').forEach((dot, idx) => {
-                    if (idx + 1 === step) {
-                        dot.classList.add('active');
-                    } else {
-                        dot.classList.remove('active');
-                    }
-                });
-                document.getElementById('wizardFooter').style.display = 'flex';
-                document.getElementById('prevBtn').style.display = step > 1 ? 'block' : 'none';
-            } else if (step === 'loading') {
-                document.getElementById('step-loading').classList.add('active');
-                document.getElementById('wizardFooter').style.display = 'none';
-            } else if (step === 'results') {
-                document.getElementById('step-results').classList.add('active');
-                document.getElementById('wizardFooter').style.display = 'none';
-            }
-        }
+                        function restartWizard() {
+                            wizardData = {
+                                city: '',
+                                budget: '',
+                                suasana: '',
+                                facilities: []
+                            };
+                            // Reset selections classes
+                            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+                            goToStep(1);
+                        }
 
-        function prevStep() {
-            if (currentWizardStep > 1) {
-                goToStep(currentWizardStep - 1);
-            }
-        }
+                        function submitWizard() {
+                            goToStep('loading');
 
-        function restartWizard() {
-            wizardData = {
-                city: '',
-                budget: '',
-                suasana: '',
-                facilities: []
-            };
-            // Reset selections classes
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
-            goToStep(1);
-        }
+                            const loadingTexts = [
+                                "Menganalisis budget dan lokasi...",
+                                "Mengevaluasi fasilitas colokan & wifi...",
+                                "Menghitung skor kecocokan kafe..."
+                            ];
+                            let textIdx = 0;
+                            const interval = setInterval(() => {
+                                if (textIdx < loadingTexts.length) {
+                                    document.getElementById('loading-text').innerText = loadingTexts[textIdx];
+                                    textIdx++;
+                                }
+                            }, 600);
 
-        function submitWizard() {
-            goToStep('loading');
+                            // Call our FR-003 endpoint!
+                            const queryParams = new URLSearchParams({
+                                limit: 5,
+                                city: wizardData.city,
+                                budget: wizardData.budget,
+                                suasana: wizardData.suasana,
+                                fasilitas: wizardData.facilities.join(',')
+                            });
 
-            const loadingTexts = [
-                "Menganalisis budget dan lokasi...",
-                "Mengevaluasi fasilitas colokan & wifi...",
-                "Menghitung skor kecocokan kafe..."
-            ];
-            let textIdx = 0;
-            const interval = setInterval(() => {
-                if (textIdx < loadingTexts.length) {
-                    document.getElementById('loading-text').innerText = loadingTexts[textIdx];
-                    textIdx++;
-                }
-            }, 600);
+                            fetch(`/api/cafes/recommendations?${queryParams.toString()}`)
+                                .then(res => res.json())
+                                .then(res => {
+                                    clearInterval(interval);
+                                    if (res.data && res.data.length > 0) {
+                                        const bestCafe = res.data[0]; // The top match is the first item
+                                        showWizardResult(bestCafe);
+                                    } else {
+                                        document.getElementById('wizard-result-card').innerHTML = `
+                                                            <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
+                                                                <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                                                <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
+                                                            </div>
+                                                        `;
+                                        document.getElementById('wizard-result-link').style.display = 'none';
+                                        goToStep('results');
+                                    }
+                                })
+                                .catch(err => {
+                                    clearInterval(interval);
+                                    console.error(err);
+                                    goToStep(4);
+                                });
+                        }
 
-            // Call our FR-003 endpoint!
-            const queryParams = new URLSearchParams({
-                limit: 5,
-                city: wizardData.city,
-                budget: wizardData.budget,
-                suasana: wizardData.suasana,
-                fasilitas: wizardData.facilities.join(',')
-            });
+                        function showWizardResult(cafe) {
+                            const resultCard = document.getElementById('wizard-result-card');
+                            const relevance = cafe.score_relevance || 100;
 
-            fetch(`/api/cafes/recommendations?${queryParams.toString()}`)
-                .then(res => res.json())
-                .then(res => {
-                    clearInterval(interval);
-                    if (res.data && res.data.length > 0) {
-                        const bestCafe = res.data[0]; // The top match is the first item
-                        showWizardResult(bestCafe);
-                    } else {
-                        document.getElementById('wizard-result-card').innerHTML = `
-                                <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
-                                    <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-                                    <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
-                                </div>
-                            `;
-                        document.getElementById('wizard-result-link').style.display = 'none';
-                        goToStep('results');
-                    }
-                })
-                .catch(err => {
-                    clearInterval(interval);
-                    console.error(err);
-                    goToStep(4);
-                });
-        }
+                            let stars = '';
+                            const ratingNum = parseFloat(cafe.rating);
+                            for (let i = 1; i <= 5; i++) {
+                                if (i <= Math.round(ratingNum)) {
+                                    stars += '<i class="fas fa-star" style="color: #F59E0B; margin-right: 0.15rem;"></i>';
+                                } else {
+                                    stars += '<i class="far fa-star" style="color: var(--gray-300); margin-right: 0.15rem;"></i>';
+                                }
+                            }
 
-        function showWizardResult(cafe) {
-            const resultCard = document.getElementById('wizard-result-card');
-            const relevance = cafe.score_relevance || 100;
+                            resultCard.innerHTML = `
+                                                    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                                                        <div style="width: 150px; height: 110px; border-radius: 16px; overflow: hidden; background: var(--gray-200); flex-shrink: 0;">
+                                                            <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
+                                                        </div>
+                                                        <div style="flex: 1; min-width: 200px;">
+                                                            <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                                                                <div>
+                                                                    <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
+                                                                    <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
+                                                                </div>
+                                                                <span class="match-score-badge">
+                                                                    <i class="fas fa-check-circle"></i>
+                                                                    ${relevance}% Cocok
+                                                                </span>
+                                                            </div>
 
-            let stars = '';
-            const ratingNum = parseFloat(cafe.rating);
-            for (let i = 1; i <= 5; i++) {
-                if (i <= Math.round(ratingNum)) {
-                    stars += '<i class="fas fa-star" style="color: #F59E0B; margin-right: 0.15rem;"></i>';
-                } else {
-                    stars += '<i class="far fa-star" style="color: var(--gray-300); margin-right: 0.15rem;"></i>';
-                }
-            }
+                                                            <p style="font-size: 0.8125rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem;">
+                                                                <i class="fas fa-map-marker-alt"></i> ${cafe.address}, ${cafe.city}
+                                                            </p>
 
-            resultCard.innerHTML = `
-                        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
-                            <div style="width: 150px; height: 110px; border-radius: 16px; overflow: hidden; background: var(--gray-200); flex-shrink: 0;">
-                                <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
-                            </div>
-                            <div style="flex: 1; min-width: 200px;">
-                                <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-                                    <div>
-                                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
-                                        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
-                                    </div>
-                                    <span class="match-score-badge">
-                                        <i class="fas fa-check-circle"></i>
-                                        ${relevance}% Cocok
-                                    </span>
-                                </div>
+                                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                                                <span style="display: flex;">${stars}</span>
+                                                                <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
+                                                                <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                `;
 
-                                <p style="font-size: 0.8125rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem;">
-                                    <i class="fas fa-map-marker-alt"></i> ${cafe.address}, ${cafe.city}
-                                </p>
+                            // Set details link
+                            const detailLink = document.getElementById('wizard-result-link');
+                            detailLink.href = `/cafes/${cafe.id}`;
+                            detailLink.style.display = 'inline-flex';
 
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <span style="display: flex;">${stars}</span>
-                                    <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
-                                    <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-
-            // Set details link
-            const detailLink = document.getElementById('wizard-result-link');
-            detailLink.href = `/cafes/${cafe.id}`;
-            detailLink.style.display = 'inline-flex';
-
-            goToStep('results');
-        }
-    </script>
-@endpush
+                            goToStep('results');
+                        }
+                </script>
+            @endpush
