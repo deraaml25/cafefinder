@@ -102,6 +102,96 @@
     </div>
 </div>
 
+{{-- ─── Kelola Galeri Foto ─── --}}
+<div class="card" style="margin-top: 2rem;">
+    <div class="card-body">
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem;">
+            <div>
+                <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--gray-800); margin-bottom: 0.2rem;">
+                    <i class="fas fa-images" style="color: var(--primary); margin-right: 0.5rem; font-size: 0.95rem;"></i>Kelola Galeri Foto
+                </h3>
+                <p style="font-size: 0.8125rem; color: var(--gray-400); margin: 0;">{{ $cafe->galleries->count() }} foto tersedia</p>
+            </div>
+            <button onclick="document.getElementById('addGalleryForm').classList.toggle('hidden-form')"
+                    class="btn btn-primary" style="font-size: 0.875rem; padding: 0.6rem 1.25rem; border-radius: 10px;">
+                <i class="fas fa-plus" style="margin-right: 0.4rem;"></i>Tambah Foto
+            </button>
+        </div>
+
+        @if(session('gallery_success'))
+        <div class="alert alert-success" style="margin-bottom: 1.5rem;">
+            <i class="fas fa-check-circle"></i> {{ session('gallery_success') }}
+        </div>
+        @endif
+
+        <form action="{{ route('admin.gallery.store', $cafe) }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div id="addGalleryForm" class="hidden-form" style="background: var(--gray-50); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem; border: 1px solid var(--gray-100);">
+                <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--gray-700); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.05em;">Upload Foto Baru</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end;">
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label" style="font-size: 0.8rem;">Pilih Foto * <span style="color: var(--gray-400);">(maks 5 foto, max 5MB per foto)</span></label>
+                        <input type="file" name="images[]" class="form-control" accept="image/*" multiple required>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label" style="font-size: 0.8rem;">Caption <span style="color: var(--gray-400);">(opsional)</span></label>
+                        <input type="text" name="captions[]" class="form-control" placeholder="Deskripsi foto (opsional)">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="font-size: 0.875rem; padding: 0.6rem 1.25rem; border-radius: 10px;">
+                        <i class="fas fa-upload" style="margin-right: 0.3rem;"></i>Upload
+                    </button>
+                    <button type="button" class="btn btn-secondary" style="font-size: 0.875rem; padding: 0.6rem 1.25rem; border-radius: 10px;" onclick="document.getElementById('addGalleryForm').classList.add('hidden-form')">
+                        Batal
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        @if($cafe->galleries->count() > 0)
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem;">
+            @foreach($cafe->galleries as $gallery)
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--gray-100); position: relative;">
+                <img src="{{ Storage::url($gallery->image) }}" alt="{{ $gallery->caption ?: $cafe->name }}" style="width: 100%; height: 140px; object-fit: cover;">
+                @if($gallery->caption)
+                <div style="padding: 0.4rem 0.6rem; font-size: 0.75rem; color: var(--gray-600); background: var(--gray-50); font-weight: 600;">{{ $gallery->caption }}</div>
+                @endif
+                <div style="padding: 0.4rem; display: flex; gap: 0.35rem; border-top: 1px solid var(--gray-100); background: var(--gray-50);">
+                    <form action="{{ route('admin.gallery.up', [$cafe, $gallery]) }}" method="POST" style="flex: 1;">
+                        @csrf
+                        <button type="submit" class="btn btn-secondary" style="font-size: 0.7rem; padding: 0.3rem; border-radius: 6px; width: 100%;" title="Naikkan">
+                            <i class="fas fa-arrow-up"></i>
+                        </button>
+                    </form>
+                    <form action="{{ route('admin.gallery.down', [$cafe, $gallery]) }}" method="POST" style="flex: 1;">
+                        @csrf
+                        <button type="submit" class="btn btn-secondary" style="font-size: 0.7rem; padding: 0.3rem; border-radius: 6px; width: 100%;" title="Turunkan">
+                            <i class="fas fa-arrow-down"></i>
+                        </button>
+                    </form>
+                    <form action="{{ route('admin.gallery.destroy', [$cafe, $gallery]) }}" method="POST" style="flex: 1;" onsubmit="return confirm('Hapus foto ini?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="btn" style="font-size: 0.7rem; padding: 0.3rem; border-radius: 6px; width: 100%; background: rgba(239,68,68,0.08); color: #DC2626; border: none;" title="Hapus">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            @endforeach
+        </div>
+        @else
+        <div style="text-align: center; padding: 3rem 1rem; color: var(--gray-400);">
+            <i class="fas fa-camera" style="font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.2;"></i>
+            <p style="font-weight: 600; color: var(--gray-500);">Belum ada foto di galeri</p>
+            <p style="font-size: 0.875rem;">Klik "Tambah Foto" untuk mengunggah foto ke galeri kafe ini.</p>
+        </div>
+        @endif
+
+    </div>
+</div>
+
 {{-- ─── Kelola Menu ─── --}}
 <div class="card" style="margin-top: 2rem;">
     <div class="card-body">

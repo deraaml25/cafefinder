@@ -10,6 +10,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CafeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\CafeGalleryController;
 
 use App\Http\Controllers\Public\FavoriteController;
 use App\Http\Controllers\Public\ChatbotController;
@@ -58,6 +59,13 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
         'update' => 'admin.cafes.update',
         'destroy' => 'admin.cafes.destroy',
     ])->withTrashed(['show']);
+
+    // Gallery management
+    Route::post('/cafes/{cafe}/gallery', [CafeGalleryController::class, 'store'])->name('admin.gallery.store');
+    Route::post('/cafes/{cafe}/gallery/order', [CafeGalleryController::class, 'updateOrder'])->name('admin.gallery.order');
+    Route::post('/cafes/{cafe}/gallery/{gallery}/up', [CafeGalleryController::class, 'moveUp'])->name('admin.gallery.up');
+    Route::post('/cafes/{cafe}/gallery/{gallery}/down', [CafeGalleryController::class, 'moveDown'])->name('admin.gallery.down');
+    Route::delete('/cafes/{cafe}/gallery/{gallery}', [CafeGalleryController::class, 'destroy'])->name('admin.gallery.destroy');
 
     Route::resource('/reviews', AdminReviewController::class)->parameters(['reviews' => 'review'])->names([
         'index' => 'admin.reviews.index',

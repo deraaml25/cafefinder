@@ -99,6 +99,7 @@ class CafeController extends Controller
     {
         $facilities = Facility::all();
         $selectedFacilities = $cafe->facilities->pluck('id')->toArray();
+        $cafe->load(['facilities', 'galleries']);
         return view('admin.cafes.edit', compact('cafe', 'facilities', 'selectedFacilities'));
     }
 
