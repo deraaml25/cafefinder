@@ -35,15 +35,20 @@ class AuthController extends Controller
             ])->onlyInput('email');
         }
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
 
+            // Update last_login_at
+            $user = Auth::user();
+            $user->last_login_at = now();
+            $user->save();
+
             ActivityLog::record(
                 'login',
-                Auth::id(),
+                $user->id,
                 User::class,
-                Auth::id()
+                $user->id
             );
 
             return redirect()->intended('/');
@@ -63,13 +68,25 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
+        // Rate limiting: max 3 percobaan registrasi per menit per IP
+        $throttleKey = 'register|' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 3)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()->withErrors([
+                'email' => "Terlalu banyak percobaan registrasi. Silakan coba lagi dalam {$seconds} detik.",
+            ])->onlyInput('name', 'email');
+        }
+
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
+            'name' => 'required|string|min:2|max:255',
+            'email' => 'required|email:rfc,dns|unique:users,email',
             'password' => [
                 'required',
                 'string',
                 'min:8',
+                'max:255',
                 'confirmed',
                 'regex:/[A-Z]/',      // min 1 huruf kapital
                 'regex:/[a-z]/',      // min 1 huruf kecil
@@ -77,16 +94,33 @@ class AuthController extends Controller
                 'regex:/[@$!%*#?&^]/',// min 1 simbol
             ],
         ], [
+            'name.required' => 'Nama wajib diisi.',
+            'name.min' => 'Nama minimal 2 karakter.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah terdaftar.',
+            'password.required' => 'Password wajib diisi.',
             'password.min' => 'Password minimal 8 karakter.',
+            'password.max' => 'Password maksimal 255 karakter.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
             'password.regex' => 'Password harus mengandung huruf kapital, huruf kecil, angka, dan simbol (@$!%*#?&^).',
         ]);
 
-        User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
-            'role' => 'member',
-        ]);
+        try {
+            $user = User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => Hash::make($validated['password']),
+                'role' => 'member',
+            ]);
+
+            // Bersihkan rate limiter setelah berhasil
+            RateLimiter::clear($throttleKey);
+        } catch (\Exception $e) {
+            // Jika gagal, reset rate limiter agar user bisa coba lagi
+            RateLimiter::clear($throttleKey);
+            throw $e;
+        }
 
         return redirect()->route('login')->with('success', 'Registrasi berhasil! Silakan login.');
     }

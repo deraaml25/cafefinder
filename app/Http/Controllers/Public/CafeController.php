@@ -54,59 +54,6 @@ class CafeController extends Controller
             $query->whereIn('city', $request->cities);
         }
 
-        // Filter by operational hours
-        if ($request->has('operational_hours') && is_array($request->operational_hours)) {
-            $hoursFilters = $request->operational_hours;
-            $query->where(function($q) use ($hoursFilters) {
-                foreach ($hoursFilters as $filter) {
-                    if ($filter === 'open_now') {
-                        $currentTime = now('Asia/Jakarta')->format('H:i');
-                        $q->orWhere(function($subQ) use ($currentTime) {
-                            $subQ->whereNotNull('opening_hours')
-                                 ->whereRaw("
-                                    CASE 
-                                        WHEN opening_hours LIKE '%24 jam%' OR opening_hours LIKE '%24 Jam%' OR opening_hours = '00:00 - 24:00' THEN 1
-                                        WHEN opening_hours LIKE '%-%' THEN
-                                            CASE 
-                                                WHEN SUBSTRING_INDEX(opening_hours, ' - ', -1) >= SUBSTRING_INDEX(opening_hours, ' - ', 1) THEN
-                                                    ? >= SUBSTRING_INDEX(opening_hours, ' - ', 1) AND ? <= SUBSTRING_INDEX(opening_hours, ' - ', -1)
-                                                ELSE
-                                                    ? >= SUBSTRING_INDEX(opening_hours, ' - ', 1) OR ? <= SUBSTRING_INDEX(opening_hours, ' - ', -1)
-                                            END
-                                        ELSE 0
-                                    END
-                                 ", [$currentTime, $currentTime, $currentTime, $currentTime]);
-                        });
-                    }
-                    
-                    if ($filter === 'open_24') {
-                        $q->orWhere('opening_hours', 'like', '%24 jam%')
-                          ->orWhere('opening_hours', 'like', '%24 Jam%')
-                          ->orWhere('opening_hours', 'like', '%24Hour%')
-                          ->orWhere('opening_hours', '00:00 - 24:00');
-                    }
-                    
-                    if ($filter === 'open_early') {
-                        $q->orWhere(function($subQ) {
-                            $subQ->whereNotNull('opening_hours')
-                                 ->whereRaw("SUBSTRING_INDEX(opening_hours, ' - ', 1) <= '09:00'");
-                        });
-                    }
-                    
-                    if ($filter === 'close_late') {
-                        $q->orWhere(function($subQ) {
-                            $subQ->whereNotNull('opening_hours')
-                                 ->whereRaw("
-                                    SUBSTRING_INDEX(opening_hours, ' - ', -1) >= '22:00' 
-                                    OR SUBSTRING_INDEX(opening_hours, ' - ', -1) < SUBSTRING_INDEX(opening_hours, ' - ', 1)
-                                    OR opening_hours LIKE '%24%'
-                                 ");
-                        });
-                    }
-                }
-            });
-        }
-
         // Filter by facilities
         if ($request->has('facilities') && is_array($request->facilities)) {
             $facilityIds = $request->facilities;
@@ -119,14 +66,7 @@ class CafeController extends Controller
 
         // Filter by price range (budget)
         if ($request->has('price_range') && $request->price_range) {
-            $budgetMap = [
-                '$' => '<Rp25.000',
-                '$$' => 'Rp25.000-Rp50.000',
-                '$$$' => 'Rp50.000-Rp100.000',
-                '$$$$' => '>Rp100.000',
-            ];
-            $dbBudget = $budgetMap[$request->price_range] ?? $request->price_range;
-            $query->where('price_range', $dbBudget);
+            $query->where('price_range', $request->price_range);
         }
 
         // Filter by vibe
@@ -152,19 +92,20 @@ class CafeController extends Controller
             'Rp50.000-Rp100.000' => 3,
             '>Rp100.000' => 4,
         ];
+        $allowedSorts = ['latest', 'rating', 'reviews', 'price_low', 'price_high'];
         
         switch ($sort) {
             case 'rating':
-                $query->orderByDesc('average_rating');
+                $query->orderByDesc('average_rating')->orderByDesc('review_count');
                 break;
             case 'reviews':
                 $query->orderByDesc('review_count');
                 break;
             case 'price_low':
-                $query->orderByRaw("FIELD(price_range, '<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000')");
+                $query->orderByRaw("FIELD(price_range, '<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000') ASC");
                 break;
             case 'price_high':
-                $query->orderByRaw("FIELD(price_range, '>Rp100.000', 'Rp50.000-Rp100.000', 'Rp25.000-Rp50.000', '<Rp25.000')");
+                $query->orderByRaw("FIELD(price_range, '>Rp100.000', 'Rp50.000-Rp100.000', 'Rp25.000-Rp50.000', '<Rp25.000') ASC");
                 break;
             default:
                 $query->latest();
@@ -253,10 +194,17 @@ class CafeController extends Controller
 
     public function show($id)
     {
-        $cafe = Cafe::with(['facilities', 'reviews.user', 'menuItems'])->findOrFail($id);
-
-        if ($cafe->status !== 'active' && !auth()->check()) {
-            abort(404);
+        // Untuk user biasa, hanya tampilkan cafe yang aktif
+        if (auth()->guest() || !auth()->user()->isAdmin()) {
+            $cafe = Cafe::where('id', $id)
+                ->where('status', 'active')
+                ->with(['facilities', 'reviews.user'])
+                ->firstOrFail();
+        } else {
+            // Admin bisa melihat semua cafe (termasuk yang soft-deleted)
+            $cafe = Cafe::withTrashed()
+                ->with(['facilities', 'reviews.user'])
+                ->findOrFail($id);
         }
 
         return view('public.cafes.show', compact('cafe'));

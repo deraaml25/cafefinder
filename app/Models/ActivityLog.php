@@ -31,7 +31,8 @@ class ActivityLog extends Model
         ?string $subjectType = null,
         ?int $subjectId = null,
         array $properties = []
-    ): self {
+    ): ?self {
+        // Skip logging for guests without user_id — still log with null user_id
         return self::create([
             'user_id'      => $userId,
             'action'       => $action,

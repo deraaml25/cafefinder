@@ -774,9 +774,9 @@ body {
                 <i class="fas fa-share-alt"></i> Bagikan
             </button>
             @auth
-            <button class="action-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" id="detailFavBtn" onclick="toggleDetailFavorite({{ $cafe->id }})">
-                <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark" id="detailFavIcon"></i> 
-                <span id="detailFavText">{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'Tersimpan' : 'Simpan' }}</span>
+            <button class="action-btn {{ Auth::user()->favorites->contains($cafe->id) ? 'active' : '' }}" id="detailFavBtn" onclick="toggleDetailFavorite({{ $cafe->id }})">
+                <i class="{{ Auth::user()->favorites->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark" id="detailFavIcon"></i> 
+                <span id="detailFavText">{{ Auth::user()->favorites->contains($cafe->id) ? 'Tersimpan' : 'Simpan' }}</span>
             </button>
             @else
             <button class="action-btn" onclick="promptLogin()">
