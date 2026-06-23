@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,9 @@
     <link rel="icon" type="image/png" href="{{ asset('icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -58,7 +61,12 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3, h4, h5, h6 {
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
             color: var(--coffee-dark);
@@ -393,10 +401,21 @@
             color: var(--gray-500);
         }
 
-        .mb-1 { margin-bottom: 0.5rem; }
-        .mb-2 { margin-bottom: 1rem; }
-        .mb-3 { margin-bottom: 1.5rem; }
-        .mb-4 { margin-bottom: 2rem; }
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 2rem;
+        }
 
         .d-flex {
             display: flex;
@@ -410,10 +429,21 @@
             justify-content: space-between;
         }
 
-        .gap-1 { gap: 0.5rem; }
-        .gap-2 { gap: 1rem; }
-        .gap-3 { gap: 1.5rem; }
-        .gap-4 { gap: 2rem; }
+        .gap-1 {
+            gap: 0.5rem;
+        }
+
+        .gap-2 {
+            gap: 1rem;
+        }
+
+        .gap-3 {
+            gap: 1.5rem;
+        }
+
+        .gap-4 {
+            gap: 2rem;
+        }
 
         .fade-in {
             animation: fadeIn 0.4s ease-out;
@@ -424,6 +454,7 @@
                 opacity: 0;
                 transform: translateY(10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -488,7 +519,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .chatbot-header-title {
@@ -502,7 +533,7 @@
         .chatbot-close {
             background: transparent;
             border: none;
-            color: rgba(255,255,255,0.7);
+            color: rgba(255, 255, 255, 0.7);
             cursor: pointer;
             font-size: 1.1rem;
             transition: color 0.2s;
@@ -537,7 +568,7 @@
             align-self: flex-start;
             border-top-left-radius: 4px;
             border: 1px solid rgba(74, 52, 42, 0.05);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
         }
 
         .chat-msg.user {
@@ -642,7 +673,7 @@
             border-top-left-radius: 4px;
             align-self: flex-start;
             border: 1px solid rgba(74, 52, 42, 0.05);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
         }
 
         .typing-dot {
@@ -653,16 +684,30 @@
             animation: bounce 1.4s infinite ease-in-out both;
         }
 
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        .typing-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
 
         @keyframes bounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1.0); }
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1.0);
+            }
         }
     </style>
     @stack('styles')
 </head>
+
 <body>
     @include('layouts.partials.navbar')
 
@@ -690,51 +735,115 @@
 
     <footer style="background: var(--coffee-darker); padding: 4.5rem 0 3rem; margin-top: 5rem; color: var(--white);">
         <div class="container">
-            <div style="display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 4rem; margin-bottom: 3.5rem; flex-wrap: wrap;">
-                <div>
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-start; gap: 3rem; flex-wrap: wrap; margin-bottom: 3rem;">
+                <div style="flex: 1; min-width: 280px;">
                     <div class="d-flex align-center gap-2" style="margin-bottom: 1.25rem;">
-                        <div style="width: 38px; height: 38px; background-color: #FFFFFF; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-                            <img src="{{ asset('icon.png') }}" alt="CafeFinder" style="width: 100%; height: 100%; object-fit: contain; padding: 4px;">
+                        <div
+                            style="width: 42px; height: 42px; background-color: #FFFFFF; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                            <img src="{{ asset('icon.png') }}" alt="CafeFinder"
+                                style="width: 100%; height: 100%; object-fit: contain; padding: 5px;">
                         </div>
-                        <span style="font-weight: 800; font-size: 1.35rem; color: var(--white); letter-spacing: -0.02em;">CafeFinder</span>
+                        <span
+                            style="font-weight: 800; font-size: 1.5rem; color: var(--white); letter-spacing: -0.03em;">CafeFinder</span>
                     </div>
-                    <p style="color: var(--gray-300); font-size: 0.9375rem; max-width: 340px; line-height: 1.6;">
-                        Menghubungkan pecinta kopi dengan ruang terbaik di Indonesia. Temukan kafe ternyaman untuk nugas, kumpul, dan berkreasi.
+                    <p
+                        style="color: var(--gray-300); font-size: 0.95rem; max-width: 360px; line-height: 1.7; margin-bottom: 1.5rem;">
+                        Menghubungkan pecinta kopi dengan ruang terbaik di Indonesia. Temukan kafe ternyaman untuk
+                        nugas, kumpul, dan berkreasi.
                     </p>
-                </div>
-                <div style="display: flex; gap: 2rem; justify-content: space-around; flex-wrap: wrap;">
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <a href="#" style="color: var(--gray-300); font-size: 0.875rem; transition: color 0.2s;" onmouseover="this.style.color='var(--secondary)'" onmouseout="this.style.color='var(--gray-300)'">About Us</a>
-                        <a href="#" style="color: var(--gray-300); font-size: 0.875rem; transition: color 0.2s;" onmouseover="this.style.color='var(--secondary)'" onmouseout="this.style.color='var(--gray-300)'">Partner With Us</a>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <a href="https://www.instagram.com/pancarws?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                            style="width: 40px; height: 40px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray-300); transition: all 0.3s ease; text-decoration: none;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.12)'; this.style.color='var(--white)'; this.style.borderColor='rgba(255,255,255,0.2)';"
+                            onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='var(--gray-300)'; this.style.borderColor='rgba(255,255,255,0.1)';">
+                            <i class="fas fa-globe"></i>
+                        </a>
+                        <a href="https://www.instagram.com/pancarws?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                            style="width: 40px; height: 40px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray-300); transition: all 0.3s ease; text-decoration: none;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.12)'; this.style.color='var(--white)'; this.style.borderColor='rgba(255,255,255,0.2)';"
+                            onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='var(--gray-300)'; this.style.borderColor='rgba(255,255,255,0.1)';">
+                            <i class="fas fa-share-alt"></i>
+                        </a>
+                        <a href="https://www.instagram.com/pancarws?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                            style="width: 40px; height: 40px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray-300); transition: all 0.3s ease; text-decoration: none;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.12)'; this.style.color='var(--white)'; this.style.borderColor='rgba(255,255,255,0.2)';"
+                            onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='var(--gray-300)'; this.style.borderColor='rgba(255,255,255,0.1)';">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.instagram.com/pancarws?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                            style="width: 40px; height: 40px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray-300); transition: all 0.3s ease; text-decoration: none;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.12)'; this.style.color='var(--white)'; this.style.borderColor='rgba(255,255,255,0.2)';"
+                            onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='var(--gray-300)'; this.style.borderColor='rgba(255,255,255,0.1)';">
+                            <i class="fab fa-twitter"></i>
+                        </a>
                     </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <a href="#" style="color: var(--gray-300); font-size: 0.875rem; transition: color 0.2s;" onmouseover="this.style.color='var(--secondary)'" onmouseout="this.style.color='var(--gray-300)'">Privacy Policy</a>
-                        <a href="#" style="color: var(--gray-300); font-size: 0.875rem; transition: color 0.2s;" onmouseover="this.style.color='var(--secondary)'" onmouseout="this.style.color='var(--gray-300)'">Terms of Service</a>
+                </div>
+                <div style="min-width: 200px;">
+                    <h4
+                        style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--white); margin-bottom: 1.25rem; opacity: 0.9;">
+                        Quick Links</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+                        <a href="/"
+                            style="color: var(--gray-300); font-size: 0.9rem; text-decoration: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 0.5rem;"
+                            onmouseover="this.style.color='var(--white)'; this.style.paddingLeft='5px';"
+                            onmouseout="this.style.color='var(--gray-300)'; this.style.paddingLeft='0';">
+                            <i class="fas fa-home" style="font-size: 0.7rem; opacity: 0.5;"></i> Home
+                        </a>
+                        <a href="/cafes"
+                            style="color: var(--gray-300); font-size: 0.9rem; text-decoration: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 0.5rem;"
+                            onmouseover="this.style.color='var(--white)'; this.style.paddingLeft='5px';"
+                            onmouseout="this.style.color='var(--gray-300)'; this.style.paddingLeft='0';">
+                            <i class="fas fa-store" style="font-size: 0.7rem; opacity: 0.5;"></i> Explore Cafes
+                        </a>
+                        <a href="/favorit"
+                            style="color: var(--gray-300); font-size: 0.9rem; text-decoration: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 0.5rem;"
+                            onmouseover="this.style.color='var(--white)'; this.style.paddingLeft='5px';"
+                            onmouseout="this.style.color='var(--gray-300)'; this.style.paddingLeft='0';">
+                            <i class="fas fa-heart" style="font-size: 0.7rem; opacity: 0.5;"></i> Favorites
+                        </a>
                     </div>
                 </div>
-                <div style="display: flex; gap: 1rem; justify-content: flex-end; align-items: flex-start;">
-                    <a href="#" style="width: 42px; height: 42px; background: rgba(255,255,255,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
-                        <i class="fas fa-globe"></i>
-                    </a>
-                    <a href="#" style="width: 42px; height: 42px; background: rgba(255,255,255,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
-                        <i class="fas fa-share-alt"></i>
-                    </a>
+                <div style="min-width: 200px;">
+                    <h4
+                        style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--white); margin-bottom: 1.25rem; opacity: 0.9;">
+                        Contact</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <span
+                            style="color: var(--gray-300); font-size: 0.9rem; display: inline-flex; align-items: flex-start; gap: 0.6rem;">
+                            <i class="fas fa-envelope" style="font-size: 0.8rem; margin-top: 0.2rem; opacity: 0.5;"></i>
+                            hello@cafe finder.co.id
+                        </span>
+                        <span
+                            style="color: var(--gray-300); font-size: 0.9rem; display: inline-flex; align-items: flex-start; gap: 0.6rem;">
+                            <i class="fas fa-map-marker-alt"
+                                style="font-size: 0.8rem; margin-top: 0.2rem; opacity: 0.5;"></i>
+                            Jakarta, Indonesia
+                        </span>
+                    </div>
                 </div>
             </div>
-            <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; align-items: center;">
-                <p style="color: var(--gray-400); font-size: 0.8125rem;">&copy; {{ date('Y') }} CafeFinder. All rights reserved. Crafted with passion for the coffee community.</p>
+            <div
+                style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <p style="color: var(--gray-400); font-size: 0.8125rem;">&copy; {{ date('Y') }} CafeFinder. All rights
+                    reserved.</p>
+                <div
+                    style="display: flex; align-items: center; gap: 0.4rem; color: var(--gray-400); font-size: 0.8125rem;">
+                    Made with <i class="fas fa-coffee" style="color: var(--secondary); margin: 0 0.2rem;"></i> for
+                    coffee lovers
+                </div>
             </div>
         </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.alert').forEach(function(alert) {
-                setTimeout(function() {
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.alert').forEach(function (alert) {
+                setTimeout(function () {
                     alert.style.opacity = '0';
                     alert.style.transform = 'translateY(-10px)';
                     alert.style.transition = 'all 0.3s ease';
-                    setTimeout(function() { alert.remove(); }, 300);
+                    setTimeout(function () { alert.remove(); }, 300);
                 }, 5000);
             });
         });
@@ -893,4 +1002,5 @@ Saya bisa membantu Anda mencari kafe terbaik di Purwokerto dan Purbalingga berda
     </script>
     @stack('scripts')
 </body>
+
 </html>
