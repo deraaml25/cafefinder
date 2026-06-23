@@ -755,8 +755,13 @@
             </div>
 
             {{-- Pagination --}}
+<<<<<<< HEAD
             <div style="margin-top: 4rem; display: flex; justify-content: center;">
                 {{ $cafes->links() }}
+=======
+            <div style="margin-top: 3rem;">
+                {{ $cafes->links('vendor.pagination.custom') }}
+>>>>>>> origin/admin
             </div>
         </main>
     </div>

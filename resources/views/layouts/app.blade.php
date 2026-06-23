@@ -316,47 +316,63 @@
             border-bottom: none;
         }
 
+        /* Pagination Styles (Clean Version) */
+        .pagination-container {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .pagination-info {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            margin-bottom: 1.25rem;
+            font-weight: 500;
+        }
+
         .pagination {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.375rem;
-            margin-top: 2rem;
+            gap: 0.5rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
-        .pagination a,
-        .pagination span {
+        .page-link {
             display: flex;
             align-items: center;
             justify-content: center;
             min-width: 40px;
             height: 40px;
-            padding: 0 0.75rem;
-            border-radius: 10px;
+            padding: 0 0.875rem;
+            border-radius: 12px !important;
             font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .pagination a {
-            background: var(--white);
+            font-weight: 600;
             color: var(--gray-600);
+            background: var(--white);
             border: 1px solid var(--gray-200);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .pagination a:hover {
+        .page-link:hover {
             background: var(--gray-50);
-            border-color: var(--gray-300);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
         }
 
-        .pagination .active {
-            background: var(--primary);
+        .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: var(--white);
             border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(74, 52, 42, 0.2);
         }
 
-        .pagination .disabled {
-            opacity: 0.4;
+        .page-item.disabled .page-link {
+            background: var(--gray-50);
+            color: var(--gray-300);
+            border-color: var(--gray-200);
             pointer-events: none;
         }
 
