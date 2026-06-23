@@ -89,7 +89,6 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::post('/cafes/{cafe}/gallery/{gallery}/up', [CafeGalleryController::class, 'moveUp'])->name('admin.gallery.up');
     Route::post('/cafes/{cafe}/gallery/{gallery}/down', [CafeGalleryController::class, 'moveDown'])->name('admin.gallery.down');
     Route::delete('/cafes/{cafe}/gallery/{gallery}', [CafeGalleryController::class, 'destroy'])->name('admin.gallery.destroy');
->>>>>>> 42b2b6a1ab714d0eaf70a4f7fff41b7ceff4826d
 
     Route::resource('/reviews', AdminReviewController::class)->parameters(['reviews' => 'review'])->names([
         'index' => 'admin.reviews.index',
