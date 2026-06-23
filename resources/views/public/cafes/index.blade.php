@@ -79,10 +79,9 @@
     margin-bottom: 1.15rem;
 }
 
-/* Budget Selector */
 .budget-selector {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 0.5rem;
 }
 
@@ -318,7 +317,7 @@
 }
 
 .cafe-card-fav-btn.active i {
-    color: var(--danger) !important;
+    color: var(--primary) !important;
 }
 
 .cafe-card-body {
@@ -378,6 +377,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     padding-top: 1rem;
     border-top: 1px solid rgba(74, 52, 42, 0.05);
     margin-top: auto;
@@ -386,6 +387,7 @@
 .cafe-card-facilities {
     display: flex;
     gap: 0.35rem;
+    flex-wrap: wrap;
 }
 
 .cafe-card-facility {
@@ -396,6 +398,7 @@
     color: var(--coffee-dark);
     font-weight: 700;
     border: 1px solid rgba(74, 52, 42, 0.02);
+    white-space: nowrap;
 }
 
 /* Refined filter dotted card helper */
@@ -616,10 +619,10 @@
                     <h4 class="filter-section-title">Anggaran</h4>
                     <div class="budget-selector">
                         <input type="hidden" name="price_range" id="priceRangeInput" value="{{ request('price_range') }}">
-                        <button type="button" class="budget-btn {{ request('price_range') === '$' ? 'active' : '' }}" onclick="selectBudget('$')">$</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === '$$' ? 'active' : '' }}" onclick="selectBudget('$$')">$$</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === '$$$' ? 'active' : '' }}" onclick="selectBudget('$$$')">$$$</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === '$$$$' ? 'active' : '' }}" onclick="selectBudget('$$$$')">$$$$</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$' ? 'active' : '' }}" onclick="selectBudget('$')">Rp. 10rb - 25rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$' ? 'active' : '' }}" onclick="selectBudget('$$')">Rp. 25rb - 50rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$$' ? 'active' : '' }}" onclick="selectBudget('$$$')">Rp. 50rb - 100rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$$$' ? 'active' : '' }}" onclick="selectBudget('$$$$')">> Rp. 100rb</button>
                     </div>
                 </div>
 
@@ -696,15 +699,15 @@
                 <div class="cafe-card">
                     <div class="cafe-card-image" onclick="window.location.href='{{ route('cafes.show', $cafe) }}'" style="cursor: pointer;">
                         <img src="{{ $cafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $cafe->name }}">
-                        <div class="cafe-card-badge">{{ $cafe->price_range }}</div>
+                        <div class="cafe-card-badge">{{ $cafe->formatted_price_range }}</div>
                         
                         @auth
                         <button class="cafe-card-fav-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" onclick="event.stopPropagation(); toggleFavorite(this, {{ $cafe->id }})">
-                            <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-heart"></i>
+                            <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark"></i>
                         </button>
                         @else
                         <button class="cafe-card-fav-btn" onclick="event.stopPropagation(); promptLogin()">
-                            <i class="far fa-heart"></i>
+                            <i class="far fa-bookmark"></i>
                         </button>
                         @endauth
                     </div>
@@ -727,7 +730,7 @@
                                     <span class="cafe-card-facility" title="{{ $fac->name }}">{{ $fac->name }}</span>
                                 @endforeach
                             </div>
-                            <div style="font-size: 0.65rem; font-weight:700; color:var(--primary); background:rgba(74, 52, 42, 0.05); padding:0.25rem 0.5rem; border-radius:4px;">
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--primary); background: rgba(74, 52, 42, 0.08); padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid rgba(74, 52, 42, 0.05); white-space: nowrap;">
                                 {{ $cafe->vibe_array[0] ?? 'Cafe' }}
                             </div>
                         </div>
@@ -819,10 +822,10 @@
                 const icon = button.querySelector('i');
                 if (data.active) {
                     button.classList.add('active');
-                    icon.className = 'fas fa-heart text-red-500';
+                    icon.className = 'fas fa-bookmark';
                 } else {
                     button.classList.remove('active');
-                    icon.className = 'far fa-heart';
+                    icon.className = 'far fa-bookmark';
                 }
             }
         })
@@ -833,7 +836,7 @@
     }
 
     function promptLogin() {
-        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
+        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe ke wishlist. Ingin login sekarang?')) {
             window.location.href = "{{ route('login') }}";
         }
     }

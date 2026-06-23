@@ -54,11 +54,11 @@ class Cafe extends Model
     public function getFormattedPriceRangeAttribute(): string
     {
         return match ($this->price_range) {
-            '$' => '< Rp 25rb',
-            '$$' => 'Rp 25rb - 50rb',
-            '$$$' => 'Rp 50rb - 100rb',
-            '$$$$' => '> Rp 100rb',
-            default => 'Rp 25rb - 50rb',
+            '$' => 'Rp. 10rb - Rp. 25rb',
+            '$$' => 'Rp. 25rb - Rp. 50rb',
+            '$$$' => 'Rp. 50rb - Rp. 100rb',
+            '$$$$' => '> Rp. 100rb',
+            default => 'Rp. 25rb - Rp. 50rb',
         };
     }
 

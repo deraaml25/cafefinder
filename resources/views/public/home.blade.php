@@ -1253,7 +1253,7 @@ body {
     <section style="margin-bottom: 2rem;">
         <div class="cta-section-modern">
             <h2 class="cta-title-redesign">Siap Menemukan Tempat Nongkrong Baru?</h2>
-            <p class="cta-subtitle-redesign">Daftarkan akun gratis untuk membookmark kafe favorit Anda dan menulis review.</p>
+            <p class="cta-subtitle-redesign">Daftarkan akun gratis untuk membookmark kafe ke wishlist Anda dan menulis review.</p>
             @guest
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
                 <a href="{{ route('register') }}" class="btn btn-lg" style="background: var(--white); color: var(--coffee-dark); font-weight: 700; border-radius: 50px;">
@@ -1456,7 +1456,7 @@ body {
     }
 
     function promptLogin() {
-        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
+        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe ke wishlist. Ingin login sekarang?')) {
             window.location.href = "{{ route('login') }}";
         }
     }
