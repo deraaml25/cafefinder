@@ -33,7 +33,12 @@ class Cafe extends Model
 
     public function reviews(): HasMany
     {
-        return $this->hasMany(Review::class);
+        return $this->hasMany(Review::class)->latest();
+    }
+
+    public function menuItems(): HasMany
+    {
+        return $this->hasMany(MenuItem::class)->orderBy('category')->orderBy('name');
     }
 
     public function facilities(): BelongsToMany
@@ -54,11 +59,11 @@ class Cafe extends Model
     public function getFormattedPriceRangeAttribute(): string
     {
         return match ($this->price_range) {
-            '$' => 'Rp. 10rb - Rp. 25rb',
-            '$$' => 'Rp. 25rb - Rp. 50rb',
-            '$$$' => 'Rp. 50rb - Rp. 100rb',
-            '$$$$' => '> Rp. 100rb',
-            default => 'Rp. 25rb - Rp. 50rb',
+            '$', '<Rp25.000' => 'Rp. 10rb - 25rb',
+            '$$', 'Rp25.000-Rp50.000' => 'Rp. 25rb - 50rb',
+            '$$$', 'Rp50.000-Rp100.000' => 'Rp. 50rb - 100rb',
+            '$$$$', '>Rp100.000' => '> Rp. 100rb',
+            default => $this->price_range ?? 'Rp. 25rb - 50rb',
         };
     }
 

@@ -17,7 +17,6 @@
             margin-bottom: clamp(2rem, 4vh, 5rem);
             position: relative;
             overflow: hidden;
-            min-height: 100vh;
             display: flex;
             align-items: center;
             margin-left: calc(50% - 50vw);
@@ -1514,30 +1513,7 @@
                         if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
                             window.location.href = "{{ route('login') }}";
                         }
-                        return response.json();
                     }
-                                                                        .then(data => {
-                        if (data) {
-                            const icon = button.querySelector('i');
-                            if (data.active) {
-                                button.classList.add('active');
-                                icon.className = 'fas fa-heart text-red-500';
-                            } else {
-                                button.classList.remove('active');
-                                icon.className = 'far fa-heart';
-                            }
-                        }
-                    })
-                        .catch(err => console.error(err))
-                        .finally(() => {
-                            button.disabled = false;
-                        });
-                                                                    }
-
-                    function promptLogin() {
-                        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe ke wishlist. Ingin login sekarang?')) {
-                            window.location.href = "{{ route('login') }}";
-                        }
 
                         // Recommendation Wizard Logic
                         let wizardData = {
@@ -1669,11 +1645,11 @@
                                         showWizardResult(bestCafe);
                                     } else {
                                         document.getElementById('wizard-result-card').innerHTML = `
-                                                                                                <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
-                                                                                                    <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-                                                                                                    <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
-                                                                                                </div>
-                                                                                            `;
+                                                                                                                <div style="text-align: center; padding: 2rem; color: var(--coffee-dark); opacity: 0.7;">
+                                                                                                                    <i class="fas fa-frown" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                                                                                                    <p>Maaf, tidak ada kafe yang mendekati kriteria Anda.</p>
+                                                                                                                </div>
+                                                                                                            `;
                                         document.getElementById('wizard-result-link').style.display = 'none';
                                         goToStep('results');
                                     }
@@ -1700,34 +1676,34 @@
                             }
 
                             resultCard.innerHTML = `
-                                                                                        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
-                                                                                            <div style="width: 150px; height: 110px; border-radius: 16px; overflow: hidden; background: var(--gray-200); flex-shrink: 0;">
-                                                                                                <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
-                                                                                            </div>
-                                                                                            <div style="flex: 1; min-width: 200px;">
-                                                                                                <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-                                                                                                    <div>
-                                                                                                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
-                                                                                                        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
-                                                                                                    </div>
-                                                                                                    <span class="match-score-badge">
-                                                                                                        <i class="fas fa-check-circle"></i>
-                                                                                                        ${relevance}% Cocok
-                                                                                                    </span>
-                                                                                                </div>
+                                                                                                        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                                                                                                            <div style="width: 150px; height: 110px; border-radius: 16px; overflow: hidden; background: var(--gray-200); flex-shrink: 0;">
+                                                                                                                <img src="${cafe.image || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400'}" style="width: 100%; height: 100%; object-fit: cover;">
+                                                                                                            </div>
+                                                                                                            <div style="flex: 1; min-width: 200px;">
+                                                                                                                <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                                                                                                                    <div>
+                                                                                                                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">${cafe.vibe}</span>
+                                                                                                                        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--coffee-dark); margin-top: 0.15rem; letter-spacing: -0.01em;">${cafe.name}</h3>
+                                                                                                                    </div>
+                                                                                                                    <span class="match-score-badge">
+                                                                                                                        <i class="fas fa-check-circle"></i>
+                                                                                                                        ${relevance}% Cocok
+                                                                                                                    </span>
+                                                                                                                </div>
 
-                                                                                                <p style="font-size: 0.8125rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem;">
-                                                                                                    <i class="fas fa-map-marker-alt"></i> ${cafe.address}, ${cafe.city}
-                                                                                                </p>
+                                                                                                                <p style="font-size: 0.8125rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem;">
+                                                                                                                    <i class="fas fa-map-marker-alt"></i> ${cafe.address}, ${cafe.city}
+                                                                                                                </p>
 
-                                                                                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                                                                                    <span style="display: flex;">${stars}</span>
-                                                                                                    <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
-                                                                                                    <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    `;
+                                                                                                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                                                                                                    <span style="display: flex;">${stars}</span>
+                                                                                                                    <strong style="font-size: 0.875rem; color: var(--coffee-dark);">${cafe.rating}</strong>
+                                                                                                                    <span style="font-size: 0.8125rem; color: var(--gray-400);">(${cafe.review_count} ulasan)</span>
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    `;
 
                             // Set details link
                             const detailLink = document.getElementById('wizard-result-link');

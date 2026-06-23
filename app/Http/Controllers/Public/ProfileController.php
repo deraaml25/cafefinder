@@ -37,11 +37,26 @@ class ProfileController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
+        // Debug logging for profile updates
+        \Log::info('Profile Update Attempt:', [
+            'user_id' => $user->id,
+            'request_data' => $request->except(['avatar']),
+            'has_avatar' => $request->hasFile('avatar'),
+            'avatar_error' => $request->hasFile('avatar') ? $request->file('avatar')->getError() : null,
+            'avatar_size' => $request->hasFile('avatar') ? $request->file('avatar')->getSize() : null,
+            'raw_files' => $_FILES,
+        ]);
+
+        // Force the email parameter to be the user's current email since the input is disabled
+        $request->merge(['email' => $user->email]);
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $user->id],
+            'phone' => ['nullable', 'string', 'max:20'],
             'bio' => ['nullable', 'string', 'max:1000'],
-            'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'], // max 2MB
+            'preferences' => ['nullable', 'string', 'max:255'],
+            'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:10240'], // max 10MB
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Email wajib diisi.',
@@ -50,12 +65,14 @@ class ProfileController extends Controller
             'bio.max' => 'Bio tidak boleh lebih dari 1000 karakter.',
             'avatar.image' => 'File harus berupa gambar.',
             'avatar.mimes' => 'Format gambar harus jpeg, png, jpg, atau gif.',
-            'avatar.max' => 'Ukuran gambar tidak boleh lebih dari 2MB.',
+            'avatar.max' => 'Ukuran gambar tidak boleh lebih dari 10MB.',
         ]);
 
         $user->name = $request->name;
         $user->email = $request->email;
+        $user->phone = $request->phone;
         $user->bio = $request->bio;
+        $user->preferences = $request->preferences;
 
         // Proses unggah foto profil (avatar)
         if ($request->hasFile('avatar')) {
@@ -139,6 +156,11 @@ class ProfileController extends Controller
             $user->id
         );
 
-        return back()->with('success', 'Password Anda berhasil diperbarui!');
+        // Logout pengguna dan hancurkan session agar diarahkan login ulang (sesuai TC-050)
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->with('success', 'Password Anda berhasil diperbarui! Silakan masuk kembali dengan password baru Anda.');
     }
 }
