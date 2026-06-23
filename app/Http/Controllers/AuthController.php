@@ -92,6 +92,10 @@ class AuthController extends Controller
                 'regex:/[@$!%*#?&^]/',// min 1 simbol
             ],
         ], [
+<<<<<<< HEAD
+=======
+
+>>>>>>> f65323bf0105519b8ac12d7a90822f62d3d4df6b
             'password.min' => 'Password minimal 8 karakter, harus ada huruf kapital, huruf kecil, angka, dan simbol!',
             'password.regex' => 'Password minimal 8 karakter, harus ada huruf kapital, huruf kecil, angka, dan simbol!',
             'name.required' => 'Nama wajib diisi.',
