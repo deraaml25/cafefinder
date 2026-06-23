@@ -14,6 +14,7 @@ class ReviewController extends Controller
         $request->validate([
             'rating' => 'required|integer|min:1|max:5',
             'comment' => 'nullable|string|max:1000',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:10240',
         ], [
             'rating.required' => 'Rating wajib diisi.',
             'rating.integer' => 'Rating harus berupa angka.',
@@ -44,6 +45,7 @@ class ReviewController extends Controller
                 'user_id' => auth()->id(),
                 'rating' => $request->rating,
                 'comment' => $request->comment,
+                'image' => $imagePath,
                 'status' => 'approved',
             ]);
         } catch (\Illuminate\Database\QueryException $e) {
