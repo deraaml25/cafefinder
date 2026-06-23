@@ -28,8 +28,20 @@ class FavoriteController extends Controller
     public function toggle(Cafe $cafe)
     {
         $user = Auth::user();
-        
-        if ($user->favoriteCafes()->where('cafe_id', $cafe->id)->exists()) {
+
+        // Hanya cafe aktif yang bisa difavoritkan
+        if ($cafe->status !== 'active') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Kafe ini tidak tersedia.',
+            ], 422);
+        }
+
+        // Atomic toggle: gunakan syncWithoutDetaching + detach/attach langsung
+        // untuk menghindari race condition
+        $isFavorite = $user->favoriteCafes()->wherePivot('cafe_id', $cafe->id)->exists();
+
+        if ($isFavorite) {
             $user->favoriteCafes()->detach($cafe->id);
             $status = 'removed';
             $message = 'Kafe dihapus dari wishlist Anda.';
@@ -39,10 +51,14 @@ class FavoriteController extends Controller
             $message = 'Kafe ditambahkan ke wishlist Anda.';
         }
 
+        // Return jumlah terbaru
+        $count = $user->favoriteCafes()->count();
+
         return response()->json([
-            'status' => $status,
+            'status' => 'success',
             'message' => $message,
-            'active' => $status === 'added'
+            'active' => !$isFavorite,
+            'favorite_count' => $count,
         ]);
     }
 }

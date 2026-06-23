@@ -41,15 +41,14 @@ class ProfileController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $user->id],
             'bio' => ['nullable', 'string', 'max:1000'],
-            'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'], // max 2MB
+            'avatar' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'], // max 2MB
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah digunakan oleh akun lain.',
             'bio.max' => 'Bio tidak boleh lebih dari 1000 karakter.',
-            'avatar.image' => 'File harus berupa gambar.',
-            'avatar.mimes' => 'Format gambar harus jpeg, png, jpg, atau gif.',
+            'avatar.mimes' => 'Format gambar harus jpeg, png, jpg, gif, atau webp.',
             'avatar.max' => 'Ukuran gambar tidak boleh lebih dari 2MB.',
         ]);
 
@@ -60,7 +59,15 @@ class ProfileController extends Controller
         // Proses unggah foto profil (avatar)
         if ($request->hasFile('avatar')) {
             $file = $request->file('avatar');
-            $filename = 'avatar_' . $user->id . '_' . time() . '.' . $file->getClientOriginalExtension();
+
+            // Validasi MIME type asli untuk mencegah upload file berbahaya
+            $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if (!in_array($file->getMimeType(), $allowedMimes, true)) {
+                return back()->withErrors(['avatar' => 'Tipe MIME file tidak diizinkan.']);
+            }
+
+            $extension = $file->getClientOriginalExtension();
+            $filename = 'avatar_' . $user->id . '_' . time() . '.' . $extension;
             $destinationPath = public_path('uploads/avatars');
 
             // Memastikan direktori penyimpanan ada
@@ -103,12 +110,14 @@ class ProfileController extends Controller
         $user = Auth::user();
 
         $request->validate([
-            'current_password' => ['required', 'string'],
+            'current_password' => ['required', 'string', 'current_password'],
             'password' => [
                 'required',
                 'string',
                 'min:8',
+                'max:255',
                 'confirmed',
+                'different:current_password',
                 'regex:/[A-Z]/',      // min 1 huruf kapital
                 'regex:/[a-z]/',      // min 1 huruf kecil
                 'regex:/[0-9]/',      // min 1 angka
@@ -116,20 +125,21 @@ class ProfileController extends Controller
             ],
         ], [
             'current_password.required' => 'Password saat ini wajib diisi.',
+            'current_password.current_password' => 'Password saat ini salah.',
             'password.required' => 'Password baru wajib diisi.',
             'password.min' => 'Password baru minimal 8 karakter.',
+            'password.max' => 'Password baru maksimal 255 karakter.',
             'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
+            'password.different' => 'Password baru harus berbeda dari password lama.',
             'password.regex' => 'Password baru harus mengandung huruf kapital, huruf kecil, angka, dan simbol (@$!%*#?&^).',
         ]);
-
-        // Verifikasi password saat ini
-        if (!Hash::check($request->current_password, $user->password)) {
-            return back()->withErrors(['current_password' => 'Password saat ini salah.']);
-        }
 
         // Simpan password baru
         $user->password = Hash::make($request->password);
         $user->save();
+
+        // Invalidate semua session lain (tetap login di device ini)
+        auth()->guard()->logoutOtherDevices($request->current_password);
 
         // Rekam aktivitas
         ActivityLog::record(

@@ -767,8 +767,8 @@
                         <div class="cafe-card-badge">{{ $cafe->formatted_price_range }}</div>
                         
                         @auth
-                        <button class="cafe-card-fav-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" onclick="event.stopPropagation(); toggleFavorite(this, {{ $cafe->id }})">
-                            <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark"></i>
+                        <button class="cafe-card-fav-btn {{ Auth::user()->favorites->contains($cafe->id) ? 'active' : '' }}" onclick="event.stopPropagation(); toggleFavorite(this, {{ $cafe->id }})">
+                            <i class="{{ Auth::user()->favorites->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark"></i>
                         </button>
                         @else
                         <button class="cafe-card-fav-btn" onclick="event.stopPropagation(); promptLogin()">

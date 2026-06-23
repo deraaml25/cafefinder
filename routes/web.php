@@ -45,6 +45,10 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/reports', [ReportController::class, 'index'])->name('admin.reports.index');
 
+    Route::get('/cafes/trashed', [AdminCafeController::class, 'index'])->name('admin.cafes.trashed');
+    Route::post('/cafes/{id}/restore', [AdminCafeController::class, 'restore'])->name('admin.cafes.restore');
+    Route::delete('/cafes/{id}/force-delete', [AdminCafeController::class, 'forceDelete'])->name('admin.cafes.force-delete');
+
     Route::resource('/cafes', AdminCafeController::class)->names([
         'index' => 'admin.cafes.index',
         'create' => 'admin.cafes.create',
@@ -53,18 +57,24 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
         'edit' => 'admin.cafes.edit',
         'update' => 'admin.cafes.update',
         'destroy' => 'admin.cafes.destroy',
-    ]);
+    ])->withTrashed(['show']);
 
-    Route::resource('/reviews', AdminReviewController::class)->names([
+    Route::resource('/reviews', AdminReviewController::class)->parameters(['reviews' => 'review'])->names([
         'index' => 'admin.reviews.index',
+        'create' => 'admin.reviews.create',
+        'store' => 'admin.reviews.store',
         'show' => 'admin.reviews.show',
+        'edit' => 'admin.reviews.edit',
         'update' => 'admin.reviews.update',
         'destroy' => 'admin.reviews.destroy',
     ]);
 
-    Route::resource('/users', AdminUserController::class)->names([
+    Route::resource('/users', AdminUserController::class)->parameters(['users' => 'user'])->names([
         'index' => 'admin.users.index',
+        'create' => 'admin.users.create',
+        'store' => 'admin.users.store',
         'show' => 'admin.users.show',
+        'edit' => 'admin.users.edit',
         'update' => 'admin.users.update',
         'destroy' => 'admin.users.destroy',
     ]);

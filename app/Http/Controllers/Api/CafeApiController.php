@@ -297,7 +297,14 @@ class CafeApiController extends Controller
             $q->select('id', 'name', 'avatar', 'bio');
         }])->find($id);
 
-        if (!$cafe || ($cafe->status !== 'active' && !auth()->check())) {
+        if (!$cafe) {
+            return response()->json([
+                'message' => 'Cafe tidak ditemukan'
+            ], 404);
+        }
+
+        // Cafe non-active hanya bisa dilihat oleh admin
+        if ($cafe->status !== 'active' && (!auth()->check() || !auth()->user()->isAdmin())) {
             return response()->json([
                 'message' => 'Cafe tidak ditemukan'
             ], 404);

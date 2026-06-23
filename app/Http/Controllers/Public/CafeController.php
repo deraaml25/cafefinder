@@ -92,19 +92,20 @@ class CafeController extends Controller
             'Rp50.000-Rp100.000' => 3,
             '>Rp100.000' => 4,
         ];
+        $allowedSorts = ['latest', 'rating', 'reviews', 'price_low', 'price_high'];
         
         switch ($sort) {
             case 'rating':
-                $query->orderByDesc('average_rating');
+                $query->orderByDesc('average_rating')->orderByDesc('review_count');
                 break;
             case 'reviews':
                 $query->orderByDesc('review_count');
                 break;
             case 'price_low':
-                $query->orderByRaw("FIELD(price_range, '<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000')");
+                $query->orderByRaw("FIELD(price_range, '<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000') ASC");
                 break;
             case 'price_high':
-                $query->orderByRaw("FIELD(price_range, '>Rp100.000', 'Rp50.000-Rp100.000', 'Rp25.000-Rp50.000', '<Rp25.000')");
+                $query->orderByRaw("FIELD(price_range, '>Rp100.000', 'Rp50.000-Rp100.000', 'Rp25.000-Rp50.000', '<Rp25.000') ASC");
                 break;
             default:
                 $query->latest();
@@ -193,10 +194,17 @@ class CafeController extends Controller
 
     public function show($id)
     {
-        $cafe = Cafe::with(['facilities', 'reviews.user'])->findOrFail($id);
-
-        if ($cafe->status !== 'active' && !auth()->check()) {
-            abort(404);
+        // Untuk user biasa, hanya tampilkan cafe yang aktif
+        if (auth()->guest() || !auth()->user()->isAdmin()) {
+            $cafe = Cafe::where('id', $id)
+                ->where('status', 'active')
+                ->with(['facilities', 'reviews.user'])
+                ->firstOrFail();
+        } else {
+            // Admin bisa melihat semua cafe (termasuk yang soft-deleted)
+            $cafe = Cafe::withTrashed()
+                ->with(['facilities', 'reviews.user'])
+                ->findOrFail($id);
         }
 
         return view('public.cafes.show', compact('cafe'));

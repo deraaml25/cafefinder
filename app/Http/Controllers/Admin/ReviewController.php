@@ -35,12 +35,17 @@ class ReviewController extends Controller
     {
         $validated = $request->validate([
             'status' => 'required|in:pending,approved,rejected',
+        ], [
+            'status.required' => 'Status wajib dipilih.',
+            'status.in' => 'Status tidak valid.',
         ]);
 
+        $oldStatus = $review->status;
         $review->update($validated);
 
-        if ($validated['status'] === 'approved') {
-            $review->cafe->calculateRating();
+        // Hanya hitung ulang rating jika status berubah
+        if ($oldStatus !== $validated['status']) {
+            $review->cafe?->calculateRating();
         }
 
         return redirect()->back()->with('success', 'Status review berhasil diperbarui!');
@@ -48,10 +53,17 @@ class ReviewController extends Controller
 
     public function destroy(Review $review)
     {
+        $cafeId = $review->cafe_id;
+
+        // Load cafe sebelum delete
         $cafe = $review->cafe;
+
         $review->delete();
 
-        $cafe->calculateRating();
+        // Hitung ulang rating cafe setelah review dihapus
+        if ($cafe) {
+            $cafe->calculateRating();
+        }
 
         return redirect()->route('admin.reviews.index')->with('success', 'Review berhasil dihapus!');
     }

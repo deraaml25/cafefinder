@@ -36,15 +36,25 @@
                     <th>Aksi</th>
                 </tr>
             </thead>
-            <tbody>
+                <tbody>
                 @forelse($reviews as $review)
                 <tr>
                     <td>
-                        <a href="{{ route('admin.cafes.show', $review->cafe) }}" style="color: var(--primary); font-weight: 500;">
-                            {{ $review->cafe->name }}
-                        </a>
+                        @if($review->cafe)
+                            <a href="{{ route('admin.cafes.show', $review->cafe) }}" style="color: var(--primary); font-weight: 500;">
+                                {{ $review->cafe->name }}
+                            </a>
+                        @else
+                            <span style="color: var(--gray-400);">Kafe dihapus</span>
+                        @endif
                     </td>
-                    <td>{{ $review->user->name }}</td>
+                    <td>
+                        @if($review->user)
+                            {{ $review->user->name }}
+                        @else
+                            <span style="color: var(--gray-400);">User dihapus</span>
+                        @endif
+                    </td>
                     <td>
                         <div style="display: flex; gap: 0.25rem;">
                             @for($i = 1; $i <= 5; $i++)
