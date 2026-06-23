@@ -122,8 +122,8 @@
 
                 <div class="form-group">
                     <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Minimal 8 karakter" required minlength="8">
-                    <p class="form-hint">Minimal 8 karakter</p>
+                    <input type="password" name="password" class="form-control" placeholder="Min 8 karakter, huruf besar, kecil, angka, simbol" required minlength="8">
+                    <p class="form-hint">Min. 8 karakter, harus ada huruf kapital, huruf kecil, angka, dan simbol (@$!%*#?&^)</p>
                 </div>
 
                 <div class="form-group">
