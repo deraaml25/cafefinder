@@ -79,10 +79,9 @@
     margin-bottom: 1.15rem;
 }
 
-/* Budget Selector */
 .budget-selector {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 0.5rem;
 }
 
@@ -318,7 +317,7 @@
 }
 
 .cafe-card-fav-btn.active i {
-    color: var(--danger) !important;
+    color: var(--primary) !important;
 }
 
 .cafe-card-body {
@@ -378,6 +377,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     padding-top: 1rem;
     border-top: 1px solid rgba(74, 52, 42, 0.05);
     margin-top: auto;
@@ -386,6 +387,7 @@
 .cafe-card-facilities {
     display: flex;
     gap: 0.35rem;
+    flex-wrap: wrap;
 }
 
 .cafe-card-facility {
@@ -396,6 +398,7 @@
     color: var(--coffee-dark);
     font-weight: 700;
     border: 1px solid rgba(74, 52, 42, 0.02);
+    white-space: nowrap;
 }
 
 /* Refined filter dotted card helper */
@@ -527,11 +530,99 @@
     box-shadow: 0 10px 25px rgba(74, 52, 42, 0.08);
     border-color: rgba(74, 52, 42, 0.15);
 }
+
+/* Category Quick Filter Pills */
+.categories-wrapper {
+    margin-bottom: 1.75rem;
+}
+
+.categories-scroll {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding: 0.25rem 0.25rem 0.75rem;
+    scrollbar-width: thin;
+}
+
+.categories-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.categories-scroll::-webkit-scrollbar-thumb {
+    background: rgba(74, 52, 42, 0.2);
+    border-radius: 9999px;
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1.35rem;
+    background: var(--white);
+    border: 1.5px solid rgba(74, 52, 42, 0.08);
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--coffee-dark);
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(74, 52, 42, 0.02);
+    text-decoration: none;
+}
+
+.category-pill:hover {
+    background: var(--coffee-dark);
+    border-color: var(--coffee-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(74, 52, 42, 0.16);
+}
+
+.category-pill i {
+    font-size: 0.9rem;
+}
+
+.category-pill.active {
+    background: var(--coffee-dark);
+    color: var(--white);
+    border-color: var(--coffee-dark);
+    box-shadow: 0 6px 14px rgba(74, 52, 42, 0.18);
+}
+
+.category-pill.active:hover {
+    background: var(--coffee-darker);
+    border-color: var(--coffee-darker);
+}
 </style>
 @endpush
 
 @section('content')
 <div class="container explore-container">
+    {{-- Category Quick Filter Pills --}}
+    <div class="categories-wrapper" style="margin-bottom: 1.75rem;">
+        <div class="categories-scroll">
+            <a href="{{ route('cafes.index') }}" class="category-pill {{ !request('facilities') && !request('vibes') && !request('cities') ? 'active' : '' }}">
+                <i class="fas fa-th"></i> Semua
+            </a>
+            <a href="{{ route('cafes.index', ['vibes' => ['Work-friendly']]) }}" class="category-pill {{ is_array(request('vibes')) && in_array('Work-friendly', request('vibes')) ? 'active' : '' }}">
+                <i class="fas fa-laptop"></i> Work-Friendly
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [8]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(8, request('facilities')) ? 'active' : '' }}">
+                <i class="fas fa-users"></i> Meeting Space
+            </a>
+            <a href="{{ route('cafes.index', ['vibes' => ['Aesthetic']]) }}" class="category-pill {{ is_array(request('vibes')) && in_array('Aesthetic', request('vibes')) ? 'active' : '' }}">
+                <i class="fas fa-camera"></i> Instagrammable
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [3]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(3, request('facilities')) ? 'active' : '' }}">
+                <i class="fas fa-sun"></i> Outdoor
+            </a>
+            <a href="{{ route('cafes.index', ['facilities' => [9]]) }}" class="category-pill {{ is_array(request('facilities')) && in_array(9, request('facilities')) ? 'active' : '' }}">
+                <i class="fas fa-paw"></i> Pet Friendly
+            </a>
+        </div>
+    </div>
+
     {{-- Breadcrumbs --}}
     <div class="breadcrumbs">
         <a href="{{ route('home') }}">Beranda</a>
@@ -616,10 +707,10 @@
                     <h4 class="filter-section-title">Anggaran</h4>
                     <div class="budget-selector">
                         <input type="hidden" name="price_range" id="priceRangeInput" value="{{ request('price_range') }}">
-                        <button type="button" class="budget-btn {{ request('price_range') === '<Rp25.000' ? 'active' : '' }}" onclick="selectBudget('<Rp25.000')">&lt;Rp25.000</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === 'Rp25.000-Rp50.000' ? 'active' : '' }}" onclick="selectBudget('Rp25.000-Rp50.000')">Rp25.000-Rp50.000</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === 'Rp50.000-Rp100.000' ? 'active' : '' }}" onclick="selectBudget('Rp50.000-Rp100.000')">Rp50.000-Rp100.000</button>
-                        <button type="button" class="budget-btn {{ request('price_range') === '>Rp100.000' ? 'active' : '' }}" onclick="selectBudget('>Rp100.000')">&gt;Rp100.000</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$' ? 'active' : '' }}" onclick="selectBudget('$')">Rp. 10rb - 25rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$' ? 'active' : '' }}" onclick="selectBudget('$$')">Rp. 25rb - 50rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$$' ? 'active' : '' }}" onclick="selectBudget('$$$')">Rp. 50rb - 100rb</button>
+                        <button type="button" class="budget-btn {{ request('price_range') === '$$$$' ? 'active' : '' }}" onclick="selectBudget('$$$$')">> Rp. 100rb</button>
                     </div>
                 </div>
 
@@ -696,15 +787,15 @@
                 <div class="cafe-card">
                     <div class="cafe-card-image" onclick="window.location.href='{{ route('cafes.show', $cafe) }}'" style="cursor: pointer;">
                         <img src="{{ $cafe->image ?? 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600' }}" alt="{{ $cafe->name }}">
-                        <div class="cafe-card-badge">{{ $cafe->price_range }}</div>
+                        <div class="cafe-card-badge">{{ $cafe->formatted_price_range }}</div>
                         
                         @auth
                         <button class="cafe-card-fav-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" onclick="event.stopPropagation(); toggleFavorite(this, {{ $cafe->id }})">
-                            <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-heart"></i>
+                            <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark"></i>
                         </button>
                         @else
                         <button class="cafe-card-fav-btn" onclick="event.stopPropagation(); promptLogin()">
-                            <i class="far fa-heart"></i>
+                            <i class="far fa-bookmark"></i>
                         </button>
                         @endauth
                     </div>
@@ -727,7 +818,7 @@
                                     <span class="cafe-card-facility" title="{{ $fac->name }}">{{ $fac->name }}</span>
                                 @endforeach
                             </div>
-                            <div style="font-size: 0.65rem; font-weight:700; color:var(--primary); background:rgba(74, 52, 42, 0.05); padding:0.25rem 0.5rem; border-radius:4px;">
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--primary); background: rgba(74, 52, 42, 0.08); padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid rgba(74, 52, 42, 0.05); white-space: nowrap;">
                                 {{ $cafe->vibe_array[0] ?? 'Cafe' }}
                             </div>
                         </div>
@@ -755,7 +846,7 @@
             </div>
 
             {{-- Pagination --}}
-<div style="margin-top: 3rem; display: flex; justify-content: center;">
+            <div style="margin-top: 4rem; display: flex; justify-content: center;">
                 {{ $cafes->links() }}
             </div>
         </main>
@@ -819,10 +910,10 @@
                 const icon = button.querySelector('i');
                 if (data.active) {
                     button.classList.add('active');
-                    icon.className = 'fas fa-heart text-red-500';
+                    icon.className = 'fas fa-bookmark';
                 } else {
                     button.classList.remove('active');
-                    icon.className = 'far fa-heart';
+                    icon.className = 'far fa-bookmark';
                 }
             }
         })
@@ -833,7 +924,7 @@
     }
 
     function promptLogin() {
-        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe favorit. Ingin login sekarang?')) {
+        if (confirm('Anda perlu masuk (login) terlebih dahulu untuk membookmark kafe ke wishlist. Ingin login sekarang?')) {
             window.location.href = "{{ route('login') }}";
         }
     }
