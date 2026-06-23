@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Public\FavoriteController;
 use App\Http\Controllers\Public\ChatbotController;
+use App\Http\Controllers\Public\ProfileController;
 
 // Public Routes
 Route::get('/', [PublicCafeController::class, 'home'])->name('home');
@@ -31,6 +32,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/cafes/{cafe}/reviews', [PublicReviewController::class, 'store'])->name('reviews.store');
     Route::get('/favorit', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/cafes/{cafe}/favorite', [FavoriteController::class, 'toggle'])->name('cafes.favorite');
+
+    // Profile Routes
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
 });
 
 // Admin Routes
