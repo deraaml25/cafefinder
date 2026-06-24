@@ -59,7 +59,83 @@
             color: var(--gray-700);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
+            position: relative;
+            z-index: 0;
         }
+
+        /* Cafe Theme Background (Latte Swirls + Floating Beans) */
+        .bg-cafe-theme {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background-color: var(--bg-cream);
+        }
+
+        /* Latte Art Swirls */
+        .latte-swirl {
+            position: absolute;
+            width: 150vw;
+            height: 150vw;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle at 50% 50%, rgba(245, 241, 234, 0.7) 0%, rgba(217, 196, 183, 0.25) 30%, transparent 60%),
+                        radial-gradient(circle at 40% 60%, rgba(255, 255, 255, 0.5) 0%, transparent 50%);
+            filter: blur(50px);
+            animation: swirlRotate 35s linear infinite;
+            opacity: 0.9;
+        }
+
+        .latte-swirl-2 {
+            position: absolute;
+            width: 120vw;
+            height: 120vw;
+            top: 30%;
+            left: 70%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle at 60% 40%, rgba(230, 215, 205, 0.6) 0%, transparent 50%);
+            filter: blur(40px);
+            animation: swirlRotate 25s linear infinite reverse;
+        }
+
+        @keyframes swirlRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Floating Coffee Beans */
+        .coffee-bean {
+            position: absolute;
+            width: var(--size, 40px);
+            height: var(--size, 40px);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236B4E3D'%3E%3Cpath d='M11.96,1.49C6.44,1.49,2.02,5.5,2.02,11c0,6,5.01,11.5,10.02,11.5c5.51,0,10.02-4.5,10.02-10C22.06,6.5,17.48,1.49,11.96,1.49z M13.75,18.78c-0.89,0.34-1.92-0.12-2.3-0.98c-0.2-0.44-0.1-1.02,0.12-1.47c0.45-0.68,0.33-1.58-0.23-2.14c-0.56-0.56-1.47-0.67-2.14-0.23c-0.45,0.22-1.03,0.32-1.47,0.12c-0.86-0.38-1.31-1.41-0.98-2.3l1.83-3.48c0.34-0.89,1.41-1.31,2.3-0.98c0.44,0.2,1.02,0.1,1.47-0.12c0.68-0.45,1.58-0.33,2.14,0.23c0.56,0.56,0.67,1.47,0.23,2.14c-0.22,0.45-0.32,1.03-0.12,1.47c0.38,0.86,0.12,1.92-0.98,2.3L13.75,18.78z'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0;
+            animation: floatUp var(--duration, 20s) linear infinite;
+            animation-delay: var(--delay, 0s);
+            bottom: -60px;
+        }
+
+        .bean-1 { left: 10%; --size: 45px; --duration: 25s; --delay: 0s; --rot-start: 15deg; --rot-end: 180deg; }
+        .bean-2 { left: 25%; --size: 30px; --duration: 22s; --delay: -5s; --rot-start: -20deg; --rot-end: -200deg; }
+        .bean-3 { left: 55%; --size: 50px; --duration: 28s; --delay: -12s; --rot-start: 45deg; --rot-end: 220deg; }
+        .bean-4 { left: 80%; --size: 35px; --duration: 24s; --delay: -2s; --rot-start: -35deg; --rot-end: 145deg; }
+        .bean-5 { left: 40%; --size: 40px; --duration: 26s; --delay: -18s; --rot-start: 60deg; --rot-end: -120deg; }
+        .bean-6 { left: 92%; --size: 28px; --duration: 20s; --delay: -8s; --rot-start: 10deg; --rot-end: 300deg; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(var(--rot-start)); opacity: 0; }
+            10% { opacity: 0.12; }
+            90% { opacity: 0.12; }
+            100% { transform: translateY(-110vh) rotate(var(--rot-end)); opacity: 0; }
+        }
+
 
         h1,
         h2,
@@ -709,6 +785,21 @@
 </head>
 
 <body>
+    @if(request()->is('cafes*'))
+    <div class="bg-cafe-theme">
+        <!-- Latte Art Swirls -->
+        <div class="latte-swirl"></div>
+        <div class="latte-swirl-2"></div>
+        
+        <!-- Floating Coffee Beans -->
+        <div class="coffee-bean bean-1"></div>
+        <div class="coffee-bean bean-2"></div>
+        <div class="coffee-bean bean-3"></div>
+        <div class="coffee-bean bean-4"></div>
+        <div class="coffee-bean bean-5"></div>
+        <div class="coffee-bean bean-6"></div>
+    </div>
+    @endif
     @include('layouts.partials.navbar')
 
     <main class="fade-in">

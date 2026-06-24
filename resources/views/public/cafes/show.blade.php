@@ -912,48 +912,13 @@
 @endpush
 
 @section('content')
-<div class="container detail-container">
-    {{-- Breadcrumbs Navigation & Header Actions --}}
-    <div class="detail-header-nav">
-        <div class="breadcrumbs-nav">
-            <a href="{{ route('cafes.index') }}">Jelajahi</a>
-            <i class="fas fa-chevron-right"></i>
-            <span style="color: var(--coffee-dark);">{{ $cafe->name }}</span>
-        </div>
-        <div class="action-buttons">
-            <button class="action-btn" onclick="shareCafe()" title="Bagikan">
-                <i class="fas fa-share-alt"></i> Bagikan
-            </button>
-            @auth
-            <button class="action-btn {{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'active' : '' }}" id="detailFavBtn" onclick="toggleDetailFavorite({{ $cafe->id }})">
-                <i class="{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'fas' : 'far' }} fa-bookmark" id="detailFavIcon"></i> 
-                <span id="detailFavText">{{ Auth::user()->favoriteCafes->contains($cafe->id) ? 'Tersimpan' : 'Simpan' }}</span>
-            </button>
-            @else
-            <button class="action-btn" onclick="promptLogin()">
-                <i class="far fa-bookmark"></i> Simpan
-            </button>
-            @endauth
-        </div>
-    </div>
-
-    {{-- Title block --}}
-    <div class="header-title-section">
-        <div class="detail-title-block">
-            <h1>
-                {{ $cafe->name }}
-                <span class="verified-badge">Terverifikasi</span>
-            </h1>
-            <div class="detail-meta-line">
-                <div>
-                    <i class="fas fa-star"></i>
-                    <strong>{{ number_format($cafe->average_rating, 1) }}</strong>
-                    <span>({{ $cafe->reviews->where('status', 'approved')->count() }} ulasan)</span>
-                </div>
-                <span>•</span>
-                <span>{{ $cafe->address }}, {{ $cafe->city }}</span>
-                <span>•</span>
-                <span style="color: var(--primary); font-weight:700;">{{ $cafe->formatted_price_range }}</span>
+    <div class="container detail-container">
+        {{-- Breadcrumbs Navigation & Header Actions --}}
+        <div class="detail-header-nav">
+            <div class="breadcrumbs-nav">
+                <a href="{{ route('cafes.index') }}">Jelajahi</a>
+                <i class="fas fa-chevron-right"></i>
+                <span style="color: var(--coffee-dark);">{{ $cafe->name }}</span>
             </div>
             <div class="action-buttons">
                 <button class="action-btn" onclick="shareCafe()" title="Bagikan">
