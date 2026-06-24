@@ -100,7 +100,7 @@ class CafeController extends Controller
     public function show($id)
     {
         $cafe = Cafe::withTrashed()
-            ->with(['facilities', 'reviews.user'])
+            ->with(['facilities', 'reviews.user', 'reviews.images'])
             ->findOrFail($id);
 
         return view('admin.cafes.show', compact('cafe'));

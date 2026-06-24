@@ -287,15 +287,23 @@ class CafeController extends Controller
         if (auth()->guest() || !auth()->user()->isAdmin()) {
             $cafe = Cafe::where('id', $id)
                 ->where('status', 'active')
-                ->with(['facilities', 'reviews.user', 'menuItems', 'galleries'])
+                ->with(['facilities', 'reviews.user', 'reviews.images', 'menuItems', 'galleries'])
                 ->firstOrFail();
         } else {
             // Admin bisa melihat semua cafe (termasuk yang soft-deleted)
             $cafe = Cafe::withTrashed()
-                ->with(['facilities', 'reviews.user', 'galleries'])
+                ->with(['facilities', 'reviews.user', 'reviews.images', 'galleries'])
                 ->findOrFail($id);
         }
 
-        return view('public.cafes.show', compact('cafe'));
+        $userReview = null;
+        if (auth()->check()) {
+            $userReview = $cafe->reviews()
+                ->where('user_id', auth()->id())
+                ->with('images')
+                ->first();
+        }
+
+        return view('public.cafes.show', compact('cafe', 'userReview'));
     }
 }
