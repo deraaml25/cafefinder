@@ -281,6 +281,15 @@
                 @if($review->comment)
                 <p style="color: var(--gray-600); line-height: 1.6;">{{ $review->comment }}</p>
                 @endif
+                @if($review->images && $review->images->count() > 0)
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.5rem; margin-top: 0.75rem;">
+                    @foreach($review->images as $img)
+                    <a href="{{ $img->image_url }}" target="_blank" style="display: block; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; border: 1px solid var(--gray-100);">
+                        <img src="{{ $img->image_url }}" alt="Review photo" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </a>
+                    @endforeach
+                </div>
+                @endif
             </div>
             @empty
             <div style="text-align: center; padding: 3rem; color: var(--gray-400);">

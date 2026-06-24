@@ -56,8 +56,8 @@ class CafeController extends Controller
             'name' => 'required|string|max:255',
             'address' => 'required|string|max:500',
             'city' => 'required|string|max:100',
-            'latitude' => 'nullable|numeric|min:-90|max:90',
-            'longitude' => 'nullable|numeric|min:-180|max:180',
+            'latitude' => 'required|numeric|min:-90|max:90',
+            'longitude' => 'required|numeric|min:-180|max:180',
             'phone' => 'nullable|string|max:20',
             'description' => 'nullable|string|max:5000',
             'price_range' => ['required', \Illuminate\Validation\Rule::in(['<Rp25.000', 'Rp25.000-Rp50.000', 'Rp50.000-Rp100.000', '>Rp100.000'])],
@@ -70,6 +70,10 @@ class CafeController extends Controller
             'name.required' => 'Nama kafe wajib diisi.',
             'address.required' => 'Alamat kafe wajib diisi.',
             'city.required' => 'Kota kafe wajib diisi.',
+            'latitude.required' => 'Lokasi kafe di peta wajib dipilih.',
+            'latitude.numeric' => 'Koordinat tidak valid.',
+            'longitude.required' => 'Lokasi kafe di peta wajib dipilih.',
+            'longitude.numeric' => 'Koordinat tidak valid.',
             'price_range.required' => 'Rentang harga wajib dipilih.',
             'price_range.in' => 'Pilihan rentang harga tidak valid.',
             'status.required' => 'Status wajib dipilih.',
@@ -100,7 +104,6 @@ class CafeController extends Controller
     public function show($id)
     {
         $cafe = Cafe::withTrashed()
-            ->with(['facilities', 'reviews.user'])
             ->with(['facilities', 'reviews.user', 'reviews.images'])
             ->findOrFail($id);
 
