@@ -860,19 +860,18 @@
                 <div style="min-width: 200px;">
                     <h4
                         style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--white); margin-bottom: 1.25rem; opacity: 0.9;">
-                        Contact</h4>
+                        Pengembang</h4>
                     <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                         <span
                             style="color: var(--gray-300); font-size: 0.9rem; display: inline-flex; align-items: flex-start; gap: 0.6rem;">
-                            <i class="fas fa-envelope" style="font-size: 0.8rem; margin-top: 0.2rem; opacity: 0.5;"></i>
-                            <a href="mailto:admin@cafefinder.com"
-                                style="color: var(--gray-300)">admin@cafefinder.com</a>
+                            <i class="fas fa-user-graduate" style="font-size: 0.8rem; margin-top: 0.2rem; opacity: 0.5;"></i>
+                            Mahasiswa Informatika Unsoed
                         </span>
                         <span
                             style="color: var(--gray-300); font-size: 0.9rem; display: inline-flex; align-items: flex-start; gap: 0.6rem;">
-                            <i class="fas fa-map-marker-alt"
+                            <i class="fas fa-university"
                                 style="font-size: 0.8rem; margin-top: 0.2rem; opacity: 0.5;"></i>
-                            Jawa Tengah, Indonesia
+                            Universitas Jenderal Soedirman
                         </span>
                     </div>
                 </div>
@@ -883,8 +882,8 @@
                     reserved.</p>
                 <div
                     style="display: flex; align-items: center; gap: 0.4rem; color: var(--gray-400); font-size: 0.8125rem;">
-                    Made with <i class="fas fa-coffee" style="color: var(--secondary); margin: 0 0.2rem;"></i> for
-                    coffee lovers
+                    Made with <i class="fas fa-coffee" style="color: var(--secondary); margin: 0 0.2rem;"></i> by
+                    Mahasiswa Informatika Unsoed
                 </div>
             </div>
         </div>

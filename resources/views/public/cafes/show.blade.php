@@ -905,6 +905,42 @@
             margin-bottom: 1rem;
             display: block;
         }
+
+        /* Mobile Responsiveness for Menu Modal */
+        @media (max-width: 640px) {
+            .menu-modal-content {
+                width: 95%;
+                max-height: 90vh;
+            }
+            .menu-modal-header {
+                padding: 1.25rem 1rem 1rem;
+            }
+            .menu-modal-tabs {
+                padding: 0.75rem 1rem;
+            }
+            .menu-modal-body {
+                padding: 1rem;
+            }
+            .menu-carousel .slide img {
+                height: 200px;
+            }
+            .menu-carousel-slide-overlay {
+                padding: 1.5rem 1rem 1rem;
+            }
+            .menu-carousel-slide-name {
+                font-size: 1rem;
+            }
+            .menu-carousel-slide-desc {
+                font-size: 0.8rem;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .menu-modal-title {
+                font-size: 1.2rem;
+            }
+        }
     </style>
     {{-- Leaflet JS CSS --}}
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
