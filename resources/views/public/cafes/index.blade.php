@@ -762,26 +762,26 @@
                     <h4 class="filter-section-title">Jam Operasional</h4>
                     <div class="facility-checkbox-list">
                         <label class="facility-checkbox">
-                            <input type="checkbox" name="operational_hours[]" value="open_now" 
-                                   {{ is_array(request('operational_hours')) && in_array('open_now', request('operational_hours')) ? 'checked' : '' }}
+                            <input type="radio" name="operational_hours" value="open_now" 
+                                   {{ request('operational_hours') === 'open_now' ? 'checked' : '' }}
                                    onchange="submitFilterForm()">
                             Buka Sekarang
                         </label>
                         <label class="facility-checkbox">
-                            <input type="checkbox" name="operational_hours[]" value="open_24" 
-                                   {{ is_array(request('operational_hours')) && in_array('open_24', request('operational_hours')) ? 'checked' : '' }}
+                            <input type="radio" name="operational_hours" value="open_24" 
+                                   {{ request('operational_hours') === 'open_24' ? 'checked' : '' }}
                                    onchange="submitFilterForm()">
                             Buka 24 Jam
                         </label>
                         <label class="facility-checkbox">
-                            <input type="checkbox" name="operational_hours[]" value="open_early" 
-                                   {{ is_array(request('operational_hours')) && in_array('open_early', request('operational_hours')) ? 'checked' : '' }}
+                            <input type="radio" name="operational_hours" value="open_early" 
+                                   {{ request('operational_hours') === 'open_early' ? 'checked' : '' }}
                                    onchange="submitFilterForm()">
                             Buka Pagi (s/d 09:00)
                         </label>
                         <label class="facility-checkbox">
-                            <input type="checkbox" name="operational_hours[]" value="close_late" 
-                                   {{ is_array(request('operational_hours')) && in_array('close_late', request('operational_hours')) ? 'checked' : '' }}
+                            <input type="radio" name="operational_hours" value="close_late" 
+                                   {{ request('operational_hours') === 'close_late' ? 'checked' : '' }}
                                    onchange="submitFilterForm()">
                             Tutup Malam (di atas 22:00)
                         </label>

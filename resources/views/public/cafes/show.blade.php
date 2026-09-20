@@ -773,19 +773,19 @@
             background: var(--gray-100);
         }
 
-        .menu-carousel.track {
+        .menu-carousel .track {
             display: flex;
             transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             height: 100%;
         }
 
-        .menu-carousel.slide {
+        .menu-carousel .slide {
             min-width: 100%;
             flex-shrink: 0;
             position: relative;
         }
 
-        .menu-carousel.slide img {
+        .menu-carousel .slide img {
             width: 100%;
             height: 280px;
             object-fit: cover;
@@ -812,7 +812,7 @@
         .menu-carousel-slide-price {
             font-size: 0.95rem;
             font-weight: 700;
-            color: var(--primary);
+            color: #fbbf24;
             margin: 0 0 0.35rem 0;
         }
 
@@ -1338,7 +1338,8 @@
                         <div class="track">
                             @forelse($item->images as $img)
                                 <div class="slide">
-                                    <img src="{{ $img->image_url }}" alt="{{ $item->name }}">
+                                    <img src="{{ $img->image_url }}" alt="{{ $item->name }}"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/e6d5c3/4a342a?text={{ urlencode($item->name) }}';">
                                     <div class="menu-carousel-slide-overlay">
                                         <h4 class="menu-carousel-slide-name">
                                             {{ $item->name }}
@@ -1355,7 +1356,7 @@
                                 </div>
                             @empty
                                 <div class="slide">
-                                    <img src="https://images.unsplash.com/photo-1512838243191-e81e8f66f199?w=600&h=400&fit=crop"
+                                    <img src="https://placehold.co/600x400/e6d5c3/4a342a?text={{ urlencode($item->name) }}"
                                         alt="{{ $item->name }}">
                                     <div class="menu-carousel-slide-overlay">
                                         <h4 class="menu-carousel-slide-name">

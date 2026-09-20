@@ -60,13 +60,12 @@ class CafeController extends Controller
         }
 
         // Filter by operational hours
-        if ($request->has('operational_hours') && is_array($request->operational_hours)) {
-            $hoursFilters = $request->operational_hours;
-            $query->where(function ($q) use ($hoursFilters) {
-                foreach ($hoursFilters as $filter) {
+        if ($request->filled('operational_hours')) {
+            $filter = $request->operational_hours;
+            $query->where(function ($q) use ($filter) {
                     if ($filter === 'open_now') {
                         $currentTime = now('Asia/Jakarta')->format('H:i');
-                        $q->orWhere(function ($subQ) use ($currentTime) {
+                        $q->where(function ($subQ) use ($currentTime) {
                             $subQ->whereNotNull('opening_hours')
                                 ->whereRaw("
                                     CASE 
@@ -85,21 +84,21 @@ class CafeController extends Controller
                     }
 
                     if ($filter === 'open_24') {
-                        $q->orWhere('opening_hours', 'like', '%24 jam%')
+                        $q->where('opening_hours', 'like', '%24 jam%')
                             ->orWhere('opening_hours', 'like', '%24 Jam%')
                             ->orWhere('opening_hours', 'like', '%24Hour%')
                             ->orWhere('opening_hours', '00:00 - 24:00');
                     }
 
                     if ($filter === 'open_early') {
-                        $q->orWhere(function ($subQ) {
+                        $q->where(function ($subQ) {
                             $subQ->whereNotNull('opening_hours')
                                 ->whereRaw("SUBSTRING_INDEX(opening_hours, ' - ', 1) <= '09:00'");
                         });
                     }
 
                     if ($filter === 'close_late') {
-                        $q->orWhere(function ($subQ) {
+                        $q->where(function ($subQ) {
                             $subQ->whereNotNull('opening_hours')
                                 ->whereRaw("
                                     SUBSTRING_INDEX(opening_hours, ' - ', -1) >= '22:00' 
@@ -108,9 +107,9 @@ class CafeController extends Controller
                                  ");
                         });
                     }
-                }
             });
         }
+
 
         // Filter by facilities
         if ($request->has('facilities') && is_array($request->facilities)) {
